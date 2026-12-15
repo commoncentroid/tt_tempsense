@@ -46,9 +46,9 @@ pinout:
 
   # Bidirectional pins
   uio[0]: "VALID (a reading is available)"
-  uio[1]: ""
-  uio[2]: ""
-  uio[3]: ""
+  uio[1]: "BS (test output: modulator bitstream, 0 unless TEST_EN)"
+  uio[2]: "COMP (test output: raw comparator, 0 unless TEST_EN)"
+  uio[3]: "TEST_EN (input: 1 enables BS and COMP, keep 0 normally)"
   uio[4]: "SER_TX (reading, 9766 baud 8N1)"
   uio[5]: ""
   uio[6]: ""

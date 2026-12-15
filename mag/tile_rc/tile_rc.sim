@@ -488,20 +488,32 @@ C tsense_analog_0.m_snb tsense_analog_0.b 2.9
 C tsense_analog_0.m_snb tsense_analog_0.m_sbn 2.2
 C tsense_analog_0.a tsense_analog_0.sd1 2.3
 C tsense_analog_0.sd1 tsense_analog_0.sd2 2.2
-C bs chop 6.0
-C clk rst_n 10.5
-C rst_n ui_in[0] 10.1
-C ui_in[0] ui_in[1] 9.7
-C ui_in[1] ui_in[2] 9.3
-C ui_in[2] ui_in[3] 8.9
-C ui_in[3] ui_in[4] 8.5
-C ui_in[4] ui_in[5] 8.0
-C ui_in[5] ui_in[6] 7.6
-C ui_in[6] ui_in[7] 7.2
-C ui_in[7] uo_out[0] 4.6
-C uo_out[0] uo_out[1] 4.4
-C uo_out[1] uo_out[2] 4.0
-C uo_out[2] uo_out[3] 3.6
+C bs chop 5.9
+C clk rst_n 11.9
+C rst_n ui_in[0] 11.4
+C ui_in[0] ui_in[1] 11.0
+C ui_in[1] ui_in[2] 10.5
+C ui_in[2] ui_in[3] 10.0
+C ui_in[3] ui_in[4] 9.6
+C ui_in[4] ui_in[5] 9.1
+C ui_in[5] ui_in[6] 8.7
+C ui_in[6] ui_in[7] 8.2
+C ui_in[7] uio_in[3] 6.7
+C uio_in[3] uo_out[0] 5.1
+C uo_out[0] uo_out[1] 4.9
+C uo_out[1] uo_out[2] 4.4
+C uo_out[2] uo_out[3] 4.0
+C uio_oe[7]0 23.4
+R uio_oe[7] 16
+= uio_oe[7] VDPWR_uq0
+= uio_oe[7] uio_oe[6]
+= uio_oe[7] uio_oe[5]
+= uio_oe[7] uio_oe[4]
+= uio_oe[7] uio_oe[2]
+= uio_oe[7] uio_oe[1]
+= uio_oe[7] uio_oe[0]
+= uio_oe[7] tsense_digital_0.VDPWR
+= VGND uio_oe[3]
 = VGND tsense_digital_0.VGND
 = VGND tsense_analog_0.XRflt.B
 = VGND tsense_analog_0.XRlong.R2_17
@@ -769,17 +781,6 @@ C uo_out[2] uo_out[3] 3.6
 = VGND tsense_analog_0.XDUM16.D
 = VGND tsense_analog_0.Xm_Cd.C2
 = VGND tsense_analog_0.vss
-C uio_oe[7]0 21.6
-R uio_oe[7] 17
-= uio_oe[7] VDPWR_uq0
-= uio_oe[7] uio_oe[6]
-= uio_oe[7] uio_oe[5]
-= uio_oe[7] uio_oe[4]
-= uio_oe[7] uio_oe[3]
-= uio_oe[7] uio_oe[2]
-= uio_oe[7] uio_oe[1]
-= uio_oe[7] uio_oe[0]
-= uio_oe[7] tsense_digital_0.VDPWR
 = uo_out[4] tsense_digital_0.seg[4]
 = uo_out[5] tsense_digital_0.seg[5]
 = uo_out[6] tsense_digital_0.seg[6]
@@ -796,8 +797,9 @@ R uio_oe[7] 17
 = uo_out[2] tsense_digital_0.seg[2]
 = uo_out[1] tsense_digital_0.seg[1]
 = uo_out[0] tsense_digital_0.seg[0]
-C ui_in[7]0 2.1
-R ui_in[7] 14
+R uio_in[3] 13
+= uio_in[3] tsense_digital_0.test_en
+R ui_in[7] 15
 = ui_in[7] tsense_digital_0.ui_in[7]
 R ui_in[6] 15
 = ui_in[6] tsense_digital_0.ui_in[6]
@@ -807,7 +809,7 @@ R ui_in[4] 17
 = ui_in[4] tsense_digital_0.ui_in[4]
 R ui_in[3] 18
 = ui_in[3] tsense_digital_0.ui_in[3]
-R ui_in[2] 18
+R ui_in[2] 19
 = ui_in[2] tsense_digital_0.ui_in[2]
 R ui_in[1] 19
 = ui_in[1] tsense_digital_0.ui_in[1]
@@ -815,7 +817,7 @@ R ui_in[0] 20
 = ui_in[0] tsense_digital_0.ui_in[0]
 R rst_n 21
 = rst_n tsense_digital_0.rst_n
-C clk0 6.1
+C clk0 6.2
 R clk 22
 = clk tsense_digital_0.clk
 C VDPWR0 29.2

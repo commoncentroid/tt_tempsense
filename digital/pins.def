@@ -4,7 +4,7 @@ BUSBITCHARS "[]" ;
 DESIGN tsense_digital ;
 UNITS DISTANCE MICRONS 1000 ;
 DIEAREA ( 0 0 ) ( 84000 206000 ) ;
-PINS 30 ;
+PINS 31 ;
 - uio[0] + NET uio[0] + DIRECTION OUTPUT + USE SIGNAL
   + PORT
     + LAYER met2 ( -150 -400 ) ( 150 400 )
@@ -69,46 +69,50 @@ PINS 30 ;
   + PORT
     + LAYER met2 ( -150 -400 ) ( 150 400 )
     + PLACED ( 45480 205600 ) N ;
-- ui_in[7] + NET ui_in[7] + DIRECTION INPUT + USE SIGNAL
+- test_en + NET test_en + DIRECTION INPUT + USE SIGNAL
   + PORT
     + LAYER met2 ( -150 -400 ) ( 150 400 )
     + PLACED ( 43640 205600 ) N ;
-- ui_in[6] + NET ui_in[6] + DIRECTION INPUT + USE SIGNAL
+- ui_in[7] + NET ui_in[7] + DIRECTION INPUT + USE SIGNAL
   + PORT
     + LAYER met2 ( -150 -400 ) ( 150 400 )
     + PLACED ( 41800 205600 ) N ;
-- ui_in[5] + NET ui_in[5] + DIRECTION INPUT + USE SIGNAL
+- ui_in[6] + NET ui_in[6] + DIRECTION INPUT + USE SIGNAL
   + PORT
     + LAYER met2 ( -150 -400 ) ( 150 400 )
     + PLACED ( 39960 205600 ) N ;
-- ui_in[4] + NET ui_in[4] + DIRECTION INPUT + USE SIGNAL
+- ui_in[5] + NET ui_in[5] + DIRECTION INPUT + USE SIGNAL
   + PORT
     + LAYER met2 ( -150 -400 ) ( 150 400 )
     + PLACED ( 38120 205600 ) N ;
-- ui_in[3] + NET ui_in[3] + DIRECTION INPUT + USE SIGNAL
+- ui_in[4] + NET ui_in[4] + DIRECTION INPUT + USE SIGNAL
   + PORT
     + LAYER met2 ( -150 -400 ) ( 150 400 )
     + PLACED ( 36280 205600 ) N ;
-- ui_in[2] + NET ui_in[2] + DIRECTION INPUT + USE SIGNAL
+- ui_in[3] + NET ui_in[3] + DIRECTION INPUT + USE SIGNAL
   + PORT
     + LAYER met2 ( -150 -400 ) ( 150 400 )
     + PLACED ( 34440 205600 ) N ;
-- ui_in[1] + NET ui_in[1] + DIRECTION INPUT + USE SIGNAL
+- ui_in[2] + NET ui_in[2] + DIRECTION INPUT + USE SIGNAL
   + PORT
     + LAYER met2 ( -150 -400 ) ( 150 400 )
     + PLACED ( 32600 205600 ) N ;
-- ui_in[0] + NET ui_in[0] + DIRECTION INPUT + USE SIGNAL
+- ui_in[1] + NET ui_in[1] + DIRECTION INPUT + USE SIGNAL
   + PORT
     + LAYER met2 ( -150 -400 ) ( 150 400 )
     + PLACED ( 30760 205600 ) N ;
-- rst_n + NET rst_n + DIRECTION INPUT + USE SIGNAL
+- ui_in[0] + NET ui_in[0] + DIRECTION INPUT + USE SIGNAL
   + PORT
     + LAYER met2 ( -150 -400 ) ( 150 400 )
     + PLACED ( 28920 205600 ) N ;
-- clk + NET clk + DIRECTION INPUT + USE SIGNAL
+- rst_n + NET rst_n + DIRECTION INPUT + USE SIGNAL
   + PORT
     + LAYER met2 ( -150 -400 ) ( 150 400 )
     + PLACED ( 27080 205600 ) N ;
+- clk + NET clk + DIRECTION INPUT + USE SIGNAL
+  + PORT
+    + LAYER met2 ( -150 -400 ) ( 150 400 )
+    + PLACED ( 25240 205600 ) N ;
 - chop + NET chop + DIRECTION OUTPUT + USE SIGNAL
   + PORT
     + LAYER met3 ( -400 -150 ) ( 400 150 )

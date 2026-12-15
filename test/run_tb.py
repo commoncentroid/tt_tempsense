@@ -21,7 +21,7 @@ for t, m, trim, ten in cases:
         val = float(shown)
         expq = ((int(m * 2**N) * K1 + ((5 * trim - K0) << N)) >> (N - 8))          # 0.1/256 degC
         ok = (abs(val - exp10 / 10) <= (0.11 if ten else 1.0) and abs(ser - expq) <= 300 and (ser >> 8) in (exp10 - 1, exp10, exp10 + 1)
-              and strim == trim and frames >= 2 and bad == 0)
+              and strim == trim and frames >= 2 and bad == 0 and int(w[13]) == 0 and int(w[15]) > 1000)
     fails += not ok
     print(f"T={t:6.1f} trim={trim:+3d} tenths={ten}  display '{shown}'  serial {ser/2560:8.3f}  expected {exp10/10:6.1f}  {'ok' if ok else 'FAIL'}  {'' if ok else line}")
 print("PASS" if not fails else f"{fails} FAILED"); sys.exit(bool(fails))

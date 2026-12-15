@@ -43,16 +43,24 @@ def build():
         paint("met2", xm - 0.14, ytop - 0.3, xm + 0.14, y + 0.23); via("via2", xm, y)
         paint("met3", xm - 0.4, y - 0.175, xt + 0.4, y + 0.175); via("via3", xt, y)
         paint("met4", xt - 0.2, y - 0.2, xt + 0.2, y + 0.2); paint("met4", xt - 0.15, y, xt + 0.15, PINY)
-    # uio_oe = 1: all eight pins strapped to the macro's VDPWR stripe
+    # uio_oe = 1: pins strapped to the macro's VDPWR stripe, except the input pins (P.OE_LOW), strapped to its VGND stripe
     lef = (ROOT / "digital" / "final" / "lef" / "tsense_digital.lef").read_text()
     pw = {n: [float(v) for v in re.search(rf"PIN {n}\b.*?LAYER met4 ;\s+RECT ([\d. ]+);", lef, re.S).group(1).split()] for n in ("VDPWR", "VGND")}
     xv = P.MX + (pw["VDPWR"][0] + pw["VDPWR"][2]) / 2; y = P.STRAP_Y
     oe = [P.TPIN[f"uio_oe[{i}]"] for i in range(8)]
     paint("met3", xv - 0.5, y - 0.175, max(oe) + 0.4, y + 0.175)
-    for x in oe:
-        via("via3", x, y); paint("met4", x - 0.2, y - 0.2, x + 0.2, y + 0.2); paint("met4", x - 0.15, y, x + 0.15, PINY)
+    xg = P.MX + (pw["VGND"][0] + pw["VGND"][2]) / 2; yg = P.TRACK0       # ground strap for the input pins' uio_oe
+    for i, x in enumerate(oe):
+        yy = yg if i in P.OE_LOW else y
+        via("via3", x, yy); paint("met4", x - 0.2, yy - 0.2, x + 0.2, yy + 0.2); paint("met4", x - 0.15, yy, x + 0.15, PINY)
     for dx in (-0.3, 0.3):
         via("via3", xv + dx, y)
+    if P.OE_LOW:
+        xr = max(oe[i] for i in P.OE_LOW) + 0.4
+        assert xr + 0.35 < min(P.MX + P.NORTH[p] - 0.4 for p in P.JOG[:1]), "ground strap would touch the first jog track"
+        paint("met3", xg - 0.5, yg - 0.175, xr, yg + 0.175)
+        for dx in (-0.3, 0.3):
+            via("via3", xg + dx, yg)
     for n, y in P.EAST.items():                      # macro east pins meet the analog block's left-edge stubs
         if n != "valid":
             paint("met3", P.MX + P.MW - 0.5, P.MY + y - 0.15, P.AX - 0.5, P.MY + y + 0.15)
@@ -95,7 +103,7 @@ def lvs():
   input clk, ena, rst_n; input {b8('ui_in')}; input {b8('uio_in')}; output {b8('uio_out')}; output {b8('uo_out')};
   inout VDPWR, VGND;
   wire bs, chop, comp, valid;
-  tsense_digital tsense_digital_0 (.clk(clk), .rst_n(rst_n), .comp(comp), .ui_in(ui_in), .bs(bs), .chop(chop), .seg(uo_out),
+  tsense_digital tsense_digital_0 (.clk(clk), .rst_n(rst_n), .comp(comp), .ui_in(ui_in), .test_en(uio_in[3]), .bs(bs), .chop(chop), .seg(uo_out),
     .uio(uio_out), .valid(valid), .VDPWR(VDPWR), .VGND(VGND));
   tsense_analog tsense_analog_0 (.vdd(VDPWR), .vss(VGND), .chop(chop), .bs(bs), .comp(comp));
 endmodule

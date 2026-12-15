@@ -46,6 +46,15 @@ To read the serial output, connect a 3.3 V UART receiver to `uio[4]` at 9766 bau
 
 The chip measures its own die temperature, which sits a little above ambient because of self-heating of the whole Tiny Tapeout chip.
 
+### Test outputs
+
+Two pins are there for debugging the analog part. They are off (held at 0) unless `uio[3]`, which is an input, is driven high. Keep `uio[3]` low for normal use: the bitstream toggles in step with the measurement itself, and keeping it off the pads avoids any chance of it disturbing the reading. `uio[3]` has no pull-down in the design, so drive it; if it floats high the only effect is that the test outputs switch on.
+
+- `uio[1]` is the modulator bitstream `bs`. It changes at most once per sample (every 8 clocks, 1.25 Mbit/s at 10 MHz), on a clock edge. The fraction of ones over a conversion (65536 samples) is the value the chip converts to temperature, so a logic analyser or the demo board's microcontroller can capture it and do its own filtering and calibration.
+- `uio[2]` is the comparator output as it comes from the analog block, not synchronised to the clock. It normally looks like `bs` slightly earlier, with edges at arbitrary times. If `bs` is stuck, this shows whether the comparator is stuck too.
+
+Comparing the reading with `uio[3]` low and high shows directly whether the test outputs disturb the sensor.
+
 ## External hardware
 
 None beyond the demo board's 7-segment display. Optional: a UART receiver or logic analyzer on `uio[4]`, or a small display driven by the demo board's microcontroller to show the serial reading.

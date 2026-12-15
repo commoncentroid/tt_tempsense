@@ -16,7 +16,10 @@
  *    first, are {T[21:0], trim[5:0]}: T is the signed temperature in units of 0.1/256 degC (the same
  *    number the display shows, with 8 more fraction bits), trim is ui_in[7:2].
  *    The bit timing comes straight from the conversion counter, so there is no separate baud divider.
- *  - uio[0] = valid (a reading has been shown); the other uio pins drive 0.
+ *  - uio[0] = valid (a reading has been shown).
+ *  - Test outputs, only while test_en (the uio[3] pin, an input) is high: uio[1] = bs (the bitstream, changes once per
+ *    sample on a clock edge) and uio[2] = comp (the analog comparator output exactly as it arrives, not synchronised).
+ *    With test_en low both pins stay at 0, so nothing correlated with the measurement toggles on a pad. The other uio pins drive 0.
  *
  * ui_in[0]   : show tenths digit
  * ui_in[1]   : hold (freeze the displayed reading)
@@ -36,10 +39,11 @@ module tsense_digital_rtl #(
     input  wire       rst_n,
     input  wire       comp,       // analog comparator output (1 = integrator below threshold)
     input  wire [7:0] ui_in,
+    input  wire       test_en,    // uio[3] used as an input: 1 = put bs and comp on uio[1], uio[2]
     output reg        bs,         // sigma-delta feedback bit (1 = subtract I_REF)
     output wire       chop,       // chopper / DEM phase for the front end (equal time in each phase per conversion)
     output reg  [7:0] seg,        // {dp, g, f, e, d, c, b, a}, active high
-    output wire [7:0] uio,        // {0, 0, 0, serial data, 0, 0, 0, valid}
+    output wire [7:0] uio,        // {0, 0, 0, serial data, 0, comp & test_en, bs & test_en, valid}
     output reg        valid       // a reading is available
 );
   // reset synchroniser: asserts immediately, releases two clock edges after rst_n goes high so that
@@ -148,7 +152,7 @@ module tsense_digital_rtl #(
   reg  ser;
   always @(posedge clk or negedge rst_i)
     if (!rst_i) ser <= 1'b1; else ser <= ser_next;
-  assign uio = {3'b000, ser, 3'b000, valid};
+  assign uio = {3'b000, ser, 1'b0, comp & test_en, bs & test_en, valid};
 
   // ---------------- 7-segment sequencer ----------------
   // slots: 0 sign, 1 hundreds, 2 tens, 3 ones (+dp), 4 tenths, 5 gap (blank)

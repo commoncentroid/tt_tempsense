@@ -23,7 +23,8 @@ def wrapper(mode):
     ports = head.replace("\n+", " ").split()
     con = []
     for q in ports:
-        if q == "VDPWR" or q.startswith("uio_oe"): con.append("vdd")
+        if q == "uio_oe[3]": con.append("vss")        # uio[3] is an input (test enable)
+        elif q == "VDPWR" or q.startswith("uio_oe"): con.append("vdd")
         elif q == "VGND": con.append("vss")
         elif q in ("chop", "bs", "comp"): con.append(q)
         elif q == "clk": con.append("a_clk")

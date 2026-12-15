@@ -392,3 +392,44 @@ Run on the final tile (equal PNP metal, 3 um stripes, renamed top). Earlier resu
   (tt 1.8 V, 16 seeds: sigma 2.1, worst 4.67, after trim 0.27 / 0.35.) Mismatch sigma is 15-30 % larger at the corners and
   the cold low-supply mean shift adds to it, so untrimmed 3 sigma is about -10..+7 C at sf 1.62 V -40 C. The one-point trim
   claim of +-2 C has no margin there (1.99 C seen in 32 samples). Only 8 seeds per corner. docs/info.md updated to say so.
+
+## Test outputs: bs and comp on uio[1], uio[2] (2026-12-15)
+
+Two always-on observation pins, no mode bit: uio[1] = bs (the latched bitstream, 1.25 Mbit/s, the bit the decimator counts
+and the one that drives the current switches), uio[2] = comp (the raw comparator output, buffered only, asynchronous).
+With these the modulator can be measured without the on-chip decimator, and the comparator can be seen directly.
+RTL: `assign uio = {3'b000, ser, 1'b0, comp, bs, valid};` in src/tsense_digital.v. uio_oe is still all ones in metal.
+- Macro re-hardened (digital/harden.sh, run RUN_2026-12-15_15-31-46): 1242 cells (+3), 13,384 um2, utilisation 88.6 %, same
+  84 x 206 um die and pin positions. Route DRC 0, magic DRC 0, klayout DRC 0, LVS 0, antenna 0. Setup slack 58.4 ns (was
+  71.4: comp now has a combinational path to a pin), hold slack 0.088 ns, no setup or hold violations. 197 max-slew and 5
+  max-fanout warnings at the slow corners.
+- Tile rebuilt: DRC 0, LVS "Circuits match uniquely" (same two foundry-cell property notes), antenna 0, precheck 19/19.
+- Gate-level: functional 8/8, 0 mismatches, 0 unknowns. SDF-annotated (new script test/run_gl_sdf.sh, results in
+  results/gate_level_sdf.txt), max_ss_100C_1v60 / nom_tt_025C_1v80 / min_ff_n40C_1v95: all read 24.6, 35 serial frames,
+  0 bad frames, 0 mismatches, 0 unknowns, 0 glitches.
+- Tile-level R+C (mag/tile_rc re-extracted, run_tile.py M=512): tile minus block -0.06..+0.09 C, unchanged from before
+  the change; stress (all outputs toggling every sample) equals quiet within 0.001 C.
+- Not simulated: comp driving a real pad load. comp is asynchronous, so uio[2] can show short pulses and metastable-looking
+  edges; that is the point of the pin, and nothing on chip uses the pad copy.
+
+### Test outputs gated by uio[3] (2026-12-15, later the same day; supersedes "always-on" above)
+
+The always-on version was never committed. Reason for gating: bs toggles in step with the modulator's own decisions, so any
+coupling from its pad back into the front end gives an error that depends on the reading and is not removed by chopping or
+averaging; the tile-level "stress" simulation only covers wiring inside the tile, not the pad drivers, I/O supply, bond wires
+or substrate of the Tiny Tapeout frame. With an enable the effect can also be measured on silicon (reading with it on vs off).
+- uio[3] is now an input, test_en (active high). `assign uio = {3'b000, ser, 1'b0, comp & test_en, bs & test_en, valid};`
+  test_en is not synchronised (static control; it only gates two pins). No pull-down: the pin must be driven; floating
+  high just switches the test outputs on.
+- Tile: new macro north pin test_en wired to tile pin uio_in[3] on a 15th metal-3 track (track pitch 0.8 -> 0.7 um to fit
+  under the pins). uio_oe[3] is strapped to the macro's VGND stripe on a short metal-3 strap at the first track's height,
+  left of the tracks; the other seven uio_oe stay on the VDPWR strap. Checked in the layout with magic getnode: uio_oe[3]
+  = VGND, the rest = VDPWR (the tile LVS reference has no uio_oe ports, so LVS alone does not prove this).
+- Macro (RUN_2026-12-15_19-33-47): 1269 cells, 13,473 um2, utilisation 89.2 %, route/magic/klayout DRC 0, LVS 0, antenna 0,
+  setup slack 58.4 ns, hold slack 0.088 ns, 0 setup/hold violations, 202 max-slew and 5 max-fanout warnings (slow corners).
+- Tile: DRC(full) 0, LVS "Circuits match uniquely", antenna 0, precheck passed.
+- RTL testbench (tb_tsense.v now toggles test_en and checks uio[2:1] = {comp, bs} when 1, 0 when 0, other unused uio 0): PASS.
+- Gate-level (tb_gl.v toggles test_en every 3 ms): functional 8/8, 0 mismatches, 0 unknowns; SDF at ss/tt/ff corners all
+  read 24.6, 35 frames, 0 bad, 0 mismatches, 0 unknowns, 0 glitches.
+- Tile-level R+C, M=512, re-extracted: tile minus block -0.06..+0.09 C; stress equals quiet within 0.001 C. (Stress drives
+  the output pin wires from outside; it is independent of test_en.)

@@ -6,12 +6,19 @@ module tb;
   reg [7:0] ui_in;
   wire bs; wire [7:0] seg, uio; wire valid;
   reg comp = 0;
+  // test enable: toggled slowly; uio[1], uio[2] must follow bs, comp when it is 1 and be 0 when it is 0
+  reg test_en = 0; integer tbad = 0, ton = 0;
+  always #3_000_000 test_en = ~test_en;
+  always @(negedge clk) #25 if (rst_n) begin   // away from both clock edges
+    if (uio[2:1] !== (test_en ? {comp, bs} : 2'b00) || uio[3] !== 1'b0 || uio[7:5] !== 3'b000) tbad = tbad + 1;
+    if (test_en && bs) ton = ton + 1;
+  end
   real mu, integ = 0.0;
   integer trim, tenths, convs = 0, k;
   reg armed = 0;   // set at the gap before a sequence, once 2 conversions are done
   reg [8*16-1:0] str; integer n = 0;
 
-  tsense_digital #(.DISP_SHIFT(4)) dut (.clk(clk), .rst_n(rst_n), .comp(comp), .ui_in(ui_in),
+  tsense_digital #(.DISP_SHIFT(4)) dut (.clk(clk), .rst_n(rst_n), .comp(comp), .ui_in(ui_in), .test_en(test_en),
                                         .bs(bs), .chop(), .seg(seg), .uio(uio), .valid(valid));
   always #50 clk = ~clk;                       // 10 MHz
 
@@ -56,7 +63,7 @@ module tb;
       if (seg[7]) begin str = {str[8*15-1:0], "."}; n = n + 1; end
     end
     if (dut.slot == 5 && dut.tick == 1 && n > 0) begin
-      $display("SEQ %0s SER %0d TRIM %0d FRAMES %0d BAD %0d VALID %0d", str, $signed(ser_t), $signed(ser_trim), frames, bad, uio[0]);
+      $display("SEQ %0s SER %0d TRIM %0d FRAMES %0d BAD %0d VALID %0d TBAD %0d TON %0d", str, $signed(ser_t), $signed(ser_trim), frames, bad, uio[0], tbad, ton);
       $finish;
     end
     seg_d <= seg;

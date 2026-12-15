@@ -9,11 +9,12 @@ module tb;
   wire bs, chop, valid; wire [7:0] seg, uio;
   wire bs_r, chop_r, valid_r; wire [7:0] seg_r, uio_r;
   reg comp = 0;
+  reg test_en = 0; initial begin #60; forever #3_000_000 test_en = ~test_en; end   // test outputs on and off, 10 ns after a clock edge
   real mu, integ = 0.0;
   integer trim, tenths;
 
-  tsense_digital     dut (.clk(clk), .rst_n(rst_n), .comp(comp), .ui_in(ui_in), .bs(bs), .chop(chop), .seg(seg), .uio(uio), .valid(valid));
-  tsense_digital_rtl rtl (.clk(clk), .rst_n(rst_n), .comp(comp), .ui_in(ui_in), .bs(bs_r), .chop(chop_r), .seg(seg_r), .uio(uio_r), .valid(valid_r));
+  tsense_digital     dut (.clk(clk), .rst_n(rst_n), .comp(comp), .ui_in(ui_in), .test_en(test_en), .bs(bs), .chop(chop), .seg(seg), .uio(uio), .valid(valid));
+  tsense_digital_rtl rtl (.clk(clk), .rst_n(rst_n), .comp(comp), .ui_in(ui_in), .test_en(test_en), .bs(bs_r), .chop(chop_r), .seg(seg_r), .uio(uio_r), .valid(valid_r));
   always #50 clk = ~clk;
 
   always @(negedge clk) if (rst_n) begin

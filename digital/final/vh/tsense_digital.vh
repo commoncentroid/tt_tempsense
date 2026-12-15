@@ -8,6 +8,7 @@ module tsense_digital(
   input rst_n,
   input comp,
   input[7:0] ui_in,
+  input test_en,
   output bs,
   output chop,
   output[7:0] seg,
