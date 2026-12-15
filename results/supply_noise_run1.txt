@@ -1,0 +1,6 @@
+ideal supply                           a  25.376  b  25.272  mean  25.324  shift +0.000  a-b +0.104  supply ripple    0.0 mV  avg 1.8000 V  vint 0.58..0.80
+R only (20 + 8 ohm per rail)           a  25.394  b  25.288  mean  25.341  shift +0.017  a-b +0.107  supply ripple    0.0 mV  avg 1.8000 V  vint 0.58..0.80
+nominal noise, 20 ohm shared           a  24.400  b  24.308  mean  24.354  shift -0.970  a-b +0.092  supply ripple    0.0 mV  avg 1.8000 V  vint 0.58..0.80
+3x noise, 20 ohm shared                a  22.353  b  22.756  mean  22.555  shift -2.769  a-b -0.403  supply ripple    0.0 mV  avg 1.8000 V  vint 0.58..0.80
+3x noise, 50 ohm shared                a  19.741  b  20.343  mean  20.042  shift -5.282  a-b -0.601  supply ripple    0.0 mV  avg 1.8000 V  vint 0.58..0.80
+3x noise, 50 ohm, 50 pF analog decap   a  23.394  b  23.659  mean  23.526  shift -1.798  a-b -0.264  supply ripple    0.0 mV  avg 1.8000 V  vint 0.58..0.80

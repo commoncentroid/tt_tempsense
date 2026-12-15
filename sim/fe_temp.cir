@@ -1,0 +1,13 @@
+* Front end: DC temperature sweep
+.lib "/opt/pdk/share/pdk/sky130A/libs.tech/combined/sky130.lib.spice" tt
+.param R1L=9.4 R2L=114 MW=4 ML=4
+.include tsense_fe.lib
+Vdd vdd 0 1.8
+X1 vdd 0 ip ic vg vg2 tsense_fe
+Vip ip 0 0.9
+Vic ic 0 0.9
+.control
+dc temp -40 125 5
+wrdata fe_temp.dat i(Vip) i(Vic) v(x1.a) v(x1.b) v(x1.c) v(vg) v(vg2) v(x1.e3) v(x1.f) v(x1.x) v(x1.xa1.x) v(x1.xa2.x)
+.endc
+.end

@@ -1,0 +1,6 @@
+fcx T= -40  reading a  -39.79  b  -39.91  mean  -39.85  err +0.15  vint 0.72..0.93  s_pp 23 mV  ok True
+fcx T=  25  reading a   25.38  b   25.35  mean   25.37  err +0.37  vint 0.58..0.80  s_pp 22 mV  ok True
+fcx T= 125  reading a  124.75  b  124.72  mean  124.74  err -0.26  vint 0.36..0.59  s_pp 23 mV  ok True
+rcx T= -40  reading a  -39.79  b  -39.96  mean  -39.87  err +0.13  vint 0.72..0.93  s_pp 23 mV  ok True
+rcx T=  25  reading a   25.39  b   25.29  mean   25.34  err +0.34  vint 0.58..0.80  s_pp 22 mV  ok True
+rcx T= 125  reading a  124.75  b  124.58  mean  124.67  err -0.33  vint 0.36..0.59  s_pp 23 mV  ok True

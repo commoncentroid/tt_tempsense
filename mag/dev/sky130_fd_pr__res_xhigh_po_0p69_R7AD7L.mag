@@ -1,0 +1,134 @@
+magic
+tech sky130A
+magscale 1 2
+timestamp 1797172637
+<< checkpaint >>
+rect -1963 -3092 1963 3092
+<< pwell >>
+rect -703 -1832 703 1832
+<< psubdiff >>
+rect -667 1762 -571 1796
+rect 571 1762 667 1796
+rect -667 1700 -633 1762
+rect 633 1700 667 1762
+rect -667 -1762 -633 -1700
+rect 633 -1762 667 -1700
+rect -667 -1796 -571 -1762
+rect 571 -1796 667 -1762
+<< psubdiffcont >>
+rect -571 1762 571 1796
+rect -667 -1700 -633 1700
+rect 633 -1700 667 1700
+rect -571 -1796 571 -1762
+<< xpolycontact >>
+rect -537 1234 -399 1666
+rect -537 -1666 -399 -1234
+rect -303 1234 -165 1666
+rect -303 -1666 -165 -1234
+rect -69 1234 69 1666
+rect -69 -1666 69 -1234
+rect 165 1234 303 1666
+rect 165 -1666 303 -1234
+rect 399 1234 537 1666
+rect 399 -1666 537 -1234
+<< xpolyres >>
+rect -537 -1234 -399 1234
+rect -303 -1234 -165 1234
+rect -69 -1234 69 1234
+rect 165 -1234 303 1234
+rect 399 -1234 537 1234
+<< locali >>
+rect -667 1762 -571 1796
+rect 571 1762 667 1796
+rect -667 1700 -633 1762
+rect 633 1700 667 1762
+rect -667 -1796 -633 -1700
+rect 633 -1796 667 -1700
+<< viali >>
+rect -521 1251 -415 1648
+rect -287 1251 -181 1648
+rect -53 1251 53 1648
+rect 181 1251 287 1648
+rect 415 1251 521 1648
+rect -521 -1648 -415 -1251
+rect -287 -1648 -181 -1251
+rect -53 -1648 53 -1251
+rect 181 -1648 287 -1251
+rect 415 -1648 521 -1251
+rect -633 -1796 -571 -1762
+rect -571 -1796 571 -1762
+rect 571 -1796 633 -1762
+<< metal1 >>
+rect -527 1648 -409 1660
+rect -527 1251 -521 1648
+rect -415 1251 -409 1648
+rect -527 1239 -409 1251
+rect -293 1648 -175 1660
+rect -293 1251 -287 1648
+rect -181 1251 -175 1648
+rect -293 1239 -175 1251
+rect -59 1648 59 1660
+rect -59 1251 -53 1648
+rect 53 1251 59 1648
+rect -59 1239 59 1251
+rect 175 1648 293 1660
+rect 175 1251 181 1648
+rect 287 1251 293 1648
+rect 175 1239 293 1251
+rect 409 1648 527 1660
+rect 409 1251 415 1648
+rect 521 1251 527 1648
+rect 409 1239 527 1251
+rect -527 -1251 -409 -1239
+rect -527 -1648 -521 -1251
+rect -415 -1648 -409 -1251
+rect -527 -1660 -409 -1648
+rect -293 -1251 -175 -1239
+rect -293 -1648 -287 -1251
+rect -181 -1648 -175 -1251
+rect -293 -1660 -175 -1648
+rect -59 -1251 59 -1239
+rect -59 -1648 -53 -1251
+rect 53 -1648 59 -1251
+rect -59 -1660 59 -1648
+rect 175 -1251 293 -1239
+rect 175 -1648 181 -1251
+rect 287 -1648 293 -1251
+rect 175 -1660 293 -1648
+rect 409 -1251 527 -1239
+rect 409 -1648 415 -1251
+rect 521 -1648 527 -1251
+rect 409 -1660 527 -1648
+rect -645 -1762 645 -1756
+rect -645 -1796 -633 -1762
+rect 633 -1796 645 -1762
+rect -645 -1802 645 -1796
+<< labels >>
+rlabel psubdiffcont 0 -1779 0 -1779 0 B
+port 1 nsew
+rlabel xpolycontact -468 1631 -468 1631 0 R1_0
+port 2 nsew
+rlabel xpolycontact -468 -1631 -468 -1631 0 R2_0
+port 3 nsew
+rlabel xpolycontact -234 1631 -234 1631 0 R1_1
+port 4 nsew
+rlabel xpolycontact -234 -1631 -234 -1631 0 R2_1
+port 5 nsew
+rlabel xpolycontact 0 1631 0 1631 0 R1_2
+port 6 nsew
+rlabel xpolycontact 0 -1631 0 -1631 0 R2_2
+port 7 nsew
+rlabel xpolycontact 234 1631 234 1631 0 R1_3
+port 8 nsew
+rlabel xpolycontact 234 -1631 234 -1631 0 R2_3
+port 9 nsew
+rlabel xpolycontact 468 1631 468 1631 0 R1_4
+port 10 nsew
+rlabel xpolycontact 468 -1631 468 -1631 0 R2_4
+port 11 nsew
+<< properties >>
+string FIXED_BBOX -650 -1779 650 1779
+string gencell sky130_fd_pr__res_xhigh_po_0p69
+string library sky130
+string parameters w 0.690 l 12.5 m 1 nx 5 wmin 0.690 lmin 0.50 class resistor rho 2000 val 36.777k dummy 0 dw 0.0 term 188.2 sterm 0.0 caplen 0 wmax 0.690 guard 1 glc 1 grc 1 gtc 1 gbc 1 compatible {sky130_fd_pr__res_xhigh_po_0p35  sky130_fd_pr__res_xhigh_po_0p69 sky130_fd_pr__res_xhigh_po_1p41  sky130_fd_pr__res_xhigh_po_2p85 sky130_fd_pr__res_xhigh_po_5p73} snake 0 full_metal 1 n_guard 0 hv_guard 0 vias 1 viagb 100 viagt 0 viagl 0 viagr 0 doports 1
+<< end >>

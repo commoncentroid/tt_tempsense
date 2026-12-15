@@ -1,0 +1,11 @@
+magic
+tech sky130A
+magscale 1 2
+timestamp 1797174694
+<< checkpaint >>
+rect -1313 -1313 1999 3645
+use sky130_fd_pr__pfet_01v8_lvt_34MBZR  x1
+timestamp 1797174694
+transform 1 0 343 0 1 1166
+box -396 -1219 396 1219
+<< end >>

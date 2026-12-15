@@ -1,0 +1,20 @@
+* Front end: power-up transient at one temperature (TEMPC substituted by script)
+.lib "/opt/pdk/share/pdk/sky130A/libs.tech/combined/sky130.lib.spice" tt
+.param R1L=9.4 R2L=114 MW=4 ML=4
+.include tsense_fe.lib
+.temp TEMPC
+Vdd vdd 0 pwl(0 0 10u 1.8)
+X1 vdd 0 ip ic vg vg2 tsense_fe
+Vip ip 0 0.9
+Vic ic 0 0.9
+.control
+tran 50n 200u uic
+meas tran ip_50u find i(Vip) at=50u
+meas tran ip_100u find i(Vip) at=100u
+meas tran ip_150u find i(Vip) at=150u
+meas tran ip_end find i(Vip) at=200u
+meas tran ic_end find i(Vic) at=200u
+meas tran f_end find v(x1.f) at=200u
+meas tran e3_end find v(x1.e3) at=200u
+.endc
+.end

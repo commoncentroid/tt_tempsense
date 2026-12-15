@@ -1,0 +1,67 @@
+.subckt tsense_sdm vdd vss ip_in ic_in vg bs chop chopb comp
+* --- common-mode reference: PNP diode biased by an I_PTAT copy
+XRsMcm0 vdd sMcm0 vss sky130_fd_pr__res_xhigh_po_0p69 l=100
+XMcm0 vcm vg sMcm0 vdd sky130_fd_pr__pfet_01v8_lvt w=4 l=4
+XQ4 vss vss vcm sky130_fd_pr__pnp_05v5_W3p40L3p40
+* --- NMOS bias rail for the comparator tail
+XRsMbp0 vdd sMbp0 vss sky130_fd_pr__res_xhigh_po_0p69 l=100
+XMbp0 vbn vg sMbp0 vdd sky130_fd_pr__pfet_01v8_lvt w=4 l=4
+XRsbn sbn vss vss sky130_fd_pr__res_xhigh_po_0p69 l=100
+XMbn vbn vbn sbn vss sky130_fd_pr__nfet_01v8_lvt w=4 l=4
+* --- I_CTAT sink: 1:1 degenerated NMOS mirror, devices exchanged by chop (DEM). Gate rail = input node.
+XRsna sna vss vss sky130_fd_pr__res_xhigh_po_0p69 l=100
+XMna da ic_in sna vss sky130_fd_pr__nfet_01v8_lvt w=4 l=4
+XRsnb snb vss vss sky130_fd_pr__res_xhigh_po_0p69 l=100
+XMnb db ic_in snb vss sky130_fd_pr__nfet_01v8_lvt w=4 l=4
+XSn1 ic_in chopb da vss sky130_fd_pr__nfet_01v8_lvt w=1 l=0.5
+XSn2 nn    chopb db vss sky130_fd_pr__nfet_01v8_lvt w=1 l=0.5
+XSn3 ic_in chop  db vss sky130_fd_pr__nfet_01v8_lvt w=1 l=0.5
+XSn4 nn    chop  da vss sky130_fd_pr__nfet_01v8_lvt w=1 l=0.5
+* --- bsb = not bs
+XMbp bsb bs vdd vdd sky130_fd_pr__pfet_01v8 w=2 l=0.15
+XMbi bsb bs vss vss sky130_fd_pr__nfet_01v8 w=1 l=0.15
+* --- current steering: bs=0 -> I_PTAT into S, I_CTAT sink on D; bs=1 -> the reverse
+XSp1 ip_in bsb s vss sky130_fd_pr__nfet_01v8_lvt w=1 l=0.5
+XSp2 ip_in bs  d vss sky130_fd_pr__nfet_01v8_lvt w=1 l=0.5
+XSc1 nn    bs  s vss sky130_fd_pr__nfet_01v8_lvt w=1 l=0.5
+XSc2 nn    bsb d vss sky130_fd_pr__nfet_01v8_lvt w=1 l=0.5
+* --- integrator
+XRsTi0 vdd sTi0 vss sky130_fd_pr__res_xhigh_po_0p69 l=12.5
+XTi0 ti vg sTi0 vdd sky130_fd_pr__pfet_01v8_lvt w=32 l=4
+XRsTi1 vdd sTi1 vss sky130_fd_pr__res_xhigh_po_0p69 l=12.5
+XTi1 ti vg sTi1 vdd sky130_fd_pr__pfet_01v8_lvt w=32 l=4
+XMp1i xi vcm ti ti sky130_fd_pr__pfet_01v8_lvt w=40 l=1
+XMp2i vint s ti ti sky130_fd_pr__pfet_01v8_lvt w=40 l=1
+XMn1i xi xi vss vss sky130_fd_pr__nfet_01v8_lvt w=8 l=2
+XMn2i vint xi vss vss sky130_fd_pr__nfet_01v8_lvt w=8 l=2
+XCint0 s vint sky130_fd_pr__cap_mim_m3_1 w=21 l=21
+XCint1 s vint sky130_fd_pr__cap_mim_m3_1 w=21 l=21
+XCint2 s vint sky130_fd_pr__cap_mim_m3_1 w=21 l=21
+XCint3 s vint sky130_fd_pr__cap_mim_m3_1 w=21 l=21
+XCint4 s vint sky130_fd_pr__cap_mim_m3_1 w=21 l=21
+XCint5 s vint sky130_fd_pr__cap_mim_m3_1 w=21 l=21
+XCint6 s vint sky130_fd_pr__cap_mim_m3_1 w=21 l=21
+XCint7 s vint sky130_fd_pr__cap_mim_m3_1 w=21 l=21
+XCint8 s vint sky130_fd_pr__cap_mim_m3_1 w=21 l=21
+* --- dummy-node buffer
+XRsTb0 vdd sTb0 vss sky130_fd_pr__res_xhigh_po_0p69 l=12.5
+XTb0 tb vg sTb0 vdd sky130_fd_pr__pfet_01v8_lvt w=32 l=4
+XRsTb1 vdd sTb1 vss sky130_fd_pr__res_xhigh_po_0p69 l=12.5
+XTb1 tb vg sTb1 vdd sky130_fd_pr__pfet_01v8_lvt w=32 l=4
+XMp1b xb vcm tb tb sky130_fd_pr__pfet_01v8_lvt w=40 l=1
+XMp2b d d tb tb sky130_fd_pr__pfet_01v8_lvt w=40 l=1
+XMn1b xb xb vss vss sky130_fd_pr__nfet_01v8_lvt w=8 l=2
+XMn2b d xb vss vss sky130_fd_pr__nfet_01v8_lvt w=8 l=2
+XCd d vss sky130_fd_pr__cap_mim_m3_1 w=20 l=20
+* --- comparator: NMOS pair, PMOS mirror load; o2 high when VCM > vint
+XRsTc0 sTc0 vss vss sky130_fd_pr__res_xhigh_po_0p69 l=12.5
+XTc0 tc vbn sTc0 vss sky130_fd_pr__nfet_01v8_lvt w=32 l=4
+XMc1 o1 vcm  tc vss sky130_fd_pr__nfet_01v8_lvt w=8 l=1
+XMc2 o2 vint tc vss sky130_fd_pr__nfet_01v8_lvt w=8 l=1
+XMc3 o1 o1 vdd vdd sky130_fd_pr__pfet_01v8_lvt w=4 l=1
+XMc4 o2 o1 vdd vdd sky130_fd_pr__pfet_01v8_lvt w=4 l=1
+XMi1p o3 o2 vdd vdd sky130_fd_pr__pfet_01v8 w=2 l=0.5
+XMi1n o3 o2 vss vss sky130_fd_pr__nfet_01v8 w=1 l=0.5
+XMi2p comp o3 vdd vdd sky130_fd_pr__pfet_01v8 w=2 l=0.15
+XMi2n comp o3 vss vss sky130_fd_pr__nfet_01v8 w=1 l=0.15
+.ends

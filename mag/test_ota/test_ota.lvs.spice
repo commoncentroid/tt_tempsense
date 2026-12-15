@@ -1,0 +1,29 @@
+* NGSPICE file created from test_ota.ext - technology: sky130A
+
+.subckt sky130_fd_pr__pfet_01v8_lvt_7KMK9T B D S G
+X0 S G D B sky130_fd_pr__pfet_01v8_lvt ad=9.28 pd=64.58 as=9.28 ps=64.58 w=32 l=4
+.ends
+
+.subckt sky130_fd_pr__res_xhigh_po_0p69_GZNPZY B R1 R2
+X0 R1 R2 B sky130_fd_pr__res_xhigh_po_0p69 l=12.5
+.ends
+
+.subckt sky130_fd_pr__pfet_01v8_lvt_MM8CVA B D S G
+X0 S G D B sky130_fd_pr__pfet_01v8_lvt ad=11.6 pd=80.58 as=11.6 ps=80.58 w=40 l=1
+.ends
+
+.subckt sky130_fd_pr__nfet_01v8_lvt_JYYSAG B D S G
+X0 S G D B sky130_fd_pr__nfet_01v8_lvt ad=2.32 pd=16.58 as=2.32 ps=16.58 w=8 l=2
+.ends
+
+.subckt test_ota out vss inn inp vg vdd
+XXT0 vdd XT1/D XT0/S vg sky130_fd_pr__pfet_01v8_lvt_7KMK9T
+XXT1 vdd XT1/D XT1/S vg sky130_fd_pr__pfet_01v8_lvt_7KMK9T
+XXR0 vss vdd XT0/S sky130_fd_pr__res_xhigh_po_0p69_GZNPZY
+XXR1 vss vdd XT1/S sky130_fd_pr__res_xhigh_po_0p69_GZNPZY
+XXMp1 XT1/D XMp1/D XT1/D inp sky130_fd_pr__pfet_01v8_lvt_MM8CVA
+XXMp2 XT1/D out XT1/D inn sky130_fd_pr__pfet_01v8_lvt_MM8CVA
+XXMn1 vss XMp1/D vss XMp1/D sky130_fd_pr__nfet_01v8_lvt_JYYSAG
+XXMn2 vss out vss XMp1/D sky130_fd_pr__nfet_01v8_lvt_JYYSAG
+.ends
+

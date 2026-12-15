@@ -1,0 +1,6 @@
+# xschem settings for this project: PDK symbols + this folder
+set env(PDK_ROOT) /opt/pdk/share/pdk
+source /opt/pdk/share/pdk/sky130A/libs.tech/xschem/xschemrc
+append XSCHEM_LIBRARY_PATH :[file dirname [file normalize [info script]]]
+set XSCHEM_START_WINDOW {tsense_analog.sch}
+set netlist_dir [file dirname [file normalize [info script]]]/netlist

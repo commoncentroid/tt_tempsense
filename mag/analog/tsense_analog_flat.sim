@@ -1,0 +1,1548 @@
+| units: 500000 tech: sky130A format: MIT
+x vdda vss vss vss d=87000,3058 l=1600 w=3000 x=21950 y=38010 sky130_fd_pr__nfet_01v8
+x vdda vss vss vss d=87000,3058 l=1600 w=3000 x=11884 y=34724 sky130_fd_pr__nfet_01v8
+x bs m_bsb vdda vdda s=23200,916 d=23200,916 l=30 w=400 x=196 y=27330 sky130_fd_pr__pfet_01v8
+x m_vbn m_tc m_sTc0 vss s=46400,1716 d=23200,858 l=800 w=800 x=4324 y=26594 sky130_fd_pr__nfet_01v8_lvt
+x vss vss vss vss d=46400,1716 l=400 w=800 x=23932 y=26594 sky130_fd_pr__nfet_01v8_lvt
+x vss vss vss s=462400,2720 l=0 w=0 x=28113 y=4597 sky130_fd_pr__pnp_05v5_W3p40L3p40
+x m_d m_d m_tb m_tb s=116000,4116 d=58000,2058 l=200 w=2000 x=5764 y=31611 sky130_fd_pr__pfet_01v8_lvt
+x vss vss vss vss d=46400,1716 l=400 w=800 x=20994 y=26594 sky130_fd_pr__nfet_01v8_lvt
+x z z vss vss s=11600,516 d=11600,516 l=400 w=200 x=29022 y=26594 sky130_fd_pr__nfet_01v8
+x vdda vss vss vss d=87000,3058 l=1600 w=3000 x=21950 y=34724 sky130_fd_pr__nfet_01v8
+x m_xi m_xi vss vss s=46400,1716 d=46400,1716 l=400 w=800 x=14482 y=26594 sky130_fd_pr__nfet_01v8_lvt
+x chop b A1_g1 vss s=11600,516 d=11600,516 l=100 w=200 x=18162 y=28230 sky130_fd_pr__nfet_01v8_lvt
+x A1_g2 A1_d2 A1_tail A1_tail s=116000,4116 d=116000,4116 l=400 w=2000 x=9948 y=31611 sky130_fd_pr__pfet_01v8_lvt
+x a_32056_1178# m_sTc0 vss vss s=59616,1140 d=59616,1140 l=2468 w=0 x=32056 y=1178 sky130_fd_pr__res_xhigh_po_0p69
+x vdda vss vss vss d=87000,3058 l=1600 w=3000 x=23608 y=38010 sky130_fd_pr__nfet_01v8
+x m_vcm m_xi m_ti m_ti s=116000,4116 d=58000,2058 l=200 w=2000 x=830 y=31611 sky130_fd_pr__pfet_01v8_lvt
+x m_o1 m_o2 vdda vdda s=46400,1716 d=46400,1716 l=200 w=800 x=1090 y=27693 sky130_fd_pr__pfet_01v8_lvt
+x m_vcm m_o1 m_tc vss s=46400,1716 d=46400,1716 l=200 w=800 x=3196 y=27630 sky130_fd_pr__nfet_01v8_lvt
+x m_bsb m_nn m_d vss s=11600,516 d=11600,516 l=100 w=200 x=8098 y=27430 sky130_fd_pr__nfet_01v8_lvt
+x vss vss vss s=462400,2720 l=0 w=0 x=22961 y=733 sky130_fd_pr__pnp_05v5_W3p40L3p40
+x vdda vss vss vss d=87000,3058 l=1600 w=3000 x=43858 y=38010 sky130_fd_pr__nfet_01v8
+x m_vcm m_ti m_xi m_ti s=58000,2058 d=116000,4116 l=200 w=2000 x=1088 y=31611 sky130_fd_pr__pfet_01v8_lvt
+x vss vss vss vss d=23200,916 l=800 w=400 x=9202 y=26594 sky130_fd_pr__nfet_01v8_lvt
+x z x vss vss s=11600,516 d=11600,516 l=400 w=200 x=29598 y=26594 sky130_fd_pr__nfet_01v8
+x a_40892_1178# R2_10 R2_11 vss s=246240,2004 d=246240,2004 l=19568 w=0 x=40892 y=1178 sky130_fd_pr__res_xhigh_po_2p85
+x vdda vss vss vss d=87000,3058 l=1600 w=3000 x=20292 y=38010 sky130_fd_pr__nfet_01v8
+x vdda vss vss vss d=87000,3058 l=1600 w=3000 x=23608 y=34724 sky130_fd_pr__nfet_01v8
+x vg m_sTb0 m_tb vdda s=23200,858 d=46400,1716 l=800 w=800 x=26374 y=32665 sky130_fd_pr__pfet_01v8_lvt
+x m_vbn m_tc m_sTc0 vss s=23200,858 d=23200,858 l=800 w=800 x=6040 y=27630 sky130_fd_pr__nfet_01v8_lvt
+x vdda vss vss vss d=87000,3058 l=1600 w=3000 x=43858 y=34724 sky130_fd_pr__nfet_01v8
+x m_s m_ti m_vint m_ti s=58000,2058 d=116000,4116 l=200 w=2000 x=2356 y=31611 sky130_fd_pr__pfet_01v8_lvt
+x vg m_sTi1 m_ti vdda s=23200,858 d=23200,858 l=800 w=800 x=21108 y=31611 sky130_fd_pr__pfet_01v8_lvt
+x vss vss vss vss d=46400,1716 l=400 w=800 x=13330 y=27630 sky130_fd_pr__nfet_01v8_lvt
+x a_37562_1178# b c vss s=246240,2004 d=246240,2004 l=19568 w=0 x=37562 y=1178 sky130_fd_pr__res_xhigh_po_2p85
+x chop A1_ng A1_d2 vss s=11600,516 d=11600,516 l=100 w=200 x=18714 y=28230 sky130_fd_pr__nfet_01v8_lvt
+x a_31822_1178# m_sTb1 vdda vss s=59616,1140 d=59616,1140 l=2468 w=0 x=31822 y=1178 sky130_fd_pr__res_xhigh_po_0p69
+x vg A2_tail A2_st vdda s=46400,1716 d=46400,1716 l=1600 w=800 x=32596 y=32665 sky130_fd_pr__pfet_01v8_lvt
+x chopb ictat_o m_da vss s=11600,516 d=11600,516 l=100 w=200 x=8650 y=26594 sky130_fd_pr__nfet_01v8_lvt
+x vss vss vss vss d=46400,1716 l=400 w=800 x=25660 y=26594 sky130_fd_pr__nfet_01v8_lvt
+x A2_ng A2_d2 vss vss s=46400,1716 d=46400,1716 l=400 w=800 x=25084 y=27630 sky130_fd_pr__nfet_01v8_lvt
+x vss m_vcm vss s=462400,2720 l=0 w=0 x=28113 y=3309 sky130_fd_pr__pnp_05v5_W3p40L3p40
+x vg m_sTi0 m_ti vdda s=23200,858 d=46400,1716 l=800 w=800 x=19274 y=31611 sky130_fd_pr__pfet_01v8_lvt
+x m_o3 comp vdda vdda s=23200,916 d=23200,916 l=30 w=400 x=402 y=27330 sky130_fd_pr__pfet_01v8
+x vdda vss vss vss d=87000,3058 l=1600 w=3000 x=20292 y=34724 sky130_fd_pr__nfet_01v8
+x vn2 vss s=27612560,21324 l=5000 w=5000 x=11574 y=740 sky130_fd_pr__cap_mim_m3_1
+x a_47854_1178# vdd vdda vss s=495072,3156 d=495072,3156 l=178 w=0 x=47854 y=1178 sky130_fd_pr__res_xhigh_po_5p73
+x vss vss vss s=462400,2720 l=0 w=0 x=26825 y=733 sky130_fd_pr__pnp_05v5_W3p40L3p40
+x m_ti m_ti m_ti m_ti d=58000,2058 l=200 w=2000 x=3624 y=31611 sky130_fd_pr__pfet_01v8_lvt
+x a_30276_1178# sd2 vss vss s=59616,1140 d=59616,1140 l=10368 w=0 x=30276 y=1178 sky130_fd_pr__res_xhigh_po_0p69
+x vg m_sTb0 m_tb vdda s=23200,858 d=23200,858 l=800 w=800 x=24658 y=32665 sky130_fd_pr__pfet_01v8_lvt
+x vg dm1 sM1 vdda s=23200,916 d=23200,916 l=800 w=400 x=42900 y=31611 sky130_fd_pr__pfet_01v8_lvt
+x a_43266_1178# vss vss vss s=59616,1140 l=19968 w=0 x=43266 y=1178 sky130_fd_pr__res_xhigh_po_0p69
+x vg m_sTi1 m_ti vdda s=23200,858 d=46400,1716 l=800 w=800 x=22824 y=31611 sky130_fd_pr__pfet_01v8_lvt
+x vg m_tb m_sTb1 vdda s=23200,858 d=23200,858 l=800 w=800 x=29066 y=31611 sky130_fd_pr__pfet_01v8_lvt
+x m_vbn m_tc m_sTc0 vss s=46400,1716 d=23200,858 l=800 w=800 x=4324 y=27630 sky130_fd_pr__nfet_01v8_lvt
+x vss vss vss vss d=23200,916 l=800 w=400 x=12130 y=26594 sky130_fd_pr__nfet_01v8_lvt
+x vss vss vss vss d=46400,1716 l=400 w=800 x=23932 y=27630 sky130_fd_pr__nfet_01v8_lvt
+x vg iptat_o sMop vdda s=23200,916 d=23200,916 l=800 w=400 x=42900 y=32265 sky130_fd_pr__pfet_01v8_lvt
+x m_xi m_vint vss vss s=46400,1716 d=46400,1716 l=400 w=800 x=14482 y=27630 sky130_fd_pr__nfet_01v8_lvt
+x vss vss vss vss d=46400,1716 l=400 w=800 x=20994 y=27630 sky130_fd_pr__nfet_01v8_lvt
+x vn2 vss s=27612560,21324 l=5000 w=5000 x=11574 y=11380 sky130_fd_pr__cap_mim_m3_1
+x vdda vss vss vss d=87000,3058 l=1600 w=3000 x=32016 y=38010 sky130_fd_pr__nfet_01v8
+x vg m_sTi0 m_ti vdda s=23200,858 d=23200,858 l=800 w=800 x=17558 y=31611 sky130_fd_pr__pfet_01v8_lvt
+x chopb vn1 A1_d2 vss s=11600,516 d=11600,516 l=100 w=200 x=18990 y=28230 sky130_fd_pr__nfet_01v8_lvt
+x vdda vss vss vss d=87000,3058 l=1600 w=3000 x=38766 y=38010 sky130_fd_pr__nfet_01v8
+x vdda vss vss vss d=87000,3058 l=1600 w=3000 x=18634 y=38010 sky130_fd_pr__nfet_01v8
+x m_d m_tb m_d m_tb s=58000,2058 d=116000,4116 l=200 w=2000 x=6022 y=31611 sky130_fd_pr__pfet_01v8_lvt
+x vg m_ti m_sTi1 vdda s=46400,1716 d=23200,858 l=800 w=800 x=20250 y=31611 sky130_fd_pr__pfet_01v8_lvt
+x a_34898_1178# R2_2 R2_3 vss s=246240,2004 d=246240,2004 l=19568 w=0 x=34898 y=1178 sky130_fd_pr__res_xhigh_po_2p85
+x vdda vss vss vss d=87000,3058 l=1600 w=3000 x=32016 y=34724 sky130_fd_pr__nfet_01v8
+x chop chopb vdda vdda s=23200,916 d=23200,916 l=30 w=400 x=884 y=27330 sky130_fd_pr__pfet_01v8
+x ictat_o m_da m_sna vss s=23200,916 d=23200,916 l=800 w=400 x=10178 y=27230 sky130_fd_pr__nfet_01v8_lvt
+x chopb f A2_g2 vss s=11600,516 d=11600,516 l=100 w=200 x=23104 y=28230 sky130_fd_pr__nfet_01v8_lvt
+x vn1 vg sd1 vss s=92800,3316 d=46400,1658 l=400 w=1600 x=21570 y=26712 sky130_fd_pr__nfet_01v8_lvt
+x vdda vss vss vss d=87000,3058 l=1600 w=3000 x=38766 y=34724 sky130_fd_pr__nfet_01v8
+x A1_ng A1_d1 vss vss s=46400,1716 d=46400,1716 l=400 w=800 x=20418 y=26594 sky130_fd_pr__nfet_01v8_lvt
+x z x vss vss s=11600,516 d=11600,516 l=400 w=200 x=29022 y=27194 sky130_fd_pr__nfet_01v8
+x vdda vss vss vss d=87000,3058 l=1600 w=3000 x=42200 y=38010 sky130_fd_pr__nfet_01v8
+x vdda vss vss vss d=87000,3058 l=1600 w=3000 x=18634 y=34724 sky130_fd_pr__nfet_01v8
+x m_vcm m_o1 m_tc vss s=46400,1716 d=46400,1716 l=200 w=800 x=3572 y=26594 sky130_fd_pr__nfet_01v8_lvt
+x vdda vss vss vss d=87000,3058 l=1600 w=3000 x=28700 y=38010 sky130_fd_pr__nfet_01v8
+x vss vss vss vss d=46400,1716 l=400 w=800 x=25660 y=27630 sky130_fd_pr__nfet_01v8_lvt
+x A1_g2 A1_d2 A1_tail A1_tail s=116000,4116 d=116000,4116 l=400 w=2000 x=10524 y=31611 sky130_fd_pr__pfet_01v8_lvt
+x m_o2 m_o3 vdda vdda s=23200,916 d=23200,916 l=100 w=400 x=608 y=27366 sky130_fd_pr__pfet_01v8
+x m_s m_vint s=19842960,18124 l=4200 w=4200 x=6022 y=18820 sky130_fd_pr__cap_mim_m3_1
+x vdda vss vss vss d=87000,3058 l=1600 w=3000 x=28700 y=34724 sky130_fd_pr__nfet_01v8
+x vdda vss vss vss d=87000,3058 l=1600 w=3000 x=42200 y=34724 sky130_fd_pr__nfet_01v8
+x z x vss vss s=11600,516 d=11600,516 l=400 w=200 x=29598 y=27194 sky130_fd_pr__nfet_01v8
+x A1_g1 A1_d1 A1_tail A1_tail s=116000,4116 d=116000,4116 l=400 w=2000 x=11100 y=31611 sky130_fd_pr__pfet_01v8_lvt
+x m_s m_vint s=19842960,18124 l=4200 w=4200 x=470 y=18620 sky130_fd_pr__cap_mim_m3_1
+x m_vbn m_vbn m_sbn vss s=46400,1716 d=46400,1716 l=800 w=800 x=28046 y=26594 sky130_fd_pr__nfet_01v8_lvt
+x chop A2_ng A2_d2 vss s=11600,516 d=11600,516 l=100 w=200 x=23380 y=28230 sky130_fd_pr__nfet_01v8_lvt
+x m_tb m_tb m_tb m_tb d=58000,2058 l=200 w=2000 x=4754 y=31611 sky130_fd_pr__pfet_01v8_lvt
+x vg2 f sM4 vdda s=23200,916 d=23200,916 l=800 w=400 x=45828 y=31611 sky130_fd_pr__pfet_01v8_lvt
+x m_bsb iptat_o m_s vss s=11600,516 d=11600,516 l=100 w=200 x=8098 y=26594 sky130_fd_pr__nfet_01v8_lvt
+x a_47010_1178# m_sMbp0 vdda vss s=59616,1140 d=59616,1140 l=19968 w=0 x=47010 y=1178 sky130_fd_pr__res_xhigh_po_0p69
+x A2_ng A2_d2 vss vss s=46400,1716 d=46400,1716 l=400 w=800 x=24508 y=26594 sky130_fd_pr__nfet_01v8_lvt
+x vg m_ti m_sTi1 vdda s=23200,858 d=23200,858 l=800 w=800 x=21966 y=32665 sky130_fd_pr__pfet_01v8_lvt
+x vg m_sTb0 m_tb vdda s=23200,858 d=46400,1716 l=800 w=800 x=26374 y=31611 sky130_fd_pr__pfet_01v8_lvt
+x vg m_vbn m_sMbp0 vdda s=46400,1716 d=46400,1716 l=800 w=800 x=37524 y=32665 sky130_fd_pr__pfet_01v8_lvt
+x vss vss vss s=462400,2720 l=0 w=0 x=22961 y=5885 sky130_fd_pr__pnp_05v5_W3p40L3p40
+x m_vbn m_sTc0 m_tc vss s=23200,858 d=23200,858 l=800 w=800 x=5182 y=26594 sky130_fd_pr__nfet_01v8_lvt
+x vss vss vss vss d=46400,1716 l=400 w=800 x=15058 y=26594 sky130_fd_pr__nfet_01v8_lvt
+x vg2 ictat_o sMoc vdda s=23200,916 d=23200,916 l=800 w=400 x=45828 y=32265 sky130_fd_pr__pfet_01v8_lvt
+x a_44670_1178# sM3 vdda vss s=59616,1140 d=59616,1140 l=19968 w=0 x=44670 y=1178 sky130_fd_pr__res_xhigh_po_0p69
+x a_36230_1178# R2_4 R2_5 vss s=246240,2004 d=246240,2004 l=19568 w=0 x=36230 y=1178 sky130_fd_pr__res_xhigh_po_2p85
+x a_31120_1178# m_sTi0 vdda vss s=59616,1140 d=59616,1140 l=2468 w=0 x=31120 y=1178 sky130_fd_pr__res_xhigh_po_0p69
+x chopb dm1 a vss s=11600,516 d=11600,516 l=100 w=200 x=27494 y=26594 sky130_fd_pr__nfet_01v8_lvt
+x vn2 sd2 vg2 vss s=46400,1658 d=92800,3316 l=400 w=1600 x=26694 y=26712 sky130_fd_pr__nfet_01v8_lvt
+x vdda vss vss vss d=87000,3058 l=1600 w=3000 x=6792 y=38010 sky130_fd_pr__nfet_01v8
+x vdda vss vss vss d=87000,3058 l=1600 w=3000 x=27042 y=38010 sky130_fd_pr__nfet_01v8
+x A1_tail A1_tail A1_tail A1_tail d=116000,4116 l=400 w=2000 x=11676 y=31611 sky130_fd_pr__pfet_01v8_lvt
+x a_43734_1178# sMys vdda vss s=59616,1140 d=59616,1140 l=19968 w=0 x=43734 y=1178 sky130_fd_pr__res_xhigh_po_0p69
+x m_xi m_vint vss vss s=46400,1716 d=46400,1716 l=400 w=800 x=13906 y=26594 sky130_fd_pr__nfet_01v8_lvt
+x m_s m_vint s=19842960,18124 l=4200 w=4200 x=6022 y=14300 sky130_fd_pr__cap_mim_m3_1
+x A2_tail A2_tail A2_tail A2_tail d=116000,4116 l=400 w=2000 x=12748 y=31611 sky130_fd_pr__pfet_01v8_lvt
+x a_46776_1178# m_sbn vss vss s=59616,1140 d=59616,1140 l=19968 w=0 x=46776 y=1178 sky130_fd_pr__res_xhigh_po_0p69
+x vss vss vss s=462400,2720 l=0 w=0 x=26825 y=5885 sky130_fd_pr__pnp_05v5_W3p40L3p40
+x vdda vss vss vss d=87000,3058 l=1600 w=3000 x=6792 y=34724 sky130_fd_pr__nfet_01v8
+x vdda vss vss vss d=87000,3058 l=1600 w=3000 x=27042 y=34724 sky130_fd_pr__nfet_01v8
+x vg m_sTb0 m_tb vdda s=23200,858 d=23200,858 l=800 w=800 x=24658 y=31611 sky130_fd_pr__pfet_01v8_lvt
+x chop a A1_g2 vss s=11600,516 d=11600,516 l=100 w=200 x=18438 y=26594 sky130_fd_pr__nfet_01v8_lvt
+x vss vss vss s=462400,2720 l=0 w=0 x=25537 y=5885 sky130_fd_pr__pnp_05v5_W3p40L3p40
+x vss vss vss s=462400,2720 l=0 w=0 x=22961 y=2021 sky130_fd_pr__pnp_05v5_W3p40L3p40
+x m_vint m_o2 m_tc vss s=46400,1716 d=46400,1716 l=200 w=800 x=3572 y=27630 sky130_fd_pr__nfet_01v8_lvt
+x A1_ng A1_d2 vss vss s=46400,1716 d=46400,1716 l=400 w=800 x=20418 y=27630 sky130_fd_pr__nfet_01v8_lvt
+x m_s m_vint s=19842960,18124 l=4200 w=4200 x=470 y=14100 sky130_fd_pr__cap_mim_m3_1
+x vss vss vss s=462400,2720 l=0 w=0 x=24249 y=5885 sky130_fd_pr__pnp_05v5_W3p40L3p40
+x vss vss vss s=462400,2720 l=0 w=0 x=25537 y=733 sky130_fd_pr__pnp_05v5_W3p40L3p40
+x vdda vss vss vss d=87000,3058 l=1600 w=3000 x=30358 y=38010 sky130_fd_pr__nfet_01v8
+x m_vcm m_ti m_xi m_ti s=58000,2058 d=116000,4116 l=200 w=2000 x=2990 y=31611 sky130_fd_pr__pfet_01v8_lvt
+x A2_g1 A2_d1 A2_tail A2_tail s=116000,4116 d=116000,4116 l=400 w=2000 x=13324 y=31611 sky130_fd_pr__pfet_01v8_lvt
+x vg2 ictat_o sMoc vdda s=23200,916 d=23200,916 l=800 w=400 x=44852 y=31611 sky130_fd_pr__pfet_01v8_lvt
+x a_41558_1178# vss R2_11 vss s=246240,2004 d=246240,2004 l=19568 w=0 x=41558 y=1178 sky130_fd_pr__res_xhigh_po_2p85
+x a_30886_1178# vss vss vss s=59616,1140 l=2468 w=0 x=30886 y=1178 sky130_fd_pr__res_xhigh_po_0p69
+x m_s m_vint m_ti m_ti s=116000,4116 d=58000,2058 l=200 w=2000 x=1464 y=31611 sky130_fd_pr__pfet_01v8_lvt
+x vss vss vss vss d=46400,1716 l=400 w=800 x=19266 y=26594 sky130_fd_pr__nfet_01v8_lvt
+x vn2 vss s=27612560,21324 l=5000 w=5000 x=11574 y=16700 sky130_fd_pr__cap_mim_m3_1
+x vdda vss vss vss d=87000,3058 l=1600 w=3000 x=10226 y=38010 sky130_fd_pr__nfet_01v8
+x a_38228_1178# R2_6 R2_7 vss s=246240,2004 d=246240,2004 l=19568 w=0 x=38228 y=1178 sky130_fd_pr__res_xhigh_po_2p85
+x vdda vss vss vss d=174000,6116 l=1600 w=3000 x=8568 y=38010 sky130_fd_pr__nfet_01v8
+x vg2 f sM4 vdda s=23200,916 d=23200,916 l=800 w=400 x=44852 y=32265 sky130_fd_pr__pfet_01v8_lvt
+x vdda vss vss vss d=174000,6116 l=1600 w=3000 x=160 y=38010 sky130_fd_pr__nfet_01v8
+x vdda vss vss vss d=174000,6116 l=1600 w=3000 x=16976 y=38010 sky130_fd_pr__nfet_01v8
+x vdda vss vss vss d=87000,3058 l=1600 w=3000 x=30358 y=34724 sky130_fd_pr__nfet_01v8
+x m_vcm m_xi m_ti m_ti s=116000,4116 d=58000,2058 l=200 w=2000 x=2732 y=31611 sky130_fd_pr__pfet_01v8_lvt
+x vg m_ti m_sTi0 vdda s=46400,1716 d=23200,858 l=800 w=800 x=16700 y=32665 sky130_fd_pr__pfet_01v8_lvt
+x vss c vss s=462400,2720 l=0 w=0 x=26825 y=2021 sky130_fd_pr__pnp_05v5_W3p40L3p40
+x vdda vss vss vss d=87000,3058 l=1600 w=3000 x=10226 y=34724 sky130_fd_pr__nfet_01v8
+x a_39560_1178# R2_8 R2_9 vss s=246240,2004 d=246240,2004 l=19568 w=0 x=39560 y=1178 sky130_fd_pr__res_xhigh_po_2p85
+x vss c vss s=462400,2720 l=0 w=0 x=25537 y=2021 sky130_fd_pr__pnp_05v5_W3p40L3p40
+x vdda vss vss vss d=174000,6116 l=1600 w=3000 x=8568 y=34724 sky130_fd_pr__nfet_01v8
+x m_ti m_ti m_ti m_ti d=116000,4116 l=200 w=2000 x=196 y=31611 sky130_fd_pr__pfet_01v8_lvt
+x a_33566_1178# f R2_1 vss s=246240,2004 d=246240,2004 l=19568 w=0 x=33566 y=1178 sky130_fd_pr__res_xhigh_po_2p85
+x A2_ng A2_d1 vss vss s=46400,1716 d=46400,1716 l=400 w=800 x=24508 y=27630 sky130_fd_pr__nfet_01v8_lvt
+x vss c vss s=462400,2720 l=0 w=0 x=24249 y=2021 sky130_fd_pr__pnp_05v5_W3p40L3p40
+x vdda vss vss vss d=174000,6116 l=1600 w=3000 x=40542 y=38010 sky130_fd_pr__nfet_01v8
+x vdda vss vss vss d=174000,6116 l=1600 w=3000 x=16976 y=34724 sky130_fd_pr__nfet_01v8
+x m_d m_d m_tb m_tb s=116000,4116 d=58000,2058 l=200 w=2000 x=6398 y=31611 sky130_fd_pr__pfet_01v8_lvt
+x vss vss vss vss d=46400,1716 l=400 w=800 x=15634 y=26594 sky130_fd_pr__nfet_01v8_lvt
+x a_45372_1178# sMoc vdda vss s=59616,1140 d=59616,1140 l=19968 w=0 x=45372 y=1178 sky130_fd_pr__res_xhigh_po_0p69
+x vdda vss vss vss d=174000,6116 l=1600 w=3000 x=160 y=34724 sky130_fd_pr__nfet_01v8
+x A2_g2 A2_d2 A2_tail A2_tail s=116000,4116 d=116000,4116 l=400 w=2000 x=14476 y=31611 sky130_fd_pr__pfet_01v8_lvt
+x m_vbn m_sTc0 m_tc vss s=23200,858 d=23200,858 l=800 w=800 x=5182 y=27630 sky130_fd_pr__nfet_01v8_lvt
+x vss vss vss vss d=23200,916 l=800 w=400 x=9202 y=27230 sky130_fd_pr__nfet_01v8_lvt
+x vss vss vss vss d=46400,1716 l=400 w=800 x=15058 y=27630 sky130_fd_pr__nfet_01v8_lvt
+x bs m_nn m_s vss s=11600,516 d=11600,516 l=100 w=200 x=8374 y=27430 sky130_fd_pr__nfet_01v8_lvt
+x m_xb m_d vss vss s=46400,1716 d=46400,1716 l=400 w=800 x=16210 y=26594 sky130_fd_pr__nfet_01v8_lvt
+x m_s m_vint s=19842960,18124 l=4200 w=4200 x=6022 y=9780 sky130_fd_pr__cap_mim_m3_1
+x a_44436_1178# sM2 vdda vss s=59616,1140 d=59616,1140 l=19968 w=0 x=44436 y=1178 sky130_fd_pr__res_xhigh_po_0p69
+x vn1 sd1 vg vss s=46400,1658 d=92800,3316 l=400 w=1600 x=22028 y=26712 sky130_fd_pr__nfet_01v8_lvt
+x vdda vss vss vss d=174000,6116 l=1600 w=3000 x=40542 y=34724 sky130_fd_pr__nfet_01v8
+x m_tb m_tb m_tb m_tb d=116000,4116 l=200 w=2000 x=7666 y=31611 sky130_fd_pr__pfet_01v8_lvt
+x A2_g1 A2_d1 A2_tail A2_tail s=116000,4116 d=116000,4116 l=400 w=2000 x=15052 y=31611 sky130_fd_pr__pfet_01v8_lvt
+x vg iptat_o sMop vdda s=23200,916 d=23200,916 l=800 w=400 x=39972 y=31611 sky130_fd_pr__pfet_01v8_lvt
+x vg dm2 sM2 vdda s=23200,916 d=23200,916 l=800 w=400 x=41924 y=31611 sky130_fd_pr__pfet_01v8_lvt
+x m_xi m_xi vss vss s=46400,1716 d=46400,1716 l=400 w=800 x=13906 y=27630 sky130_fd_pr__nfet_01v8_lvt
+x vdda vss vss vss d=87000,3058 l=1600 w=3000 x=1818 y=38010 sky130_fd_pr__nfet_01v8
+x m_vcm m_xb m_tb m_tb s=116000,4116 d=58000,2058 l=200 w=2000 x=5130 y=31611 sky130_fd_pr__pfet_01v8_lvt
+x ictat_o m_da m_sna vss s=23200,916 d=23200,916 l=800 w=400 x=11154 y=26594 sky130_fd_pr__nfet_01v8_lvt
+x a_31588_1178# m_sTb0 vdda vss s=59616,1140 d=59616,1140 l=2468 w=0 x=31588 y=1178 sky130_fd_pr__res_xhigh_po_0p69
+x A2_g2 A2_d2 A2_tail A2_tail s=116000,4116 d=116000,4116 l=400 w=2000 x=13900 y=31611 sky130_fd_pr__pfet_01v8_lvt
+x vg m_ti m_sTi1 vdda s=23200,858 d=23200,858 l=800 w=800 x=21966 y=31611 sky130_fd_pr__pfet_01v8_lvt
+x vg m_vcm m_sMcm0 vdda s=46400,1716 d=46400,1716 l=800 w=800 x=37524 y=31611 sky130_fd_pr__pfet_01v8_lvt
+x vg dm1 sM1 vdda s=23200,916 d=23200,916 l=800 w=400 x=39972 y=32265 sky130_fd_pr__pfet_01v8_lvt
+x vg e3 sM3 vdda s=23200,916 d=23200,916 l=800 w=400 x=41924 y=32265 sky130_fd_pr__pfet_01v8_lvt
+x m_xb m_xb vss vss s=46400,1716 d=46400,1716 l=400 w=800 x=16786 y=26594 sky130_fd_pr__nfet_01v8_lvt
+x vss x vdda vdda s=4872,284 d=4872,284 l=4000 w=84 x=31396 y=31611 sky130_fd_pr__pfet_01v8
+x vss vss vss vss d=46400,1716 l=400 w=800 x=19266 y=27630 sky130_fd_pr__nfet_01v8_lvt
+x A1_ng A1_d2 vss vss s=46400,1716 d=46400,1716 l=400 w=800 x=19842 y=26594 sky130_fd_pr__nfet_01v8_lvt
+x z x vss vss s=11600,516 d=11600,516 l=400 w=200 x=30174 y=26594 sky130_fd_pr__nfet_01v8
+x x vg vss vss s=4872,284 d=4872,284 l=200 w=84 x=31426 y=27310 sky130_fd_pr__nfet_01v8
+x chop dm1 b vss s=11600,516 d=11600,516 l=100 w=200 x=27494 y=27194 sky130_fd_pr__nfet_01v8_lvt
+x vdda vss vss vss d=174000,6116 l=1600 w=3000 x=25384 y=38010 sky130_fd_pr__nfet_01v8
+x vdda vss vss vss d=87000,3058 l=1600 w=3000 x=1818 y=34724 sky130_fd_pr__nfet_01v8
+x chopb m_nn m_db vss s=11600,516 d=11600,516 l=100 w=200 x=8926 y=27430 sky130_fd_pr__nfet_01v8_lvt
+x vss vss vss vss d=23200,916 l=800 w=400 x=12130 y=27230 sky130_fd_pr__nfet_01v8_lvt
+x a_36896_1178# R2_6 R2_5 vss s=246240,2004 d=246240,2004 l=19568 w=0 x=36896 y=1178 sky130_fd_pr__res_xhigh_po_2p85
+x m_o3 comp vss vss s=11600,516 d=11600,516 l=30 w=200 x=2132 y=27381 sky130_fd_pr__nfet_01v8
+x vss vss vss vss d=46400,1716 l=400 w=800 x=17362 y=26594 sky130_fd_pr__nfet_01v8_lvt
+x m_s m_vint s=19842960,18124 l=4200 w=4200 x=6022 y=5260 sky130_fd_pr__cap_mim_m3_1
+x vn1 vss s=18100560,17324 l=4000 w=4000 x=17926 y=9380 sky130_fd_pr__cap_mim_m3_1
+x vn1 vss s=18100560,17324 l=4000 w=4000 x=17926 y=5060 sky130_fd_pr__cap_mim_m3_1
+x vn2 vg2 sd2 vss s=92800,3316 d=46400,1658 l=400 w=1600 x=26236 y=26712 sky130_fd_pr__nfet_01v8_lvt
+x vdda vss vss vss d=87000,3058 l=1600 w=3000 x=15200 y=38010 sky130_fd_pr__nfet_01v8
+x vdda vss vss vss d=174000,6116 l=1600 w=3000 x=25384 y=34724 sky130_fd_pr__nfet_01v8
+x a_46074_1178# m_sMcm0 vdda vss s=59616,1140 d=59616,1140 l=19968 w=0 x=46074 y=1178 sky130_fd_pr__res_xhigh_po_0p69
+x vdda vss vss vss d=87000,3058 l=1600 w=3000 x=35450 y=38010 sky130_fd_pr__nfet_01v8
+x vss vss vss vss d=46400,1716 l=400 w=800 x=15634 y=27630 sky130_fd_pr__nfet_01v8_lvt
+x chopb e3 A2_g1 vss s=11600,516 d=11600,516 l=100 w=200 x=22828 y=26594 sky130_fd_pr__nfet_01v8_lvt
+x a_45138_1178# sM4 vdda vss s=59616,1140 d=59616,1140 l=19968 w=0 x=45138 y=1178 sky130_fd_pr__res_xhigh_po_0p69
+x vdda vss vss vss d=87000,3058 l=1600 w=3000 x=15200 y=34724 sky130_fd_pr__nfet_01v8
+x vg m_tb m_sTb0 vdda s=46400,1716 d=23200,858 l=800 w=800 x=23800 y=32665 sky130_fd_pr__pfet_01v8_lvt
+x vn1 vss s=18100560,17324 l=4000 w=4000 x=17926 y=740 sky130_fd_pr__cap_mim_m3_1
+x vdda vss vss vss d=87000,3058 l=1600 w=3000 x=35450 y=34724 sky130_fd_pr__nfet_01v8
+x vg m_ti m_sTi0 vdda s=23200,858 d=23200,858 l=800 w=800 x=18416 y=32665 sky130_fd_pr__pfet_01v8_lvt
+x m_xb m_xb vss vss s=46400,1716 d=46400,1716 l=400 w=800 x=16210 y=27630 sky130_fd_pr__nfet_01v8_lvt
+x chop vn2 A2_d1 vss s=11600,516 d=11600,516 l=100 w=200 x=23656 y=26594 sky130_fd_pr__nfet_01v8_lvt
+x vss vss vss s=462400,2720 l=0 w=0 x=24249 y=733 sky130_fd_pr__pnp_05v5_W3p40L3p40
+x m_vbn m_sTc0 m_tc vss s=23200,858 d=46400,1716 l=800 w=800 x=6898 y=26594 sky130_fd_pr__nfet_01v8_lvt
+x vn2 vss s=27612560,21324 l=5000 w=5000 x=11574 y=6060 sky130_fd_pr__cap_mim_m3_1
+x a_40226_1178# R2_10 R2_9 vss s=246240,2004 d=246240,2004 l=19568 w=0 x=40226 y=1178 sky130_fd_pr__res_xhigh_po_2p85
+x vdda vss vss vss d=87000,3058 l=1600 w=3000 x=37108 y=38010 sky130_fd_pr__nfet_01v8
+x A1_tail A1_tail A1_tail A1_tail d=116000,4116 l=400 w=2000 x=8796 y=31611 sky130_fd_pr__pfet_01v8_lvt
+x vg m_ti m_sTi0 vdda s=46400,1716 d=23200,858 l=800 w=800 x=16700 y=31611 sky130_fd_pr__pfet_01v8_lvt
+x vg m_sTb1 m_tb vdda s=23200,858 d=23200,858 l=800 w=800 x=28208 y=32665 sky130_fd_pr__pfet_01v8_lvt
+x a_45840_1178# A2_st vdda vss s=59616,1140 d=59616,1140 l=19968 w=0 x=45840 y=1178 sky130_fd_pr__res_xhigh_po_0p69
+x vss vss vss s=462400,2720 l=0 w=0 x=22961 y=4597 sky130_fd_pr__pnp_05v5_W3p40L3p40
+x vss vss vss s=462400,2720 l=0 w=0 x=28113 y=733 sky130_fd_pr__pnp_05v5_W3p40L3p40
+x vg2 vg2 sMd2 vdda s=46400,1716 d=46400,1716 l=800 w=800 x=36548 y=32665 sky130_fd_pr__pfet_01v8_lvt
+x A1_g1 A1_d1 A1_tail A1_tail s=116000,4116 d=116000,4116 l=400 w=2000 x=9372 y=31611 sky130_fd_pr__pfet_01v8_lvt
+x m_xb m_d vss vss s=46400,1716 d=46400,1716 l=400 w=800 x=16786 y=27630 sky130_fd_pr__nfet_01v8_lvt
+x vdda vss vss vss d=87000,3058 l=1600 w=3000 x=37108 y=34724 sky130_fd_pr__nfet_01v8
+x a_44904_1178# sMop vdda vss s=59616,1140 d=59616,1140 l=19968 w=0 x=44904 y=1178 sky130_fd_pr__res_xhigh_po_0p69
+x A1_ng A1_d1 vss vss s=46400,1716 d=46400,1716 l=400 w=800 x=19842 y=27630 sky130_fd_pr__nfet_01v8_lvt
+x a_29666_1178# sd1 vss vss s=59616,1140 d=59616,1140 l=168 w=0 x=29666 y=1178 sky130_fd_pr__res_xhigh_po_0p69
+x z x vss vss s=11600,516 d=11600,516 l=400 w=200 x=30750 y=26594 sky130_fd_pr__nfet_01v8
+x m_s m_ti m_vint m_ti s=58000,2058 d=116000,4116 l=200 w=2000 x=1722 y=31611 sky130_fd_pr__pfet_01v8_lvt
+x vss vss vss vss d=46400,1716 l=400 w=800 x=17362 y=27630 sky130_fd_pr__nfet_01v8_lvt
+x vss vss vss s=462400,2720 l=0 w=0 x=28113 y=5885 sky130_fd_pr__pnp_05v5_W3p40L3p40
+x vg m_sTb1 m_tb vdda s=23200,858 d=46400,1716 l=800 w=800 x=29924 y=32665 sky130_fd_pr__pfet_01v8_lvt
+x vss c vss s=462400,2720 l=0 w=0 x=26825 y=4597 sky130_fd_pr__pnp_05v5_W3p40L3p40
+x chopb b A1_g2 vss s=11600,516 d=11600,516 l=100 w=200 x=18438 y=28230 sky130_fd_pr__nfet_01v8_lvt
+x chopb a A1_g1 vss s=11600,516 d=11600,516 l=100 w=200 x=18162 y=26594 sky130_fd_pr__nfet_01v8_lvt
+x vss c vss s=462400,2720 l=0 w=0 x=25537 y=4597 sky130_fd_pr__pnp_05v5_W3p40L3p40
+x m_vcm m_tb m_xb m_tb s=58000,2058 d=116000,4116 l=200 w=2000 x=5388 y=31611 sky130_fd_pr__pfet_01v8_lvt
+x bs iptat_o m_d vss s=11600,516 d=11600,516 l=100 w=200 x=8374 y=26594 sky130_fd_pr__nfet_01v8_lvt
+x m_d vss s=18100560,17324 l=4000 w=4000 x=570 y=740 sky130_fd_pr__cap_mim_m3_1
+x vss c vss s=462400,2720 l=0 w=0 x=24249 y=4597 sky130_fd_pr__pnp_05v5_W3p40L3p40
+x vdda vdda vdda vdda d=23200,916 l=800 w=400 x=43876 y=31611 sky130_fd_pr__pfet_01v8_lvt
+x m_ti m_ti m_ti m_ti d=58000,2058 l=200 w=2000 x=454 y=31611 sky130_fd_pr__pfet_01v8_lvt
+x vg z sMys vdda s=46400,1716 d=46400,1716 l=800 w=800 x=35572 y=32665 sky130_fd_pr__pfet_01v8_lvt
+x z x vss vss s=11600,516 d=11600,516 l=400 w=200 x=30174 y=27194 sky130_fd_pr__nfet_01v8
+x vss e3 vss s=462400,2720 l=0 w=0 x=22961 y=3309 sky130_fd_pr__pnp_05v5_W3p40L3p40
+x m_d m_tb m_d m_tb s=58000,2058 d=116000,4116 l=200 w=2000 x=6656 y=31611 sky130_fd_pr__pfet_01v8_lvt
+x chop dm2 a vss s=11600,516 d=11600,516 l=100 w=200 x=27770 y=26594 sky130_fd_pr__nfet_01v8_lvt
+x vg m_tb m_sTb1 vdda s=46400,1716 d=23200,858 l=800 w=800 x=27350 y=32665 sky130_fd_pr__pfet_01v8_lvt
+x vdda vdda vdda vdda d=23200,916 l=800 w=400 x=43876 y=32265 sky130_fd_pr__pfet_01v8_lvt
+x m_o2 m_o3 vss vss s=11600,516 d=11600,516 l=100 w=200 x=2338 y=27412 sky130_fd_pr__nfet_01v8
+x a_43500_1178# sMd1 vdda vss s=59616,1140 d=59616,1140 l=19968 w=0 x=43500 y=1178 sky130_fd_pr__res_xhigh_po_0p69
+x vss vss vss s=462400,2720 l=0 w=0 x=28113 y=2021 sky130_fd_pr__pnp_05v5_W3p40L3p40
+x vdda vss vss vss d=87000,3058 l=1600 w=3000 x=5134 y=38010 sky130_fd_pr__nfet_01v8
+x m_vbn m_sTc0 m_tc vss s=23200,858 d=46400,1716 l=800 w=800 x=6898 y=27630 sky130_fd_pr__nfet_01v8_lvt
+x vdda vss vss vss d=87000,3058 l=1600 w=3000 x=13542 y=38010 sky130_fd_pr__nfet_01v8
+x m_s m_vint s=19842960,18124 l=4200 w=4200 x=470 y=9580 sky130_fd_pr__cap_mim_m3_1
+x a_46542_1178# m_snb vss vss s=59616,1140 d=59616,1140 l=19968 w=0 x=46542 y=1178 sky130_fd_pr__res_xhigh_po_0p69
+x a_35564_1178# R2_4 R2_3 vss s=246240,2004 d=246240,2004 l=19568 w=0 x=35564 y=1178 sky130_fd_pr__res_xhigh_po_2p85
+x m_tb m_tb m_tb m_tb d=58000,2058 l=200 w=2000 x=7924 y=31611 sky130_fd_pr__pfet_01v8_lvt
+x chopb A1_ng A1_d1 vss s=11600,516 d=11600,516 l=100 w=200 x=18714 y=26594 sky130_fd_pr__nfet_01v8_lvt
+x vdda vss vss vss d=174000,6116 l=1600 w=3000 x=33792 y=38010 sky130_fd_pr__nfet_01v8
+x chop m_nn m_da vss s=11600,516 d=11600,516 l=100 w=200 x=8926 y=26594 sky130_fd_pr__nfet_01v8_lvt
+x vg m_tb m_sTb0 vdda s=23200,858 d=23200,858 l=800 w=800 x=25516 y=32665 sky130_fd_pr__pfet_01v8_lvt
+x a_45606_1178# sMd2 vdda vss s=59616,1140 d=59616,1140 l=19968 w=0 x=45606 y=1178 sky130_fd_pr__res_xhigh_po_0p69
+x vss c vss s=462400,2720 l=0 w=0 x=26825 y=3309 sky130_fd_pr__pnp_05v5_W3p40L3p40
+x vdda vss vss vss d=87000,3058 l=1600 w=3000 x=5134 y=34724 sky130_fd_pr__nfet_01v8
+x vss a vss s=462400,2720 l=0 w=0 x=25537 y=3309 sky130_fd_pr__pnp_05v5_W3p40L3p40
+x vdda vss vss vss d=87000,3058 l=1600 w=3000 x=13542 y=34724 sky130_fd_pr__nfet_01v8
+x m_s m_vint m_ti m_ti s=116000,4116 d=58000,2058 l=200 w=2000 x=2098 y=31611 sky130_fd_pr__pfet_01v8_lvt
+x vss vss vss vss d=46400,1716 l=200 w=800 x=2820 y=26594 sky130_fd_pr__nfet_01v8_lvt
+x vss vss vss vss d=46400,1716 l=200 w=800 x=3948 y=26594 sky130_fd_pr__nfet_01v8_lvt
+x vss c vss s=462400,2720 l=0 w=0 x=24249 y=3309 sky130_fd_pr__pnp_05v5_W3p40L3p40
+x vdda vss vss vss d=174000,6116 l=1600 w=3000 x=33792 y=34724 sky130_fd_pr__nfet_01v8
+x vg m_tb m_sTb0 vdda s=46400,1716 d=23200,858 l=800 w=800 x=23800 y=31611 sky130_fd_pr__pfet_01v8_lvt
+x vg m_ti m_sTi0 vdda s=23200,858 d=23200,858 l=800 w=800 x=18416 y=31611 sky130_fd_pr__pfet_01v8_lvt
+x vdda vdda vdda vdda d=23200,916 l=800 w=400 x=38996 y=31611 sky130_fd_pr__pfet_01v8_lvt
+x vg e3 sM3 vdda s=23200,916 d=23200,916 l=800 w=400 x=40948 y=31611 sky130_fd_pr__pfet_01v8_lvt
+x m_ti m_ti m_ti m_ti d=116000,4116 l=200 w=2000 x=3366 y=31611 sky130_fd_pr__pfet_01v8_lvt
+x ictat_o m_db m_snb vss s=23200,916 d=23200,916 l=800 w=400 x=10178 y=26594 sky130_fd_pr__nfet_01v8_lvt
+x chop vn1 A1_d1 vss s=11600,516 d=11600,516 l=100 w=200 x=18990 y=26594 sky130_fd_pr__nfet_01v8_lvt
+x vg m_sTb1 m_tb vdda s=23200,858 d=23200,858 l=800 w=800 x=28208 y=31611 sky130_fd_pr__pfet_01v8_lvt
+x vdda vdda vdda vdda d=23200,916 l=800 w=400 x=38996 y=32265 sky130_fd_pr__pfet_01v8_lvt
+x vg dm2 sM2 vdda s=23200,916 d=23200,916 l=800 w=400 x=40948 y=32265 sky130_fd_pr__pfet_01v8_lvt
+x m_s m_vint s=19842960,18124 l=4200 w=4200 x=470 y=5060 sky130_fd_pr__cap_mim_m3_1
+x vg A1_tail A1_st vdda s=46400,1716 d=46400,1716 l=800 w=800 x=36548 y=31611 sky130_fd_pr__pfet_01v8_lvt
+x A2_tail A2_tail A2_tail A2_tail d=116000,4116 l=400 w=2000 x=15628 y=31611 sky130_fd_pr__pfet_01v8_lvt
+x a_38894_1178# R2_8 R2_7 vss s=246240,2004 d=246240,2004 l=19568 w=0 x=38894 y=1178 sky130_fd_pr__res_xhigh_po_2p85
+x z x vss vss s=11600,516 d=11600,516 l=400 w=200 x=30750 y=27194 sky130_fd_pr__nfet_01v8
+x chop ictat_o m_db vss s=11600,516 d=11600,516 l=100 w=200 x=8650 y=27430 sky130_fd_pr__nfet_01v8_lvt
+x a_44202_1178# sM1 vdda vss s=59616,1140 d=59616,1140 l=19968 w=0 x=44202 y=1178 sky130_fd_pr__res_xhigh_po_0p69
+x ictat_o m_db m_snb vss s=23200,916 d=23200,916 l=800 w=400 x=11154 y=27230 sky130_fd_pr__nfet_01v8_lvt
+x chop e3 A2_g2 vss s=11600,516 d=11600,516 l=100 w=200 x=23104 y=26594 sky130_fd_pr__nfet_01v8_lvt
+x vg m_sTi1 m_ti vdda s=23200,858 d=23200,858 l=800 w=800 x=21108 y=32665 sky130_fd_pr__pfet_01v8_lvt
+x bs m_bsb vss vss s=11600,516 d=11600,516 l=30 w=200 x=1926 y=27381 sky130_fd_pr__nfet_01v8
+x a_47244_1178# vss vss vss s=59616,1140 l=19968 w=0 x=47244 y=1178 sky130_fd_pr__res_xhigh_po_0p69
+x a_32900_1178# vss vss vss s=246240,2004 l=19568 w=0 x=32900 y=1178 sky130_fd_pr__res_xhigh_po_2p85
+x a_32290_1178# vss vss vss s=59616,1140 l=2468 w=0 x=32290 y=1178 sky130_fd_pr__res_xhigh_po_0p69
+x m_vcm m_tb m_xb m_tb s=58000,2058 d=116000,4116 l=200 w=2000 x=7290 y=31611 sky130_fd_pr__pfet_01v8_lvt
+x vg m_sTb1 m_tb vdda s=23200,858 d=46400,1716 l=800 w=800 x=29924 y=31611 sky130_fd_pr__pfet_01v8_lvt
+x vg m_sTi0 m_ti vdda s=23200,858 d=46400,1716 l=800 w=800 x=19274 y=32665 sky130_fd_pr__pfet_01v8_lvt
+x a_46308_1178# m_sna vss vss s=59616,1140 d=59616,1140 l=19968 w=0 x=46308 y=1178 sky130_fd_pr__res_xhigh_po_0p69
+x m_vint m_o2 m_tc vss s=46400,1716 d=46400,1716 l=200 w=800 x=3196 y=26594 sky130_fd_pr__nfet_01v8_lvt
+x a_31354_1178# m_sTi1 vdda vss s=59616,1140 d=59616,1140 l=2468 w=0 x=31354 y=1178 sky130_fd_pr__res_xhigh_po_0p69
+x chop f A2_g1 vss s=11600,516 d=11600,516 l=100 w=200 x=22828 y=28230 sky130_fd_pr__nfet_01v8_lvt
+x a_43968_1178# A1_st vdda vss s=59616,1140 d=59616,1140 l=19968 w=0 x=43968 y=1178 sky130_fd_pr__res_xhigh_po_0p69
+x vg m_sTi1 m_ti vdda s=23200,858 d=46400,1716 l=800 w=800 x=22824 y=32665 sky130_fd_pr__pfet_01v8_lvt
+x vg m_tb m_sTb1 vdda s=23200,858 d=23200,858 l=800 w=800 x=29066 y=32665 sky130_fd_pr__pfet_01v8_lvt
+x vss vss vss vss d=46400,1716 l=200 w=800 x=2820 y=27630 sky130_fd_pr__nfet_01v8_lvt
+x chopb dm2 b vss s=11600,516 d=11600,516 l=100 w=200 x=27770 y=27194 sky130_fd_pr__nfet_01v8_lvt
+x m_vcm m_xb m_tb m_tb s=116000,4116 d=58000,2058 l=200 w=2000 x=7032 y=31611 sky130_fd_pr__pfet_01v8_lvt
+x vg vg sMd1 vdda s=46400,1716 d=46400,1716 l=800 w=800 x=35572 y=31611 sky130_fd_pr__pfet_01v8_lvt
+x vss vss vss vss d=46400,1716 l=200 w=800 x=3948 y=27630 sky130_fd_pr__nfet_01v8_lvt
+x a_42224_1178# vss vss vss s=246240,2004 l=19568 w=0 x=42224 y=1178 sky130_fd_pr__res_xhigh_po_2p85
+x z x vss vss s=11600,516 d=11600,516 l=400 w=200 x=31326 y=26594 sky130_fd_pr__nfet_01v8
+x chopb vn2 A2_d2 vss s=11600,516 d=11600,516 l=100 w=200 x=23656 y=28230 sky130_fd_pr__nfet_01v8_lvt
+x vdda vdda vdda vdda d=23200,916 l=800 w=400 x=46804 y=31611 sky130_fd_pr__pfet_01v8_lvt
+x m_vbn m_tc m_sTc0 vss s=23200,858 d=23200,858 l=800 w=800 x=6040 y=26594 sky130_fd_pr__nfet_01v8_lvt
+x vn1 vss s=18100560,17324 l=4000 w=4000 x=17926 y=13700 sky130_fd_pr__cap_mim_m3_1
+x chopb A2_ng A2_d1 vss s=11600,516 d=11600,516 l=100 w=200 x=23380 y=26594 sky130_fd_pr__nfet_01v8_lvt
+x vdda vss vss vss d=87000,3058 l=1600 w=3000 x=3476 y=38010 sky130_fd_pr__nfet_01v8
+x vg m_tb m_sTb1 vdda s=46400,1716 d=23200,858 l=800 w=800 x=27350 y=31611 sky130_fd_pr__pfet_01v8_lvt
+x vss vss vss vss d=46400,1716 l=400 w=800 x=13330 y=26594 sky130_fd_pr__nfet_01v8_lvt
+x vdda vss vss vss d=87000,3058 l=1600 w=3000 x=11884 y=38010 sky130_fd_pr__nfet_01v8
+x vg m_sTi0 m_ti vdda s=23200,858 d=23200,858 l=800 w=800 x=17558 y=32665 sky130_fd_pr__pfet_01v8_lvt
+x m_o1 m_o1 vdda vdda s=46400,1716 d=46400,1716 l=200 w=800 x=1090 y=26639 sky130_fd_pr__pfet_01v8_lvt
+x vdda vdda vdda vdda d=23200,916 l=800 w=400 x=46804 y=32265 sky130_fd_pr__pfet_01v8_lvt
+x chop chopb vss vss s=11600,516 d=11600,516 l=30 w=200 x=2614 y=27381 sky130_fd_pr__nfet_01v8
+x A2_ng A2_d1 vss vss s=46400,1716 d=46400,1716 l=400 w=800 x=25084 y=26594 sky130_fd_pr__nfet_01v8_lvt
+x vdda vss vss vss d=87000,3058 l=1600 w=3000 x=3476 y=34724 sky130_fd_pr__nfet_01v8
+x m_tb m_tb m_tb m_tb d=116000,4116 l=200 w=2000 x=4496 y=31611 sky130_fd_pr__pfet_01v8_lvt
+x vg m_ti m_sTi1 vdda s=46400,1716 d=23200,858 l=800 w=800 x=20250 y=32665 sky130_fd_pr__pfet_01v8_lvt
+x vg m_tb m_sTb0 vdda s=23200,858 d=23200,858 l=800 w=800 x=25516 y=31611 sky130_fd_pr__pfet_01v8_lvt
+x m_s m_vint s=19842960,18124 l=4200 w=4200 x=6022 y=740 sky130_fd_pr__cap_mim_m3_1
+x a_34232_1178# R2_2 R2_1 vss s=246240,2004 d=246240,2004 l=19568 w=0 x=34232 y=1178 sky130_fd_pr__res_xhigh_po_2p85
+C m_ti m_tb 13.9
+C m_ti A1_tail 2.5
+C m_ti A2_tail 6.5
+C m_ti vdda 8.9
+C m_ti m_vcm 9.8
+C m_ti m_s 5.9
+C m_ti m_xi 8.5
+C m_ti m_vint 5.0
+C m_ti vg 11.3
+C m_tb A1_tail 3.1
+C m_tb A2_tail 9.6
+C m_tb vdda 5.5
+C m_tb m_vcm 21.4
+C m_tb m_d 11.6
+C m_tb m_xb 8.4
+C m_tb A1_g1 4.8
+C m_tb vg 10.3
+C m_tb m_sTb0 2.0
+C m_tb m_sTb1 2.0
+C m_tb m_vbn 2.9
+C m_tb e3 4.1
+C A1_tail A2_tail 2.8
+C A1_tail vdda 10.9
+C A1_tail m_vcm 14.4
+C A1_tail A1_g1 4.7
+C A1_tail A1_g2 4.7
+C A1_tail A1_d1 5.2
+C A1_tail A1_d2 5.0
+C A2_tail vdda 2.2
+C A2_tail A2_g1 4.7
+C A2_tail A2_g2 5.0
+C A2_tail A2_d1 5.1
+C A2_tail A2_d2 4.9
+C A2_tail vg 2.0
+C vdda m_s 3.2
+C vdda vg 88.6
+C vdda m_sTi0 3.8
+C vdda m_sTi1 2.7
+C vdda m_sTb0 2.4
+C vdda m_sTb1 3.3
+C vdda vg2 9.8
+C vdda z 3.9
+C vdda m_vbn 14.7
+C vdda m_sMcm0 2.5
+C vdda sMop 3.0
+C vdda f 2.5
+C vdda ictat_o 3.9
+C vdda m_o1 5.5
+C vdda m_o3 2.3
+C vdda chopb 14.6
+C vdda m_tc 2.8
+C vdda b 5.4
+C vdda comp 2.0
+C m_vcm m_s 2.2
+C m_vcm m_xi 2.3
+C m_vcm m_vint 8.4
+C m_vcm m_d 5.1
+C m_vcm m_xb 2.6
+C m_vcm vg 2.1
+C m_vcm m_sTc0 12.0
+C m_vcm m_snb 3.5
+C m_s m_vint 397.9
+C m_s m_d 4.3
+C m_xi m_vint 12.8
+C m_vint m_d 4.7
+C m_vint m_xb 4.8
+C m_vint vn2 3.9
+C m_d m_xb 11.9
+C m_d m_vbn 2.9
+C m_d iptat_o 4.3
+C m_d ictat_o 6.7
+C A1_g1 A1_g2 2.5
+C A1_g1 m_vbn 4.9
+C A1_g2 A1_d2 3.0
+C A1_g2 m_vbn 4.8
+C A1_g2 ictat_o 3.7
+C A1_d1 A1_d2 6.4
+C A1_d1 ictat_o 5.5
+C A1_d2 A2_d1 3.6
+C A2_g1 A2_g2 7.2
+C A2_g1 m_sTi1 2.8
+C A2_g1 ictat_o 5.1
+C A2_g2 e3 2.6
+C A2_d1 A2_d2 7.8
+C A2_d2 vg 4.1
+C vg m_sTi0 4.9
+C vg m_sTi1 3.7
+C vg m_sTb0 6.1
+C vg m_sTb1 4.6
+C vg z 2.8
+C vg sMys 3.4
+C vg m_vbn 3.0
+C vg x 3.5
+C vg e3 7.1
+C vg iptat_o 3.7
+C vg ictat_o 6.2
+C m_sTi0 m_sTi1 8.6
+C m_sTi1 m_sTb0 4.9
+C m_sTb0 m_sTb1 5.5
+C m_sTb0 b 2.3
+C m_sTb1 m_sTc0 4.6
+C vg2 sMd2 2.8
+C vg2 m_sMbp0 4.1
+C vg2 dm1 6.6
+C vg2 ictat_o 5.5
+C A2_st m_sMcm0 4.3
+C A2_st e3 4.0
+C A2_st f 5.5
+C A2_st sMoc 4.6
+C z x 3.9
+C sMys A1_st 4.3
+C sMys sMop 4.4
+C sMys f 4.1
+C sMd2 sM4 4.1
+C sMd2 ictat_o 4.2
+C m_vbn e3 7.4
+C m_vbn iptat_o 10.4
+C m_vbn ictat_o 5.8
+C m_vbn m_tc 5.9
+C m_vbn m_sTc0 5.2
+C m_vbn vn1 2.2
+C m_vbn vn2 2.2
+C sMd1 A1_st 3.2
+C sMd1 sM1 3.3
+C A1_st m_sMcm0 3.1
+C dm1 dm2 7.5
+C dm1 iptat_o 9.1
+C dm1 f 8.0
+C sM1 sMop 4.2
+C dm2 ictat_o 4.0
+C dm2 m_sna 6.7
+C sM2 sM3 5.7
+C sM4 sMoc 5.7
+C m_o2 chop 2.6
+C m_bsb chop 4.2
+C chopb b 5.0
+C chopb chop 10.1
+C m_sTc0 m_sna 2.2
+C m_sTc0 vn2 6.5
+C m_sna m_snb 4.3
+C m_sna vn2 6.2
+C m_snb b 2.9
+C m_snb m_sbn 2.2
+C a sd1 2.3
+C sd1 sd2 2.2
+C bs chop 5.6
+C vdd0 24.3
+R vdd 159
+= vdd XRflt.R1
+C comp0 3.9
+R comp 2045
+= comp Xm_Mi2n.D
+= comp Xm_Mi2p.D
+C chop0 33.4
+R chop 6175
+= chop XSd2.G
+= chop XA2_Sob1.G
+= chop XA2_Sib1.G
+= chop XSd3.G
+= chop XA2_Sob2.G
+= chop XA2_Sib2.G
+= chop XA1_Sib1.G
+= chop XA1_Sob1.G
+= chop XA1_Sib2.G
+= chop XA1_Sob2.G
+= chop Xm_Sn3.G
+= chop XMcbn.G
+= chop XMcbp.G
+= chop Xm_Sn4.G
+C bs0 5.3
+R bs 1980
+= bs Xm_Sc1.G
+= bs Xm_Mbi.G
+= bs Xm_Mbp.G
+= bs Xm_Sp2.G
+= vss XRflt.B
+= vss XRlong.R2_17
+= vss XRlong.R1_17
+= vss XRlong.R2_15
+= vss XRlong.R2_14
+= vss XRlong.R2_13
+= vss XRlong.R2_0
+= vss XRlong.R1_0
+= vss XRlong.B
+= vss XRchain.R2_14
+= vss XRchain.R1_14
+= vss XRchain.R1_13
+= vss XRchain.R2_0
+= vss XRchain.R1_0
+= vss XRchain.B
+= vss XCdec0_9.S3
+= vss XCdec0_9.D2
+= vss XCdec0_9.S1
+= vss XCdec0_9.D0
+= vss XCdec0_11.S2
+= vss XCdec0_11.D2
+= vss XCdec0_11.S1
+= vss XCdec0_11.D0
+= vss XCdec0_8.S3
+= vss XCdec0_8.D2
+= vss XCdec0_8.S1
+= vss XCdec0_8.D0
+= vss XCdec0_10.S2
+= vss XCdec0_10.D2
+= vss XCdec0_10.S1
+= vss XCdec0_10.D0
+= vss XMx.G
+= vss XMsu.S
+= vss XMx2_7.S
+= vss XCdec0_7.S4
+= vss XCdec0_7.D4
+= vss XCdec0_7.S3
+= vss XCdec0_7.D2
+= vss XCdec0_7.S1
+= vss XCdec0_7.D0
+= vss XCdec0_6.S4
+= vss XCdec0_6.D4
+= vss XCdec0_6.S3
+= vss XCdec0_6.D2
+= vss XCdec0_6.S1
+= vss XCdec0_6.D0
+= vss XMx2_6.S
+= vss XMx2_4.S
+= vss XMx2_2.S
+= vss XMx2_0.S
+= vss XDUM39.G
+= vss XDUM39.S
+= vss XDUM39.D
+= vss XA2_Mn2_h0.S
+= vss XA2_Mn1_h0.S
+= vss XDUM37.G
+= vss XDUM37.S
+= vss XDUM37.D
+= vss XDUM35.G
+= vss XDUM35.S
+= vss XDUM35.D
+= vss XMx2_5.S
+= vss XMx2_3.S
+= vss XMx2_1.S
+= vss XMnd.S
+= vss XDUM38.G
+= vss XDUM38.S
+= vss XDUM38.D
+= vss XA2_Mn1_h1.S
+= vss XA2_Mn2_h1.S
+= vss XDUM36.G
+= vss XDUM36.S
+= vss XDUM36.D
+= vss XDUM34.G
+= vss XDUM34.S
+= vss XDUM34.D
+= vss XRd2.R2
+= vss XRd2.B
+= vss XRshort.R2_6
+= vss XRshort.R1_6
+= vss XRshort.R2_5
+= vss XRshort.R2_0
+= vss XRshort.R1_0
+= vss XRshort.B
+= vss XRd1.R2
+= vss XRd1.B
+= vss XDUM15.Base
+= vss XDUM15.Collector
+= vss XDUM15.Emitter
+= vss XDUM14.Base
+= vss XDUM14.Collector
+= vss XDUM14.Emitter
+= vss XDUM10.Base
+= vss XDUM10.Collector
+= vss XDUM10.Emitter
+= vss XQ2h.Base
+= vss XQ2h.Collector
+= vss Xm_Q4.Base
+= vss Xm_Q4.Collector
+= vss XQ2e.Base
+= vss XQ2e.Collector
+= vss XDUM8.Base
+= vss XDUM8.Collector
+= vss XDUM8.Emitter
+= vss XQ2c.Base
+= vss XQ2c.Collector
+= vss XDUM6.Base
+= vss XDUM6.Collector
+= vss XDUM6.Emitter
+= vss XDUM5.Base
+= vss XDUM5.Collector
+= vss XDUM5.Emitter
+= vss XDUM4.Base
+= vss XDUM4.Collector
+= vss XDUM4.Emitter
+= vss XQ2b.Base
+= vss XQ2b.Collector
+= vss XQ1.Base
+= vss XQ1.Collector
+= vss XQ2g.Base
+= vss XQ2g.Collector
+= vss XDUM13.Base
+= vss XDUM13.Collector
+= vss XDUM13.Emitter
+= vss XDUM12.Base
+= vss XDUM12.Collector
+= vss XDUM12.Emitter
+= vss XDUM11.Base
+= vss XDUM11.Collector
+= vss XDUM11.Emitter
+= vss XQ2f.Base
+= vss XQ2f.Collector
+= vss XDUM9.Base
+= vss XDUM9.Collector
+= vss XDUM9.Emitter
+= vss XQ2d.Base
+= vss XQ2d.Collector
+= vss XQ3.Base
+= vss XQ3.Collector
+= vss XQ2a.Base
+= vss XQ2a.Collector
+= vss XDUM7.Base
+= vss XDUM7.Collector
+= vss XDUM7.Emitter
+= vss XDUM3.Base
+= vss XDUM3.Collector
+= vss XDUM3.Emitter
+= vss XDUM2.Base
+= vss XDUM2.Collector
+= vss XDUM2.Emitter
+= vss XCdec0_5.S4
+= vss XCdec0_5.D4
+= vss XCdec0_5.S3
+= vss XCdec0_5.D2
+= vss XCdec0_5.S1
+= vss XCdec0_5.D0
+= vss XCdec0_4.S4
+= vss XCdec0_4.D4
+= vss XCdec0_4.S3
+= vss XCdec0_4.D2
+= vss XCdec0_4.S1
+= vss XCdec0_4.D0
+= vss XA1_Mn2_h0.S
+= vss XDUM33.G
+= vss XDUM33.S
+= vss XDUM33.D
+= vss XA1_Mn1_h0.S
+= vss Xm_Mn2b_h0.S
+= vss XDUM31.G
+= vss XDUM31.S
+= vss XDUM31.D
+= vss XDUM29.G
+= vss XDUM29.S
+= vss XDUM29.D
+= vss Xm_Mn1b_h0.S
+= vss Xm_Mn2i_h0.S
+= vss XDUM27.G
+= vss XDUM27.S
+= vss XDUM27.D
+= vss XDUM25.G
+= vss XDUM25.S
+= vss XDUM25.D
+= vss Xm_Mn1i_h0.S
+= vss XA1_Mn1_h1.S
+= vss XDUM32.G
+= vss XDUM32.S
+= vss XDUM32.D
+= vss XA1_Mn2_h1.S
+= vss Xm_Mn1b_h1.S
+= vss XDUM30.G
+= vss XDUM30.S
+= vss XDUM30.D
+= vss XDUM28.G
+= vss XDUM28.S
+= vss XDUM28.D
+= vss Xm_Mn2b_h1.S
+= vss Xm_Mn1i_h1.S
+= vss XDUM26.G
+= vss XDUM26.S
+= vss XDUM26.D
+= vss XDUM24.G
+= vss XDUM24.S
+= vss XDUM24.D
+= vss Xm_Mn2i_h1.S
+= vss XDUM22.G
+= vss XDUM22.S
+= vss XDUM22.D
+= vss XDUM23.G
+= vss XDUM23.S
+= vss XDUM23.D
+= vss XCc23.C2
+= vss XCc13.C2
+= vss XCc22.C2
+= vss XCc12.C2
+= vss XCc21.C2
+= vss XCc11.C2
+= vss XCc10.C2
+= vss XCc20.C2
+= vss XCdec0_3.S4
+= vss XCdec0_3.D4
+= vss XCdec0_3.S3
+= vss XCdec0_3.D2
+= vss XCdec0_3.S1
+= vss XCdec0_3.D0
+= vss XCdec0_1.S4
+= vss XCdec0_1.D4
+= vss XCdec0_1.S3
+= vss XCdec0_1.D2
+= vss XCdec0_1.S1
+= vss XCdec0_1.D0
+= vss XCdec0_0.S4
+= vss XCdec0_0.D4
+= vss XCdec0_0.S3
+= vss XCdec0_0.D2
+= vss XCdec0_0.S1
+= vss XCdec0_0.D0
+= vss XCdec0_2.S4
+= vss XCdec0_2.D4
+= vss XCdec0_2.S3
+= vss XCdec0_2.D2
+= vss XCdec0_2.S1
+= vss XCdec0_2.D0
+= vss XDUM19.G
+= vss XDUM19.S
+= vss XDUM19.D
+= vss XDUM17.G
+= vss XDUM17.S
+= vss XDUM17.D
+= vss XMcbn.S
+= vss Xm_Mi2n.S
+= vss Xm_Mi1n.S
+= vss Xm_Mbi.S
+= vss XDUM20.G
+= vss XDUM20.S
+= vss XDUM20.D
+= vss XDUM21.G
+= vss XDUM21.S
+= vss XDUM21.D
+= vss XDUM18.G
+= vss XDUM18.S
+= vss XDUM18.D
+= vss XDUM16.G
+= vss XDUM16.S
+= vss XDUM16.D
+= vss Xm_Cd.C2
+R a_47854_1178# 12876
+R a_47244_1178# 289391
+R a_47010_1178# 289391
+R a_46776_1178# 289391
+R a_46542_1178# 289391
+R a_46308_1178# 289391
+R a_46074_1178# 289391
+R a_45840_1178# 289391
+R a_45606_1178# 289391
+R a_45372_1178# 289391
+R a_45138_1178# 289391
+R a_44904_1178# 289391
+R a_44670_1178# 289391
+R a_44436_1178# 289391
+R a_44202_1178# 289391
+R a_43968_1178# 289391
+R a_43734_1178# 289391
+R a_43500_1178# 289391
+R a_43266_1178# 289391
+R a_42224_1178# 68660
+R a_41558_1178# 68660
+C R2_110 2.5
+R R2_11 188
+= R2_11 XRchain.R2_13
+= R2_11 XRchain.R2_12
+R a_40892_1178# 68660
+R a_40226_1178# 68660
+C R2_100 3.0
+R R2_10 195
+= R2_10 XRchain.R1_12
+= R2_10 XRchain.R1_11
+C R2_90 2.2
+R R2_9 188
+= R2_9 XRchain.R2_11
+= R2_9 XRchain.R2_10
+R a_39560_1178# 68660
+R a_38894_1178# 68660
+C R2_80 2.6
+R R2_8 195
+= R2_8 XRchain.R1_10
+= R2_8 XRchain.R1_9
+C R2_70 2.2
+R R2_7 188
+= R2_7 XRchain.R2_9
+= R2_7 XRchain.R2_8
+R a_38228_1178# 68660
+R a_37562_1178# 68660
+R a_36896_1178# 68660
+C R2_60 2.9
+R R2_6 196
+= R2_6 XRchain.R1_8
+= R2_6 XRchain.R1_6
+C R2_50 2.2
+R R2_5 188
+= R2_5 XRchain.R2_6
+= R2_5 XRchain.R2_5
+R a_36230_1178# 68660
+R a_35564_1178# 68660
+C R2_40 2.6
+R R2_4 195
+= R2_4 XRchain.R1_5
+= R2_4 XRchain.R1_4
+C R2_30 2.2
+R R2_3 188
+= R2_3 XRchain.R2_4
+= R2_3 XRchain.R2_3
+R a_34898_1178# 68660
+R a_34232_1178# 68660
+C R2_20 2.6
+R R2_2 195
+= R2_2 XRchain.R1_3
+= R2_2 XRchain.R1_2
+C R2_10 2.5
+R R2_1 188
+= R2_1 XRchain.R2_2
+= R2_1 XRchain.R2_1
+R a_33566_1178# 68660
+R a_32900_1178# 68660
+R a_32290_1178# 35768
+R a_32056_1178# 35768
+R a_31822_1178# 35768
+R a_31588_1178# 35768
+R a_31354_1178# 35768
+R a_31120_1178# 35768
+R a_30886_1178# 35768
+R a_30276_1178# 150261
+R a_29666_1178# 2435
+C c0 105.2
+R c 6569
+= c XRchain.R2_7
+= c XQ2h.Emitter
+= c XQ2e.Emitter
+= c XQ2c.Emitter
+= c XQ2b.Emitter
+= c XQ2g.Emitter
+= c XQ2f.Emitter
+= c XQ2d.Emitter
+= c XQ2a.Emitter
+C m_sbn0 8.6
+R m_sbn 2020
+= m_sbn XRlong.R1_15
+= m_sbn Xm_Mbn.S
+C sd20 6.0
+R sd2 3903
+= sd2 XMdrv2.S1
+= sd2 XRd2.R1
+C vn20 259.5
+R vn2 2635
+= vn2 XA2_Soa2.D
+= vn2 XMdrv2.G1
+= vn2 XMdrv2.G0
+= vn2 XA2_Sob2.D
+= vn2 XCc23.C1
+= vn2 XCc22.C1
+= vn2 XCc21.C1
+= vn2 XCc20.C1
+C A2_ng0 5.5
+R A2_ng 3586
+= A2_ng XA2_Mn2_h0.G
+= A2_ng XA2_Mn1_h0.G
+= A2_ng XA2_Sob1.D
+= A2_ng XA2_Mn1_h1.G
+= A2_ng XA2_Mn2_h1.G
+= A2_ng XA2_Soa1.D
+C sd10 10.1
+R sd1 3933
+= sd1 XMdrv1.S1
+= sd1 XRd1.R1
+C a0 32.2
+R a 2911
+= a XSd3.S
+= a XSd0.S
+= a XQ1.Emitter
+= a XA1_Sia1.D
+= a XA1_Sib2.D
+C vn10 174.1
+R vn1 2629
+= vn1 XMdrv1.G1
+= vn1 XMdrv1.G0
+= vn1 XA1_Soa2.D
+= vn1 XA1_Sob2.D
+= vn1 XCc13.C1
+= vn1 XCc12.C1
+= vn1 XCc11.C1
+= vn1 XCc10.C1
+C b0 6.4
+R b 2734
+= b XRchain.R1_7
+= b XSd1.S
+= b XSd2.S
+= b XA1_Sib1.D
+= b XA1_Sia2.D
+C A1_ng0 5.8
+R A1_ng 3586
+= A1_ng XA1_Mn2_h0.G
+= A1_ng XA1_Mn1_h0.G
+= A1_ng XA1_Sob1.D
+= A1_ng XA1_Mn1_h1.G
+= A1_ng XA1_Mn2_h1.G
+= A1_ng XA1_Soa1.D
+C m_snb0 8.8
+R m_snb 2298
+= m_snb XRlong.R1_14
+= m_snb Xm_Mnb_h0.S
+= m_snb Xm_Mnb_h1.S
+C m_sna0 10.6
+R m_sna 2298
+= m_sna XRlong.R1_13
+= m_sna Xm_Mna_h1.S
+= m_sna Xm_Mna_h0.S
+C m_da0 3.7
+R m_da 3860
+= m_da Xm_Mna_h1.D
+= m_da Xm_Mna_h0.D
+= m_da Xm_Sn1.S
+= m_da Xm_Sn4.S
+C m_db0 3.0
+R m_db 3856
+= m_db Xm_Mnb_h0.D
+= m_db Xm_Sn3.S
+= m_db Xm_Sn2.S
+= m_db Xm_Mnb_h1.D
+R m_nn 2926
+= m_nn Xm_Sc2.D
+= m_nn Xm_Sc1.D
+= m_nn Xm_Sn2.D
+= m_nn Xm_Sn4.D
+C m_sTc00 11.2
+R m_sTc0 8574
+= m_sTc0 XRshort.R1_5
+= m_sTc0 Xm_Tc0_h1.S3
+= m_sTc0 Xm_Tc0_h1.S1
+= m_sTc0 Xm_Tc0_h0.S3
+= m_sTc0 Xm_Tc0_h0.S1
+C m_tc0 5.2
+R m_tc 22123
+= m_tc Xm_Tc0_h1.D2
+= m_tc Xm_Tc0_h1.D0
+= m_tc Xm_Mc2_h0.S
+= m_tc Xm_Mc1_h0.S
+= m_tc Xm_Tc0_h0.D2
+= m_tc Xm_Tc0_h0.D0
+= m_tc Xm_Mc2_h1.S
+= m_tc Xm_Mc1_h1.S
+C chopb0 15.6
+R chopb 7106
+= chopb XSd1.G
+= chopb XA2_Soa2.G
+= chopb XA2_Sia2.G
+= chopb XSd0.G
+= chopb XA2_Soa1.G
+= chopb XA2_Sia1.G
+= chopb XA1_Sia2.G
+= chopb XA1_Soa2.G
+= chopb XA1_Sia1.G
+= chopb XA1_Soa1.G
+= chopb Xm_Sn2.G
+= chopb XMcbn.D
+= chopb XMcbp.D
+= chopb Xm_Sn1.G
+C m_bsb0 4.2
+R m_bsb 2802
+= m_bsb Xm_Sc2.G
+= m_bsb Xm_Mbi.D
+= m_bsb Xm_Mbp.D
+= m_bsb Xm_Sp1.G
+C m_o30 2.6
+R m_o3 3578
+= m_o3 Xm_Mi2n.G
+= m_o3 Xm_Mi1n.D
+= m_o3 Xm_Mi2p.G
+= m_o3 Xm_Mi1p.D
+C m_o20 3.2
+R m_o2 8115
+= m_o2 Xm_Mc2_h0.D
+= m_o2 Xm_Mi1n.G
+= m_o2 Xm_Mc4.D
+= m_o2 Xm_Mi1p.G
+= m_o2 Xm_Mc2_h1.D
+C m_o10 2.1
+R m_o1 8267
+= m_o1 Xm_Mc1_h0.D
+= m_o1 Xm_Mc4.G
+= m_o1 Xm_Mc3.G
+= m_o1 Xm_Mc3.D
+= m_o1 Xm_Mc1_h1.D
+R sMoc 3506
+= sMoc XMoc_h0.S
+= sMoc XMoc_h1.S
+= sMoc XRlong.R1_9
+C ictat_o0 14.8
+R ictat_o 8240
+= ictat_o XMoc_h0.D
+= ictat_o XMoc_h1.D
+= ictat_o Xm_Mna_h1.G
+= ictat_o Xm_Mnb_h0.G
+= ictat_o Xm_Sn3.D
+= ictat_o Xm_Mnb_h1.G
+= ictat_o Xm_Mna_h0.G
+= ictat_o Xm_Sn1.D
+R sM4 3506
+= sM4 XM4_h1.S
+= sM4 XM4_h0.S
+= sM4 XRlong.R1_8
+C f0 20.0
+R f 4579
+= f XM4_h1.D
+= f XM4_h0.D
+= f XRchain.R1_1
+= f XA2_Sia2.D
+= f XA2_Sib1.D
+R sMop 3507
+= sMop XMop_h0.S
+= sMop XRlong.R1_7
+= sMop XMop_h1.S
+C iptat_o0 5.1
+R iptat_o 4860
+= iptat_o XMop_h0.D
+= iptat_o XMop_h1.D
+= iptat_o Xm_Sp1.D
+= iptat_o Xm_Sp2.D
+R sM3 3508
+= sM3 XM3_h0.S
+= sM3 XRlong.R1_6
+= sM3 XM3_h1.S
+C e30 40.5
+R e3 2972
+= e3 XM3_h0.D
+= e3 XM3_h1.D
+= e3 XA2_Sib2.D
+= e3 XA2_Sia1.D
+= e3 XQ3.Emitter
+C sM20 3.1
+R sM2 3505
+= sM2 XM2_h1.S
+= sM2 XRlong.R1_5
+= sM2 XM2_h0.S
+C dm20 7.7
+R dm2 4869
+= dm2 XM2_h1.D
+= dm2 XM2_h0.D
+= dm2 XSd1.D
+= dm2 XSd3.D
+R sM1 3507
+= sM1 XM1_h1.S
+= sM1 XRlong.R1_4
+= sM1 XM1_h0.S
+C dm10 3.4
+R dm1 4866
+= dm1 XM1_h1.D
+= dm1 XM1_h0.D
+= dm1 XSd2.D
+= dm1 XSd0.D
+R m_sMcm0 3053
+= m_sMcm0 XRlong.R1_12
+= m_sMcm0 Xm_Mcm0.S
+R A1_st 3054
+= A1_st XRlong.R1_3
+= A1_st XA1_Mt.S
+C sMd10 2.3
+R sMd1 3054
+= sMd1 XRlong.R1_1
+= sMd1 XMd1.S
+C x0 14.9
+R x 6780
+= x XMx.D
+= x XMsu.G
+= x XMx2_7.D
+= x XMx2_6.D
+= x XMx2_4.D
+= x XMx2_2.D
+= x XMx2_0.D
+= x XMx2_5.D
+= x XMx2_3.D
+= x XMx2_1.D
+C m_sMbp00 3.6
+R m_sMbp0 3054
+= m_sMbp0 XRlong.R1_16
+= m_sMbp0 Xm_Mbp0.S
+C m_vbn0 20.6
+R m_vbn 12670
+= m_vbn Xm_Mbp0.D
+= m_vbn Xm_Mbn.G
+= m_vbn Xm_Mbn.D
+= m_vbn Xm_Tc0_h1.G3
+= m_vbn Xm_Tc0_h1.G2
+= m_vbn Xm_Tc0_h1.G1
+= m_vbn Xm_Tc0_h1.G0
+= m_vbn Xm_Tc0_h0.G3
+= m_vbn Xm_Tc0_h0.G2
+= m_vbn Xm_Tc0_h0.G1
+= m_vbn Xm_Tc0_h0.G0
+R sMd2 3054
+= sMd2 XRlong.R1_10
+= sMd2 XMd2.S
+R sMys 3056
+= sMys XRlong.R1_2
+= sMys XMys.S
+C z0 11.3
+R z 8427
+= z XMys.D
+= z XMx2_7.G
+= z XMx2_6.G
+= z XMx2_4.G
+= z XMx2_2.G
+= z XMx2_0.G
+= z XMx2_5.G
+= z XMx2_3.G
+= z XMx2_1.G
+= z XMnd.G
+= z XMnd.D
+R A2_st 3058
+= A2_st XRlong.R1_11
+= A2_st XA2_Mt.S
+C vg20 7.1
+R vg2 15365
+= vg2 XMoc_h0.G
+= vg2 XM4_h1.G
+= vg2 XM4_h0.G
+= vg2 XMoc_h1.G
+= vg2 XMd2.G
+= vg2 XMd2.D
+= vg2 XMdrv2.D0
+C m_sTb10 5.0
+R m_sTb1 13287
+= m_sTb1 Xm_Tb1_h0.S3
+= m_sTb1 Xm_Tb1_h0.S1
+= m_sTb1 Xm_Tb1_h1.S3
+= m_sTb1 Xm_Tb1_h1.S1
+= m_sTb1 XRshort.R1_4
+C m_sTb00 4.9
+R m_sTb0 13289
+= m_sTb0 Xm_Tb0_h0.S3
+= m_sTb0 Xm_Tb0_h0.S1
+= m_sTb0 Xm_Tb0_h1.S3
+= m_sTb0 Xm_Tb0_h1.S1
+= m_sTb0 XRshort.R1_3
+C m_sTi10 4.2
+R m_sTi1 13287
+= m_sTi1 XRshort.R1_2
+= m_sTi1 Xm_Ti1_h1.S3
+= m_sTi1 Xm_Ti1_h1.S1
+= m_sTi1 Xm_Ti1_h0.S3
+= m_sTi1 Xm_Ti1_h0.S1
+C m_sTi00 15.2
+R m_sTi0 13293
+= m_sTi0 XRshort.R1_1
+= m_sTi0 Xm_Ti0_h1.S3
+= m_sTi0 Xm_Ti0_h1.S1
+= m_sTi0 Xm_Ti0_h0.S3
+= m_sTi0 Xm_Ti0_h0.S1
+C vg0 16.9
+R vg 51529
+= vg XMop_h0.G
+= vg XM1_h1.G
+= vg XM3_h0.G
+= vg XM2_h1.G
+= vg Xm_Mbp0.G
+= vg XMys.G
+= vg XA2_Mt.G
+= vg XM2_h0.G
+= vg XM3_h1.G
+= vg XM1_h0.G
+= vg XMop_h1.G
+= vg Xm_Mcm0.G
+= vg XA1_Mt.G
+= vg XMd1.G
+= vg XMd1.D
+= vg XMsu.D
+= vg Xm_Tb0_h0.G3
+= vg Xm_Tb0_h0.G2
+= vg Xm_Tb0_h0.G1
+= vg Xm_Tb0_h0.G0
+= vg Xm_Tb0_h1.G3
+= vg Xm_Tb0_h1.G2
+= vg Xm_Tb0_h1.G1
+= vg Xm_Tb0_h1.G0
+= vg Xm_Tb1_h0.G3
+= vg Xm_Tb1_h0.G2
+= vg Xm_Tb1_h0.G1
+= vg Xm_Tb1_h0.G0
+= vg Xm_Tb1_h1.G3
+= vg Xm_Tb1_h1.G2
+= vg Xm_Tb1_h1.G1
+= vg Xm_Tb1_h1.G0
+= vg XMdrv1.D0
+= vg Xm_Ti1_h1.G3
+= vg Xm_Ti1_h1.G2
+= vg Xm_Ti1_h1.G1
+= vg Xm_Ti1_h1.G0
+= vg Xm_Ti1_h0.G3
+= vg Xm_Ti1_h0.G2
+= vg Xm_Ti1_h0.G1
+= vg Xm_Ti1_h0.G0
+= vg Xm_Ti0_h1.G3
+= vg Xm_Ti0_h1.G2
+= vg Xm_Ti0_h1.G1
+= vg Xm_Ti0_h1.G0
+= vg Xm_Ti0_h0.G3
+= vg Xm_Ti0_h0.G2
+= vg Xm_Ti0_h0.G1
+= vg Xm_Ti0_h0.G0
+C A2_d20 5.9
+R A2_d2 21363
+= A2_d2 XA2_Mn2_h0.D
+= A2_d2 XA2_Soa2.S
+= A2_d2 XA2_Sob1.S
+= A2_d2 XA2_Mn2_h1.D
+= A2_d2 XA2_Mp2_h1.D
+= A2_d2 XA2_Mp2_h0.D
+C A2_d10 5.7
+R A2_d1 21356
+= A2_d1 XA2_Mn1_h0.D
+= A2_d1 XA2_Mn1_h1.D
+= A2_d1 XA2_Sob2.S
+= A2_d1 XA2_Soa1.S
+= A2_d1 XA2_Mp1_h1.D
+= A2_d1 XA2_Mp1_h0.D
+R A2_g2 2682
+= A2_g2 XA2_Sia2.S
+= A2_g2 XA2_Sib2.S
+= A2_g2 XA2_Mp2_h1.G
+= A2_g2 XA2_Mp2_h0.G
+R A2_g1 2682
+= A2_g1 XA2_Sib1.S
+= A2_g1 XA2_Sia1.S
+= A2_g1 XA2_Mp1_h1.G
+= A2_g1 XA2_Mp1_h0.G
+C A1_d20 5.6
+R A1_d2 21362
+= A1_d2 XA1_Mp2_h1.D
+= A1_d2 XA1_Mn2_h0.D
+= A1_d2 XA1_Sob1.S
+= A1_d2 XA1_Soa2.S
+= A1_d2 XA1_Mn2_h1.D
+= A1_d2 XA1_Mp2_h0.D
+C A1_d10 4.7
+R A1_d1 21356
+= A1_d1 XA1_Mp1_h1.D
+= A1_d1 XA1_Mn1_h0.D
+= A1_d1 XA1_Mn1_h1.D
+= A1_d1 XA1_Soa1.S
+= A1_d1 XA1_Sob2.S
+= A1_d1 XA1_Mp1_h0.D
+R A1_g2 2680
+= A1_g2 XA1_Mp2_h1.G
+= A1_g2 XA1_Sia2.S
+= A1_g2 XA1_Sib2.S
+= A1_g2 XA1_Mp2_h0.G
+R A1_g1 2679
+= A1_g1 XA1_Mp1_h1.G
+= A1_g1 XA1_Sib1.S
+= A1_g1 XA1_Sia1.S
+= A1_g1 XA1_Mp1_h0.G
+C m_xb0 10.6
+R m_xb 38041
+= m_xb Xm_Mn2b_h0.G
+= m_xb Xm_Mn1b_h0.G
+= m_xb Xm_Mn1b_h0.D
+= m_xb Xm_Mn1b_h1.G
+= m_xb Xm_Mn1b_h1.D
+= m_xb Xm_Mn2b_h1.G
+= m_xb Xm_Mp1b_h1.D0
+= m_xb Xm_Mp1b_h0.D0
+C m_d0 54.0
+R m_d 40600
+= m_d Xm_Mn2b_h0.D
+= m_d Xm_Mn2b_h1.D
+= m_d Xm_Mp2b_h0.G1
+= m_d Xm_Mp2b_h0.G0
+= m_d Xm_Mp2b_h0.D0
+= m_d Xm_Mp2b_h1.G1
+= m_d Xm_Mp2b_h1.G0
+= m_d Xm_Mp2b_h1.D0
+= m_d Xm_Sc2.S
+= m_d Xm_Sp2.S
+= m_d Xm_Cd.C1
+C m_vint0 97.2
+R m_vint 36880
+= m_vint Xm_Mn2i_h0.D
+= m_vint Xm_Mn2i_h1.D
+= m_vint Xm_Mp2i_h0.D0
+= m_vint Xm_Mp2i_h1.D0
+= m_vint Xm_Mc2_h0.G
+= m_vint Xm_Mc2_h1.G
+= m_vint Xm_Cint4.C2
+= m_vint Xm_Cint8.C2
+= m_vint Xm_Cint3.C2
+= m_vint Xm_Cint7.C2
+= m_vint Xm_Cint2.C2
+= m_vint Xm_Cint6.C2
+= m_vint Xm_Cint1.C2
+= m_vint Xm_Cint5.C2
+= m_vint Xm_Cint0.C2
+C m_xi0 17.2
+R m_xi 38044
+= m_xi Xm_Mn2i_h0.G
+= m_xi Xm_Mn1i_h0.G
+= m_xi Xm_Mn1i_h0.D
+= m_xi Xm_Mn1i_h1.G
+= m_xi Xm_Mn1i_h1.D
+= m_xi Xm_Mn2i_h1.G
+= m_xi Xm_Mp1i_h0.D0
+= m_xi Xm_Mp1i_h1.D0
+C m_s0 25.9
+R m_s 4677
+= m_s Xm_Mp2i_h0.G1
+= m_s Xm_Mp2i_h0.G0
+= m_s Xm_Mp2i_h1.G1
+= m_s Xm_Mp2i_h1.G0
+= m_s Xm_Sc1.S
+= m_s Xm_Sp1.S
+= m_s Xm_Cint4.C1
+= m_s Xm_Cint8.C1
+= m_s Xm_Cint3.C1
+= m_s Xm_Cint7.C1
+= m_s Xm_Cint2.C1
+= m_s Xm_Cint6.C1
+= m_s Xm_Cint1.C1
+= m_s Xm_Cint5.C1
+= m_s Xm_Cint0.C1
+C m_vcm0 33.3
+R m_vcm 8148
+= m_vcm Xm_Mcm0.D
+= m_vcm Xm_Q4.Emitter
+= m_vcm Xm_Mp1b_h1.G1
+= m_vcm Xm_Mp1b_h1.G0
+= m_vcm Xm_Mp1i_h0.G1
+= m_vcm Xm_Mp1i_h0.G0
+= m_vcm Xm_Mp1i_h1.G1
+= m_vcm Xm_Mp1i_h1.G0
+= m_vcm Xm_Mp1b_h0.G1
+= m_vcm Xm_Mp1b_h0.G0
+= m_vcm Xm_Mc1_h0.G
+= m_vcm Xm_Mc1_h1.G
+C vdda0 680.0
+R vdda 442883
+= vdda XDUM53.G
+= vdda XDUM53.S
+= vdda XDUM53.D
+= vdda XDUM52.G
+= vdda XDUM52.S
+= vdda XDUM52.D
+= vdda XRflt.R2
+= vdda XDUM51.G
+= vdda XDUM51.S
+= vdda XDUM51.D
+= vdda XDUM50.G
+= vdda XDUM50.S
+= vdda XDUM50.D
+= vdda XRlong.R2_16
+= vdda XRlong.R2_12
+= vdda XRlong.R2_11
+= vdda XRlong.R2_10
+= vdda XRlong.R2_9
+= vdda XRlong.R2_8
+= vdda XRlong.R2_7
+= vdda XRlong.R2_6
+= vdda XRlong.R2_5
+= vdda XRlong.R2_4
+= vdda XRlong.R2_3
+= vdda XRlong.R2_2
+= vdda XRlong.R2_1
+= vdda XCdec0_9.G3
+= vdda XCdec0_9.G2
+= vdda XCdec0_9.G1
+= vdda XCdec0_9.G0
+= vdda XCdec0_11.G2
+= vdda XCdec0_11.G1
+= vdda XCdec0_11.G0
+= vdda XCdec0_8.G3
+= vdda XCdec0_8.G2
+= vdda XCdec0_8.G1
+= vdda XCdec0_8.G0
+= vdda XCdec0_10.G2
+= vdda XCdec0_10.G1
+= vdda XCdec0_10.G0
+= vdda XDUM49.G
+= vdda XDUM49.S
+= vdda XDUM49.D
+= vdda XDUM48.G
+= vdda XDUM48.S
+= vdda XDUM48.D
+= vdda XMx.S
+= vdda XCdec0_7.G4
+= vdda XCdec0_7.G3
+= vdda XCdec0_7.G2
+= vdda XCdec0_7.G1
+= vdda XCdec0_7.G0
+= vdda XCdec0_6.G4
+= vdda XCdec0_6.G3
+= vdda XCdec0_6.G2
+= vdda XCdec0_6.G1
+= vdda XCdec0_6.G0
+= vdda XRshort.R2_4
+= vdda XRshort.R2_3
+= vdda XRshort.R2_2
+= vdda XRshort.R2_1
+= vdda XCdec0_5.G4
+= vdda XCdec0_5.G3
+= vdda XCdec0_5.G2
+= vdda XCdec0_5.G1
+= vdda XCdec0_5.G0
+= vdda XCdec0_4.G4
+= vdda XCdec0_4.G3
+= vdda XCdec0_4.G2
+= vdda XCdec0_4.G1
+= vdda XCdec0_4.G0
+= vdda XCdec0_3.G4
+= vdda XCdec0_3.G3
+= vdda XCdec0_3.G2
+= vdda XCdec0_3.G1
+= vdda XCdec0_3.G0
+= vdda XCdec0_1.G4
+= vdda XCdec0_1.G3
+= vdda XCdec0_1.G2
+= vdda XCdec0_1.G1
+= vdda XCdec0_1.G0
+= vdda XCdec0_0.G4
+= vdda XCdec0_0.G3
+= vdda XCdec0_0.G2
+= vdda XCdec0_0.G1
+= vdda XCdec0_0.G0
+= vdda XCdec0_2.G4
+= vdda XCdec0_2.G3
+= vdda XCdec0_2.G2
+= vdda XCdec0_2.G1
+= vdda XCdec0_2.G0
+= vdda Xm_Mc4.S
+= vdda XMcbp.S
+= vdda Xm_Mi2p.S
+= vdda Xm_Mbp.S
+= vdda Xm_Mi1p.S
+= vdda Xm_Mc3.S
+C A2_tail0 24.5
+R A2_tail 115546
+= A2_tail XA2_Mt.D
+= A2_tail XDUM47.G
+= A2_tail XDUM47.S
+= A2_tail XDUM47.D
+= A2_tail XA2_Mp1_h1.S
+= A2_tail XA2_Mp2_h1.S
+= A2_tail XA2_Mp2_h0.S
+= A2_tail XA2_Mp1_h0.S
+= A2_tail XDUM46.G
+= A2_tail XDUM46.S
+= A2_tail XDUM46.D
+C A1_tail0 24.1
+R A1_tail 115553
+= A1_tail XA1_Mt.D
+= A1_tail XDUM45.G
+= A1_tail XDUM45.S
+= A1_tail XDUM45.D
+= A1_tail XA1_Mp1_h1.S
+= A1_tail XA1_Mp2_h1.S
+= A1_tail XDUM44.G
+= A1_tail XDUM44.S
+= A1_tail XDUM44.D
+= A1_tail XA1_Mp1_h0.S
+= A1_tail XA1_Mp2_h0.S
+C m_tb0 25.6
+R m_tb 174314
+= m_tb Xm_Tb0_h0.D2
+= m_tb Xm_Tb0_h0.D0
+= m_tb Xm_Tb0_h1.D2
+= m_tb Xm_Tb0_h1.D0
+= m_tb Xm_Tb1_h0.D2
+= m_tb Xm_Tb1_h0.D0
+= m_tb Xm_Tb1_h1.D2
+= m_tb Xm_Tb1_h1.D0
+= m_tb Xm_Mp2b_h0.S1
+= m_tb Xm_Mp2b_h1.S1
+= m_tb Xm_Mp1b_h1.S1
+= m_tb XDUM43.G1
+= m_tb XDUM43.S1
+= m_tb XDUM43.G0
+= m_tb XDUM43.D0
+= m_tb XDUM42.G1
+= m_tb XDUM42.S1
+= m_tb XDUM42.G0
+= m_tb XDUM42.D0
+= m_tb Xm_Mp1b_h0.S1
+C m_ti0 29.2
+R m_ti 174318
+= m_ti Xm_Ti1_h1.D2
+= m_ti Xm_Ti1_h1.D0
+= m_ti Xm_Ti1_h0.D2
+= m_ti Xm_Ti1_h0.D0
+= m_ti Xm_Ti0_h1.D2
+= m_ti Xm_Ti0_h1.D0
+= m_ti Xm_Ti0_h0.D2
+= m_ti Xm_Ti0_h0.D0
+= m_ti XDUM40.G1
+= m_ti XDUM40.S1
+= m_ti XDUM40.G0
+= m_ti XDUM40.D0
+= m_ti Xm_Mp1i_h0.S1
+= m_ti Xm_Mp2i_h0.S1
+= m_ti Xm_Mp2i_h1.S1
+= m_ti Xm_Mp1i_h1.S1
+= m_ti XDUM41.G1
+= m_ti XDUM41.S1
+= m_ti XDUM41.G0
+= m_ti XDUM41.D0

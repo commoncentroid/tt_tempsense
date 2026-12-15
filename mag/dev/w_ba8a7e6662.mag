@@ -1,0 +1,10 @@
+magic
+tech sky130A
+timestamp 1797183523
+<< checkpaint >>
+rect -630 -630 774 930
+use sky130_fd_pr__pfet_01v8_46DXSX  x1
+timestamp 1797183523
+transform 1 0 72 0 1 150
+box -72 -150 72 150
+<< end >>

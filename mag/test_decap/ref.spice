@@ -1,0 +1,10 @@
+* reference
+.subckt test_decap vdd vdda vss
+XC0 vss vdda vss vss sky130_fd_pr__nfet_01v8 w=45 l=8
+XC1 vss vdda vss vss sky130_fd_pr__nfet_01v8 w=45 l=8
+XC2 vss vdda vss vss sky130_fd_pr__nfet_01v8 w=30 l=8
+XC3 vss vdda vss vss sky130_fd_pr__nfet_01v8 w=30 l=8
+XR0 vdd vdda vss sky130_fd_pr__res_xhigh_po_2p85 l=0.5
+XR1 vdd vdda vss sky130_fd_pr__res_xhigh_po_2p85 l=0.6
+XR2 vdd vdda vss sky130_fd_pr__res_xhigh_po_5p73 l=1.05
+.ends

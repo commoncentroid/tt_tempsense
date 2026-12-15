@@ -1,0 +1,8 @@
+no_cell    T=25  a   26.60  b   25.67  mean   26.14  a-b +0.93
+no_top     T=25  a   25.50  b   25.42  mean   25.46  a-b +0.08
+no_fe      T=25  a   26.60  b   25.68  mean   26.14  a-b +0.92
+no_mod     T=25  a   25.45  b   25.48  mean   25.47  a-b -0.03
+no_comp    T=25  a   25.56  b   24.49  mean   25.02  a-b +1.07
+no_vg      T=25  a   26.17  b   25.30  mean   25.73  a-b +0.87
+no_tail    T=25  a   26.53  b   25.75  mean   26.14  a-b +0.79
+no_vcm     T=25  a   26.54  b   25.69  mean   26.12  a-b +0.85

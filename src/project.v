@@ -5,7 +5,9 @@
 
 `default_nettype none
 
-module tt_um_example (
+// Layout is custom (see scripts/layout): digital macro src/tsense_digital.v (hardened in digital/) + analog block.
+// This file only declares the pins; uio_oe is tied high in metal (uio[4] = serial reading, uio[0] = valid, others 0).
+module tt_um_commoncentroid_tempsense (
     input  wire       VGND,
     input  wire       VDPWR,    // 1.8v power supply
 //    input  wire       VAPWR,    // 3.3v power supply

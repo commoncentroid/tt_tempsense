@@ -1,0 +1,8 @@
+sch        T=25  a   25.06  b   25.06  mean   25.06  a-b -0.00
+full       T=25  a   26.53  b   25.61  mean   26.07  a-b +0.92
+no_comp    T=25  a   25.56  b   24.49  mean   25.02  a-b +1.07
+comp_load  T=25  a   26.55  b   25.68  mean   26.11  a-b +0.87
+comp_coup  T=25  a   25.43  b   24.49  mean   24.96  a-b +0.95
+o2_only    T=25  a   25.75  b   24.88  mean   25.32  a-b +0.87
+o3_only    T=25  a   26.24  b   25.36  mean   25.80  a-b +0.87
+comp_only  T=25  a   26.54  b   25.61  mean   26.07  a-b +0.93

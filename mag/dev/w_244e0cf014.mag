@@ -1,0 +1,11 @@
+magic
+tech sky130A
+magscale 1 2
+timestamp 1797172017
+<< checkpaint >>
+rect -1313 -1313 1677 4871
+use sky130_fd_pr__res_xhigh_po_0p69_GZNPZY  x1
+timestamp 1797172017
+transform 1 0 182 0 1 1779
+box -235 -1832 235 1832
+<< end >>

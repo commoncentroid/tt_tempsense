@@ -1,0 +1,67 @@
+magic
+tech sky130A
+magscale 1 2
+timestamp 1797172017
+<< checkpaint >>
+rect -1495 -3092 1495 3092
+<< pwell >>
+rect -235 -1832 235 1832
+<< psubdiff >>
+rect -199 1762 -103 1796
+rect 103 1762 199 1796
+rect -199 1700 -165 1762
+rect 165 1700 199 1762
+rect -199 -1762 -165 -1700
+rect 165 -1762 199 -1700
+rect -199 -1796 -103 -1762
+rect 103 -1796 199 -1762
+<< psubdiffcont >>
+rect -103 1762 103 1796
+rect -199 -1700 -165 1700
+rect 165 -1700 199 1700
+rect -103 -1796 103 -1762
+<< xpolycontact >>
+rect -69 1234 69 1666
+rect -69 -1666 69 -1234
+<< xpolyres >>
+rect -69 -1234 69 1234
+<< locali >>
+rect -199 1762 -103 1796
+rect 103 1762 199 1796
+rect -199 1700 -165 1762
+rect 165 1700 199 1762
+rect -199 -1796 -165 -1700
+rect 165 -1796 199 -1700
+<< viali >>
+rect -53 1251 53 1648
+rect -53 -1648 53 -1251
+rect -165 -1796 -103 -1762
+rect -103 -1796 103 -1762
+rect 103 -1796 165 -1762
+<< metal1 >>
+rect -59 1648 59 1660
+rect -59 1251 -53 1648
+rect 53 1251 59 1648
+rect -59 1239 59 1251
+rect -59 -1251 59 -1239
+rect -59 -1648 -53 -1251
+rect 53 -1648 59 -1251
+rect -59 -1660 59 -1648
+rect -177 -1762 177 -1756
+rect -177 -1796 -165 -1762
+rect 165 -1796 177 -1762
+rect -177 -1802 177 -1796
+<< labels >>
+rlabel psubdiffcont 0 -1779 0 -1779 0 B
+port 1 nsew
+rlabel xpolycontact 0 1631 0 1631 0 R1
+port 2 nsew
+rlabel xpolycontact 0 -1631 0 -1631 0 R2
+port 3 nsew
+<< properties >>
+string MASKHINTS_RPM -140 -1711 140 1711
+string FIXED_BBOX -182 -1779 182 1779
+string gencell sky130_fd_pr__res_xhigh_po_0p69
+string library sky130
+string parameters w 0.690 l 12.5 m 1 nx 1 wmin 0.690 lmin 0.50 class resistor rho 2000 val 36.777k dummy 0 dw 0.0 term 188.2 sterm 0.0 caplen 0 wmax 0.690 guard 1 glc 1 grc 1 gtc 1 gbc 1 compatible {sky130_fd_pr__res_xhigh_po_0p35  sky130_fd_pr__res_xhigh_po_0p69 sky130_fd_pr__res_xhigh_po_1p41  sky130_fd_pr__res_xhigh_po_2p85 sky130_fd_pr__res_xhigh_po_5p73} snake 0 full_metal 1 n_guard 0 hv_guard 0 vias 1 viagb 100 viagt 0 viagl 0 viagr 0 doports 1
+<< end >>

@@ -1,0 +1,11548 @@
+{
+"edge": [
+{
+"t": "gr_arc",
+"start": [
+67.0,
+15.7
+],
+"end": [
+70.2,
+12.5
+],
+"mid": [
+67.937258,
+13.437258
+]
+},
+{
+"t": "gr_line",
+"start": [
+67.0,
+94.3
+],
+"end": [
+67.0,
+15.7
+]
+},
+{
+"t": "gr_line",
+"start": [
+70.2,
+12.5
+],
+"end": [
+148.8,
+12.5
+]
+},
+{
+"t": "gr_arc",
+"start": [
+70.2,
+97.5
+],
+"end": [
+67.0,
+94.3
+],
+"mid": [
+67.937258,
+96.562742
+]
+},
+{
+"t": "gr_arc",
+"start": [
+148.8,
+12.5
+],
+"end": [
+152.0,
+15.7
+],
+"mid": [
+151.062742,
+13.437258
+]
+},
+{
+"t": "gr_line",
+"start": [
+148.8,
+97.5
+],
+"end": [
+70.2,
+97.5
+]
+},
+{
+"t": "gr_line",
+"start": [
+152.0,
+15.7
+],
+"end": [
+152.0,
+94.3
+]
+},
+{
+"t": "gr_arc",
+"start": [
+152.0,
+94.3
+],
+"end": [
+148.8,
+97.5
+],
+"mid": [
+151.062742,
+96.562742
+]
+}
+],
+"fps": [
+{
+"ref": "C37",
+"val": "100n",
+"fp": "Capacitor_SMD:C_0402_1005Metric",
+"x": 116.3,
+"y": 68.7,
+"rot": -90.0,
+"side": "F.Cu",
+"npads": 2,
+"bb": [
+116.3,
+68.22,
+116.3,
+69.18
+]
+},
+{
+"ref": "STITCH01",
+"val": "StitchingVia-0.4mmDrill",
+"fp": "flyingcarsfootprints:StitchingVia-0.4mmDrill",
+"x": 101.9,
+"y": 57.7,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 1,
+"bb": [
+101.9,
+57.7,
+101.9,
+57.7
+]
+},
+{
+"ref": "U4",
+"val": "157112V12700",
+"fp": "TinyTapeout:WL_S7DS-157112V12700",
+"x": 142.5,
+"y": 74.0,
+"rot": 90.0,
+"side": "F.Cu",
+"npads": 10,
+"bb": [
+139.5,
+68.55,
+145.5,
+79.45
+]
+},
+{
+"ref": "FID1",
+"val": "Fiducial",
+"fp": "Fiducial:Fiducial_1mm_Mask2mm",
+"x": 68.5,
+"y": 25.5,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 1,
+"bb": [
+68.5,
+25.5,
+68.5,
+25.5
+]
+},
+{
+"ref": "STITCH01",
+"val": "StitchingVia-0.4mmDrill",
+"fp": "flyingcarsfootprints:StitchingVia-0.4mmDrill",
+"x": 118.2,
+"y": 53.2,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 1,
+"bb": [
+118.2,
+53.2,
+118.2,
+53.2
+]
+},
+{
+"ref": "STITCH01",
+"val": "StitchingVia-0.4mmDrill",
+"fp": "flyingcarsfootprints:StitchingVia-0.4mmDrill",
+"x": 89.85,
+"y": 36.05,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 1,
+"bb": [
+89.85,
+36.05,
+89.85,
+36.05
+]
+},
+{
+"ref": "STITCH01",
+"val": "StitchingVia-0.4mmDrill",
+"fp": "flyingcarsfootprints:StitchingVia-0.4mmDrill",
+"x": 136.8,
+"y": 30.25,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 1,
+"bb": [
+136.8,
+30.25,
+136.8,
+30.25
+]
+},
+{
+"ref": "STITCH01",
+"val": "StitchingVia-0.4mmDrill",
+"fp": "flyingcarsfootprints:StitchingVia-0.4mmDrill",
+"x": 93.05,
+"y": 31.0,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 1,
+"bb": [
+93.05,
+31.0,
+93.05,
+31.0
+]
+},
+{
+"ref": "C10",
+"val": "33pF",
+"fp": "Capacitor_SMD:C_0402_1005Metric",
+"x": 142.01,
+"y": 23.0,
+"rot": 180.0,
+"side": "F.Cu",
+"npads": 2,
+"bb": [
+141.53,
+23.0,
+142.49,
+23.0
+]
+},
+{
+"ref": "STITCH01",
+"val": "StitchingVia-0.4mmDrill",
+"fp": "flyingcarsfootprints:StitchingVia-0.4mmDrill",
+"x": 148.5,
+"y": 42.6,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 1,
+"bb": [
+148.5,
+42.6,
+148.5,
+42.6
+]
+},
+{
+"ref": "STITCH01",
+"val": "StitchingVia-0.4mmDrill",
+"fp": "flyingcarsfootprints:StitchingVia-0.4mmDrill",
+"x": 149.2,
+"y": 40.0,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 1,
+"bb": [
+149.2,
+40.0,
+149.2,
+40.0
+]
+},
+{
+"ref": "R7",
+"val": "1k",
+"fp": "Resistor_SMD:R_0402_1005Metric",
+"x": 69.79,
+"y": 43.814286,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 2,
+"bb": [
+69.28,
+43.81,
+70.3,
+43.81
+]
+},
+{
+"ref": "STITCHSM01",
+"val": "StitchingVia-0.3mm",
+"fp": "flyingcarsfootprints:StitchingVia-0.3mm",
+"x": 109.9,
+"y": 91.0,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 1,
+"bb": [
+109.9,
+91.0,
+109.9,
+91.0
+]
+},
+{
+"ref": "R43",
+"val": "1k",
+"fp": "Resistor_SMD:R_0402_1005Metric",
+"x": 111.4875,
+"y": 72.435,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 2,
+"bb": [
+110.98,
+72.44,
+112.0,
+72.44
+]
+},
+{
+"ref": "STITCH01",
+"val": "StitchingVia-0.4mmDrill",
+"fp": "flyingcarsfootprints:StitchingVia-0.4mmDrill",
+"x": 121.3,
+"y": 86.5,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 1,
+"bb": [
+121.3,
+86.5,
+121.3,
+86.5
+]
+},
+{
+"ref": "STITCH01",
+"val": "StitchingVia-0.4mmDrill",
+"fp": "flyingcarsfootprints:StitchingVia-0.4mmDrill",
+"x": 98.5,
+"y": 71.2,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 1,
+"bb": [
+98.5,
+71.2,
+98.5,
+71.2
+]
+},
+{
+"ref": "STITCHSM01",
+"val": "StitchingVia-0.3mm",
+"fp": "flyingcarsfootprints:StitchingVia-0.3mm",
+"x": 93.5,
+"y": 13.9,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 1,
+"bb": [
+93.5,
+13.9,
+93.5,
+13.9
+]
+},
+{
+"ref": "STITCH21",
+"val": "StitchingVia-0.4mmDrill",
+"fp": "flyingcarsfootprints:StitchingVia-0.4mmDrill",
+"x": 150.9,
+"y": 37.5,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 1,
+"bb": [
+150.9,
+37.5,
+150.9,
+37.5
+]
+},
+{
+"ref": "FB1",
+"val": "120R",
+"fp": "Inductor_SMD:L_0603_1608Metric",
+"x": 140.3,
+"y": 36.4,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 2,
+"bb": [
+139.51,
+36.4,
+141.09,
+36.4
+]
+},
+{
+"ref": "STITCHSM01",
+"val": "StitchingVia-0.3mm",
+"fp": "flyingcarsfootprints:StitchingVia-0.3mm",
+"x": 131.4,
+"y": 88.5,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 1,
+"bb": [
+131.4,
+88.5,
+131.4,
+88.5
+]
+},
+{
+"ref": "C24",
+"val": "100n",
+"fp": "Capacitor_SMD:C_0402_1005Metric",
+"x": 80.475,
+"y": 90.19,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 2,
+"bb": [
+79.99,
+90.19,
+80.95,
+90.19
+]
+},
+{
+"ref": "STITCH01",
+"val": "StitchingVia-0.4mmDrill",
+"fp": "flyingcarsfootprints:StitchingVia-0.4mmDrill",
+"x": 120.4,
+"y": 84.5,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 1,
+"bb": [
+120.4,
+84.5,
+120.4,
+84.5
+]
+},
+{
+"ref": "C11",
+"val": "100n",
+"fp": "Capacitor_SMD:C_0402_1005Metric",
+"x": 88.7,
+"y": 37.4,
+"rot": 90.0,
+"side": "F.Cu",
+"npads": 2,
+"bb": [
+88.7,
+36.92,
+88.7,
+37.88
+]
+},
+{
+"ref": "C16",
+"val": "100n",
+"fp": "Capacitor_SMD:C_0402_1005Metric",
+"x": 132.9,
+"y": 52.1,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 2,
+"bb": [
+132.42,
+52.1,
+133.38,
+52.1
+]
+},
+{
+"ref": "STITCH16",
+"val": "StitchingVia-0.4mmDrill",
+"fp": "flyingcarsfootprints:StitchingVia-0.4mmDrill",
+"x": 81.0,
+"y": 13.5,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 1,
+"bb": [
+81.0,
+13.5,
+81.0,
+13.5
+]
+},
+{
+"ref": "STITCH01",
+"val": "StitchingVia-0.4mmDrill",
+"fp": "flyingcarsfootprints:StitchingVia-0.4mmDrill",
+"x": 137.6,
+"y": 43.3,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 1,
+"bb": [
+137.6,
+43.3,
+137.6,
+43.3
+]
+},
+{
+"ref": "SW2",
+"val": "434121025816",
+"fp": "TinyTapeout:434121025816",
+"x": 147.0,
+"y": 35.5,
+"rot": 90.0,
+"side": "F.Cu",
+"npads": 2,
+"bb": [
+147.0,
+32.25,
+147.0,
+38.75
+]
+},
+{
+"ref": "STITCH2",
+"val": "StitchingVia-0.4mmDrill",
+"fp": "flyingcarsfootprints:StitchingVia-0.4mmDrill",
+"x": 69.8,
+"y": 37.43,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 1,
+"bb": [
+69.8,
+37.43,
+69.8,
+37.43
+]
+},
+{
+"ref": "STITCH01",
+"val": "StitchingVia-0.4mmDrill",
+"fp": "flyingcarsfootprints:StitchingVia-0.4mmDrill",
+"x": 95.6,
+"y": 62.0,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 1,
+"bb": [
+95.6,
+62.0,
+95.6,
+62.0
+]
+},
+{
+"ref": "STITCH01",
+"val": "StitchingVia-0.4mmDrill",
+"fp": "flyingcarsfootprints:StitchingVia-0.4mmDrill",
+"x": 112.8,
+"y": 41.85,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 1,
+"bb": [
+112.8,
+41.85,
+112.8,
+41.85
+]
+},
+{
+"ref": "J11",
+"val": "Conn_01x02",
+"fp": "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical",
+"x": 83.441327,
+"y": 15.936056,
+"rot": -90.0,
+"side": "F.Cu",
+"npads": 2,
+"bb": [
+80.9,
+15.94,
+83.44,
+15.94
+]
+},
+{
+"ref": "STITCH01",
+"val": "StitchingVia-0.4mmDrill",
+"fp": "flyingcarsfootprints:StitchingVia-0.4mmDrill",
+"x": 149.2,
+"y": 13.5,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 1,
+"bb": [
+149.2,
+13.5,
+149.2,
+13.5
+]
+},
+{
+"ref": "STITCH01",
+"val": "StitchingVia-0.4mmDrill",
+"fp": "flyingcarsfootprints:StitchingVia-0.4mmDrill",
+"x": 138.75,
+"y": 33.8,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 1,
+"bb": [
+138.75,
+33.8,
+138.75,
+33.8
+]
+},
+{
+"ref": "FID3",
+"val": "Fiducial",
+"fp": "Fiducial:Fiducial_1mm_Mask2mm",
+"x": 150.0,
+"y": 15.5,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 1,
+"bb": [
+150.0,
+15.5,
+150.0,
+15.5
+]
+},
+{
+"ref": "D4",
+"val": "Yellow",
+"fp": "LED_SMD:LED_0603_1608Metric",
+"x": 73.8,
+"y": 25.91,
+"rot": -90.0,
+"side": "F.Cu",
+"npads": 2,
+"bb": [
+73.8,
+25.12,
+73.8,
+26.7
+]
+},
+{
+"ref": "STITCH14",
+"val": "StitchingVia-0.4mmDrill",
+"fp": "flyingcarsfootprints:StitchingVia-0.4mmDrill",
+"x": 68.0,
+"y": 85.1,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 1,
+"bb": [
+68.0,
+85.1,
+68.0,
+85.1
+]
+},
+{
+"ref": "STITCH01",
+"val": "StitchingVia-0.4mmDrill",
+"fp": "flyingcarsfootprints:StitchingVia-0.4mmDrill",
+"x": 80.45,
+"y": 38.15,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 1,
+"bb": [
+80.45,
+38.15,
+80.45,
+38.15
+]
+},
+{
+"ref": "STITCH01",
+"val": "StitchingVia-0.4mmDrill",
+"fp": "flyingcarsfootprints:StitchingVia-0.4mmDrill",
+"x": 139.3,
+"y": 86.3,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 1,
+"bb": [
+139.3,
+86.3,
+139.3,
+86.3
+]
+},
+{
+"ref": "STITCH01",
+"val": "StitchingVia-0.4mmDrill",
+"fp": "flyingcarsfootprints:StitchingVia-0.4mmDrill",
+"x": 124.2,
+"y": 90.6,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 1,
+"bb": [
+124.2,
+90.6,
+124.2,
+90.6
+]
+},
+{
+"ref": "C45",
+"val": "4.7u",
+"fp": "Capacitor_SMD:C_0402_1005Metric",
+"x": 116.6,
+"y": 57.68,
+"rot": -90.0,
+"side": "F.Cu",
+"npads": 2,
+"bb": [
+116.6,
+57.2,
+116.6,
+58.16
+]
+},
+{
+"ref": "R9",
+"val": "1k",
+"fp": "Resistor_SMD:R_0402_1005Metric",
+"x": 69.79,
+"y": 48.871429,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 2,
+"bb": [
+69.28,
+48.87,
+70.3,
+48.87
+]
+},
+{
+"ref": "C39",
+"val": "100n",
+"fp": "Capacitor_SMD:C_0402_1005Metric",
+"x": 117.6,
+"y": 58.6,
+"rot": 90.0,
+"side": "F.Cu",
+"npads": 2,
+"bb": [
+117.6,
+58.12,
+117.6,
+59.08
+]
+},
+{
+"ref": "STITCH01",
+"val": "StitchingVia-0.4mmDrill",
+"fp": "flyingcarsfootprints:StitchingVia-0.4mmDrill",
+"x": 113.0,
+"y": 81.9,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 1,
+"bb": [
+113.0,
+81.9,
+113.0,
+81.9
+]
+},
+{
+"ref": "D22",
+"val": "5VTVS",
+"fp": "Diode_SMD:D_SOD-882",
+"x": 118.8,
+"y": 28.0,
+"rot": 180.0,
+"side": "F.Cu",
+"npads": 4,
+"bb": [
+118.45,
+28.0,
+119.15,
+28.0
+]
+},
+{
+"ref": "R8",
+"val": "1k",
+"fp": "Resistor_SMD:R_0402_1005Metric",
+"x": 69.79,
+"y": 46.342857,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 2,
+"bb": [
+69.28,
+46.34,
+70.3,
+46.34
+]
+},
+{
+"ref": "STITCHSM01",
+"val": "StitchingVia-0.3mm",
+"fp": "flyingcarsfootprints:StitchingVia-0.3mm",
+"x": 131.4,
+"y": 91.6,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 1,
+"bb": [
+131.4,
+91.6,
+131.4,
+91.6
+]
+},
+{
+"ref": "STITCH4",
+"val": "StitchingVia-0.4mmDrill",
+"fp": "flyingcarsfootprints:StitchingVia-0.4mmDrill",
+"x": 72.4,
+"y": 45.1,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 1,
+"bb": [
+72.4,
+45.1,
+72.4,
+45.1
+]
+},
+{
+"ref": "STITCH01",
+"val": "StitchingVia-0.4mmDrill",
+"fp": "flyingcarsfootprints:StitchingVia-0.4mmDrill",
+"x": 89.85,
+"y": 29.0,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 1,
+"bb": [
+89.85,
+29.0,
+89.85,
+29.0
+]
+},
+{
+"ref": "STITCH18",
+"val": "StitchingVia-0.4mmDrill",
+"fp": "flyingcarsfootprints:StitchingVia-0.4mmDrill",
+"x": 78.5,
+"y": 29.0,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 1,
+"bb": [
+78.5,
+29.0,
+78.5,
+29.0
+]
+},
+{
+"ref": "C20",
+"val": "100n",
+"fp": "Capacitor_SMD:C_0402_1005Metric",
+"x": 72.59,
+"y": 89.1,
+"rot": -90.0,
+"side": "F.Cu",
+"npads": 2,
+"bb": [
+72.59,
+88.62,
+72.59,
+89.58
+]
+},
+{
+"ref": "STITCH01",
+"val": "StitchingVia-0.4mmDrill",
+"fp": "flyingcarsfootprints:StitchingVia-0.4mmDrill",
+"x": 89.85,
+"y": 31.05,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 1,
+"bb": [
+89.85,
+31.05,
+89.85,
+31.05
+]
+},
+{
+"ref": "R45",
+"val": "33R",
+"fp": "Resistor_SMD:R_0402_1005Metric",
+"x": 116.6,
+"y": 55.78,
+"rot": -90.0,
+"side": "F.Cu",
+"npads": 2,
+"bb": [
+116.6,
+55.27,
+116.6,
+56.29
+]
+},
+{
+"ref": "STITCH01",
+"val": "StitchingVia-0.4mmDrill",
+"fp": "flyingcarsfootprints:StitchingVia-0.4mmDrill",
+"x": 128.7,
+"y": 90.6,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 1,
+"bb": [
+128.7,
+90.6,
+128.7,
+90.6
+]
+},
+{
+"ref": "C5",
+"val": "100n",
+"fp": "Capacitor_SMD:C_0402_1005Metric",
+"x": 130.0,
+"y": 27.2,
+"rot": 90.0,
+"side": "F.Cu",
+"npads": 2,
+"bb": [
+130.0,
+26.72,
+130.0,
+27.68
+]
+},
+{
+"ref": "D18",
+"val": "5VTVS",
+"fp": "Diode_SMD:D_SOD-882",
+"x": 118.6,
+"y": 25.46189,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 4,
+"bb": [
+118.25,
+25.46,
+118.95,
+25.46
+]
+},
+{
+"ref": "JP1",
+"val": "SolderJumper_2_Bridged",
+"fp": "TinyTapeout:SolderJumper-2_0603",
+"x": 95.8,
+"y": 67.1,
+"rot": 180.0,
+"side": "F.Cu",
+"npads": 2,
+"bb": [
+94.97,
+67.1,
+96.62,
+67.1
+]
+},
+{
+"ref": "F1",
+"val": "350mA",
+"fp": "Fuse:Fuse_0805_2012Metric",
+"x": 137.8,
+"y": 35.9,
+"rot": -90.0,
+"side": "F.Cu",
+"npads": 2,
+"bb": [
+137.8,
+34.96,
+137.8,
+36.84
+]
+},
+{
+"ref": "STITCH01",
+"val": "StitchingVia-0.4mmDrill",
+"fp": "flyingcarsfootprints:StitchingVia-0.4mmDrill",
+"x": 118.8,
+"y": 36.7,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 1,
+"bb": [
+118.8,
+36.7,
+118.8,
+36.7
+]
+},
+{
+"ref": "STITCHSM01",
+"val": "StitchingVia-0.3mm",
+"fp": "flyingcarsfootprints:StitchingVia-0.3mm",
+"x": 112.7,
+"y": 61.25,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 1,
+"bb": [
+112.7,
+61.25,
+112.7,
+61.25
+]
+},
+{
+"ref": "STITCH01",
+"val": "StitchingVia-0.4mmDrill",
+"fp": "flyingcarsfootprints:StitchingVia-0.4mmDrill",
+"x": 104.7,
+"y": 51.4,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 1,
+"bb": [
+104.7,
+51.4,
+104.7,
+51.4
+]
+},
+{
+"ref": "R34",
+"val": "10k",
+"fp": "Resistor_SMD:R_0402_1005Metric",
+"x": 85.366327,
+"y": 18.336056,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 2,
+"bb": [
+84.86,
+18.34,
+85.88,
+18.34
+]
+},
+{
+"ref": "R4",
+"val": "1k",
+"fp": "Resistor_SMD:R_0402_1005Metric",
+"x": 69.79,
+"y": 36.228571,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 2,
+"bb": [
+69.28,
+36.23,
+70.3,
+36.23
+]
+},
+{
+"ref": "STITCH01",
+"val": "StitchingVia-0.4mmDrill",
+"fp": "flyingcarsfootprints:StitchingVia-0.4mmDrill",
+"x": 120.4,
+"y": 73.4,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 1,
+"bb": [
+120.4,
+73.4,
+120.4,
+73.4
+]
+},
+{
+"ref": "STITCH4",
+"val": "StitchingVia-0.4mmDrill",
+"fp": "flyingcarsfootprints:StitchingVia-0.4mmDrill",
+"x": 69.8,
+"y": 42.49,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 1,
+"bb": [
+69.8,
+42.49,
+69.8,
+42.49
+]
+},
+{
+"ref": "PSYLOGO",
+"val": "PSYLOGO",
+"fp": "flyingcarsfootprints:PsychoLogoSmall",
+"x": 132.4,
+"y": 81.0,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 0,
+"bb": [
+132.4,
+81.0,
+132.4,
+81.0
+]
+},
+{
+"ref": "STITCH01",
+"val": "StitchingVia-0.4mmDrill",
+"fp": "flyingcarsfootprints:StitchingVia-0.4mmDrill",
+"x": 126.45,
+"y": 31.4,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 1,
+"bb": [
+126.45,
+31.4,
+126.45,
+31.4
+]
+},
+{
+"ref": "SW1",
+"val": "193-8MSR",
+"fp": "TinyTapeout:GENERIC_PIANO_8DIP",
+"x": 78.5,
+"y": 42.5,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 16,
+"bb": [
+74.3,
+33.61,
+82.7,
+51.39
+]
+},
+{
+"ref": "J15",
+"val": "613012243121",
+"fp": "TinyTapeout:PinSocket_2x06_P2.54mm_PMODHost1A",
+"x": 115.56,
+"y": 93.0,
+"rot": 90.0,
+"side": "F.Cu",
+"npads": 12,
+"bb": [
+102.86,
+93.0,
+115.56,
+95.54
+]
+},
+{
+"ref": "R2",
+"val": "5.1k",
+"fp": "Resistor_SMD:R_0402_1005Metric",
+"x": 139.7,
+"y": 22.69,
+"rot": -90.0,
+"side": "F.Cu",
+"npads": 2,
+"bb": [
+139.7,
+22.18,
+139.7,
+23.2
+]
+},
+{
+"ref": "D19",
+"val": "5VTVS",
+"fp": "Diode_SMD:D_SOD-882",
+"x": 125.7,
+"y": 25.46189,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 4,
+"bb": [
+125.35,
+25.46,
+126.05,
+25.46
+]
+},
+{
+"ref": "STITCHSM01",
+"val": "StitchingVia-0.3mm",
+"fp": "flyingcarsfootprints:StitchingVia-0.3mm",
+"x": 109.75,
+"y": 63.0,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 1,
+"bb": [
+109.75,
+63.0,
+109.75,
+63.0
+]
+},
+{
+"ref": "J10",
+"val": "Conn_01x04",
+"fp": "Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical",
+"x": 77.46,
+"y": 95.54,
+"rot": -90.0,
+"side": "F.Cu",
+"npads": 4,
+"bb": [
+69.84,
+95.54,
+77.46,
+95.54
+]
+},
+{
+"ref": "R26",
+"val": "510",
+"fp": "Resistor_SMD:R_0402_1005Metric",
+"x": 139.513578,
+"y": 82.666421,
+"rot": 90.0,
+"side": "F.Cu",
+"npads": 2,
+"bb": [
+139.51,
+82.16,
+139.51,
+83.18
+]
+},
+{
+"ref": "STITCH01",
+"val": "StitchingVia-0.4mmDrill",
+"fp": "flyingcarsfootprints:StitchingVia-0.4mmDrill",
+"x": 94.1,
+"y": 36.1,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 1,
+"bb": [
+94.1,
+36.1,
+94.1,
+36.1
+]
+},
+{
+"ref": "STITCH01",
+"val": "StitchingVia-0.4mmDrill",
+"fp": "flyingcarsfootprints:StitchingVia-0.4mmDrill",
+"x": 119.2,
+"y": 90.6,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 1,
+"bb": [
+119.2,
+90.6,
+119.2,
+90.6
+]
+},
+{
+"ref": "STITCHSM01",
+"val": "StitchingVia-0.3mm",
+"fp": "flyingcarsfootprints:StitchingVia-0.3mm",
+"x": 136.5,
+"y": 69.7,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 1,
+"bb": [
+136.5,
+69.7,
+136.5,
+69.7
+]
+},
+{
+"ref": "R33",
+"val": "10k",
+"fp": "Resistor_SMD:R_0402_1005Metric",
+"x": 122.4,
+"y": 40.29,
+"rot": -90.0,
+"side": "F.Cu",
+"npads": 2,
+"bb": [
+122.4,
+39.78,
+122.4,
+40.8
+]
+},
+{
+"ref": "D6",
+"val": "5VTVS",
+"fp": "Diode_SMD:D_SOD-882",
+"x": 112.8,
+"y": 25.46189,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 4,
+"bb": [
+112.45,
+25.46,
+113.15,
+25.46
+]
+},
+{
+"ref": "D27",
+"val": "5VTVS",
+"fp": "Diode_SMD:D_SOD-882",
+"x": 112.0,
+"y": 28.0,
+"rot": 180.0,
+"side": "F.Cu",
+"npads": 4,
+"bb": [
+111.65,
+28.0,
+112.35,
+28.0
+]
+},
+{
+"ref": "U3",
+"val": "NC7SP14P5X",
+"fp": "Package_TO_SOT_SMD:SOT-353_SC-70-5",
+"x": 75.6,
+"y": 90.1,
+"rot": 90.0,
+"side": "F.Cu",
+"npads": 5,
+"bb": [
+74.95,
+89.21,
+76.25,
+90.99
+]
+},
+{
+"ref": "STITCH01",
+"val": "StitchingVia-0.4mmDrill",
+"fp": "flyingcarsfootprints:StitchingVia-0.4mmDrill",
+"x": 142.15,
+"y": 33.2,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 1,
+"bb": [
+142.15,
+33.2,
+142.15,
+33.2
+]
+},
+{
+"ref": "STITCHSM01",
+"val": "StitchingVia-0.3mm",
+"fp": "flyingcarsfootprints:StitchingVia-0.3mm",
+"x": 111.2,
+"y": 13.9,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 1,
+"bb": [
+111.2,
+13.9,
+111.2,
+13.9
+]
+},
+{
+"ref": "STITCH01",
+"val": "StitchingVia-0.4mmDrill",
+"fp": "flyingcarsfootprints:StitchingVia-0.4mmDrill",
+"x": 140.55,
+"y": 31.45,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 1,
+"bb": [
+140.55,
+31.45,
+140.55,
+31.45
+]
+},
+{
+"ref": "R15",
+"val": "1k",
+"fp": "Resistor_SMD:R_0402_1005Metric",
+"x": 72.2,
+"y": 62.9,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 2,
+"bb": [
+71.69,
+62.9,
+72.71,
+62.9
+]
+},
+{
+"ref": "STITCH01",
+"val": "StitchingVia-0.4mmDrill",
+"fp": "flyingcarsfootprints:StitchingVia-0.4mmDrill",
+"x": 72.5,
+"y": 93.1,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 1,
+"bb": [
+72.5,
+93.1,
+72.5,
+93.1
+]
+},
+{
+"ref": "STITCH10",
+"val": "StitchingVia-0.4mmDrill",
+"fp": "flyingcarsfootprints:StitchingVia-0.4mmDrill",
+"x": 72.9,
+"y": 77.1,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 1,
+"bb": [
+72.9,
+77.1,
+72.9,
+77.1
+]
+},
+{
+"ref": "R24",
+"val": "510",
+"fp": "Resistor_SMD:R_0402_1005Metric",
+"x": 140.913578,
+"y": 82.666421,
+"rot": 90.0,
+"side": "F.Cu",
+"npads": 2,
+"bb": [
+140.91,
+82.16,
+140.91,
+83.18
+]
+},
+{
+"ref": "C12",
+"val": "10uF",
+"fp": "Capacitor_SMD:C_0805_2012Metric",
+"x": 71.9,
+"y": 27.4,
+"rot": -90.0,
+"side": "F.Cu",
+"npads": 2,
+"bb": [
+71.9,
+26.45,
+71.9,
+28.35
+]
+},
+{
+"ref": "STITCH01",
+"val": "StitchingVia-0.4mmDrill",
+"fp": "flyingcarsfootprints:StitchingVia-0.4mmDrill",
+"x": 96.3,
+"y": 88.3,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 1,
+"bb": [
+96.3,
+88.3,
+96.3,
+88.3
+]
+},
+{
+"ref": "R28",
+"val": "510",
+"fp": "Resistor_SMD:R_0402_1005Metric",
+"x": 140.913578,
+"y": 65.266421,
+"rot": -90.0,
+"side": "F.Cu",
+"npads": 2,
+"bb": [
+140.91,
+64.76,
+140.91,
+65.78
+]
+},
+{
+"ref": "STITCHSM01",
+"val": "StitchingVia-0.3mm",
+"fp": "flyingcarsfootprints:StitchingVia-0.3mm",
+"x": 88.9,
+"y": 66.5,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 1,
+"bb": [
+88.9,
+66.5,
+88.9,
+66.5
+]
+},
+{
+"ref": "STITCH01",
+"val": "StitchingVia-0.4mmDrill",
+"fp": "flyingcarsfootprints:StitchingVia-0.4mmDrill",
+"x": 78.3,
+"y": 82.7,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 1,
+"bb": [
+78.3,
+82.7,
+78.3,
+82.7
+]
+},
+{
+"ref": "C1",
+"val": "1uF",
+"fp": "Capacitor_SMD:C_0603_1608Metric",
+"x": 140.25,
+"y": 34.9,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 2,
+"bb": [
+139.47,
+34.9,
+141.03,
+34.9
+]
+},
+{
+"ref": "R38",
+"val": "10k",
+"fp": "Resistor_SMD:R_0402_1005Metric",
+"x": 147.75,
+"y": 73.6,
+"rot": -90.0,
+"side": "F.Cu",
+"npads": 2,
+"bb": [
+147.75,
+73.09,
+147.75,
+74.11
+]
+},
+{
+"ref": "R25",
+"val": "10k",
+"fp": "Resistor_SMD:R_0402_1005Metric",
+"x": 77.066327,
+"y": 19.936056,
+"rot": 90.0,
+"side": "F.Cu",
+"npads": 2,
+"bb": [
+77.07,
+19.43,
+77.07,
+20.45
+]
+},
+{
+"ref": "STITCH01",
+"val": "StitchingVia-0.4mmDrill",
+"fp": "flyingcarsfootprints:StitchingVia-0.4mmDrill",
+"x": 81.8,
+"y": 71.0,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 1,
+"bb": [
+81.8,
+71.0,
+81.8,
+71.0
+]
+},
+{
+"ref": "C36",
+"val": "100n",
+"fp": "Capacitor_SMD:C_0402_1005Metric",
+"x": 106.7,
+"y": 55.7,
+"rot": 90.0,
+"side": "F.Cu",
+"npads": 2,
+"bb": [
+106.7,
+55.22,
+106.7,
+56.18
+]
+},
+{
+"ref": "D8",
+"val": "5VTVS",
+"fp": "Diode_SMD:D_SOD-882",
+"x": 92.3,
+"y": 28.0,
+"rot": 180.0,
+"side": "F.Cu",
+"npads": 4,
+"bb": [
+91.95,
+28.0,
+92.65,
+28.0
+]
+},
+{
+"ref": "R3",
+"val": "5.1k",
+"fp": "Resistor_SMD:R_0402_1005Metric",
+"x": 147.1,
+"y": 22.41,
+"rot": -90.0,
+"side": "F.Cu",
+"npads": 2,
+"bb": [
+147.1,
+21.9,
+147.1,
+22.92
+]
+},
+{
+"ref": "STITCH01",
+"val": "StitchingVia-0.4mmDrill",
+"fp": "flyingcarsfootprints:StitchingVia-0.4mmDrill",
+"x": 81.8,
+"y": 76.9,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 1,
+"bb": [
+81.8,
+76.9,
+81.8,
+76.9
+]
+},
+{
+"ref": "R1",
+"val": "1k",
+"fp": "Resistor_SMD:R_0402_1005Metric",
+"x": 69.8,
+"y": 33.7,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 2,
+"bb": [
+69.29,
+33.7,
+70.31,
+33.7
+]
+},
+{
+"ref": "STITCH01",
+"val": "StitchingVia-0.4mmDrill",
+"fp": "flyingcarsfootprints:StitchingVia-0.4mmDrill",
+"x": 128.7,
+"y": 88.4,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 1,
+"bb": [
+128.7,
+88.4,
+128.7,
+88.4
+]
+},
+{
+"ref": "STITCH10",
+"val": "StitchingVia-0.4mmDrill",
+"fp": "flyingcarsfootprints:StitchingVia-0.4mmDrill",
+"x": 76.2,
+"y": 86.9,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 1,
+"bb": [
+76.2,
+86.9,
+76.2,
+86.9
+]
+},
+{
+"ref": "C21",
+"val": "100n",
+"fp": "Capacitor_SMD:C_0402_1005Metric",
+"x": 73.6,
+"y": 89.1,
+"rot": -90.0,
+"side": "F.Cu",
+"npads": 2,
+"bb": [
+73.6,
+88.62,
+73.6,
+89.58
+]
+},
+{
+"ref": "L1",
+"val": "3.3u",
+"fp": "psysnapeda:L_2016X120N",
+"x": 113.95,
+"y": 53.1,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 2,
+"bb": [
+113.04,
+53.1,
+114.86,
+53.1
+]
+},
+{
+"ref": "STITCH01",
+"val": "StitchingVia-0.4mmDrill",
+"fp": "flyingcarsfootprints:StitchingVia-0.4mmDrill",
+"x": 139.8,
+"y": 74.3,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 1,
+"bb": [
+139.8,
+74.3,
+139.8,
+74.3
+]
+},
+{
+"ref": "STITCH01",
+"val": "StitchingVia-0.4mmDrill",
+"fp": "flyingcarsfootprints:StitchingVia-0.4mmDrill",
+"x": 116.8,
+"y": 72.5,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 1,
+"bb": [
+116.8,
+72.5,
+116.8,
+72.5
+]
+},
+{
+"ref": "D21",
+"val": "5VTVS",
+"fp": "Diode_SMD:D_SOD-882",
+"x": 108.5,
+"y": 28.0,
+"rot": 180.0,
+"side": "F.Cu",
+"npads": 4,
+"bb": [
+108.15,
+28.0,
+108.85,
+28.0
+]
+},
+{
+"ref": "STITCH01",
+"val": "StitchingVia-0.4mmDrill",
+"fp": "flyingcarsfootprints:StitchingVia-0.4mmDrill",
+"x": 122.2,
+"y": 35.6,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 1,
+"bb": [
+122.2,
+35.6,
+122.2,
+35.6
+]
+},
+{
+"ref": "R40",
+"val": "27",
+"fp": "Resistor_SMD:R_0402_1005Metric",
+"x": 110.7,
+"y": 51.4,
+"rot": -90.0,
+"side": "F.Cu",
+"npads": 2,
+"bb": [
+110.7,
+50.89,
+110.7,
+51.91
+]
+},
+{
+"ref": "STITCH01",
+"val": "StitchingVia-0.4mmDrill",
+"fp": "flyingcarsfootprints:StitchingVia-0.4mmDrill",
+"x": 130.5,
+"y": 33.5,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 1,
+"bb": [
+130.5,
+33.5,
+130.5,
+33.5
+]
+},
+{
+"ref": "J2",
+"val": "DF12NB(5.0)-50DP-0.5V(51)",
+"fp": "TinyTapeout:TT_BREAKOUT_PINHEADER_PLACEHOLDER_WITHPAD",
+"x": 131.225,
+"y": 61.3,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 1,
+"bb": [
+131.22,
+61.3,
+131.22,
+61.3
+]
+},
+{
+"ref": "J9",
+"val": "Conn_01x03",
+"fp": "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical",
+"x": 100.32,
+"y": 95.54,
+"rot": -90.0,
+"side": "F.Cu",
+"npads": 3,
+"bb": [
+95.24,
+95.54,
+100.32,
+95.54
+]
+},
+{
+"ref": "R10",
+"val": "1k",
+"fp": "Resistor_SMD:R_0402_1005Metric",
+"x": 69.8,
+"y": 51.4,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 2,
+"bb": [
+69.29,
+51.4,
+70.31,
+51.4
+]
+},
+{
+"ref": "STITCHSM01",
+"val": "StitchingVia-0.3mm",
+"fp": "flyingcarsfootprints:StitchingVia-0.3mm",
+"x": 119.7,
+"y": 67.3,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 1,
+"bb": [
+119.7,
+67.3,
+119.7,
+67.3
+]
+},
+{
+"ref": "STITCH01",
+"val": "StitchingVia-0.4mmDrill",
+"fp": "flyingcarsfootprints:StitchingVia-0.4mmDrill",
+"x": 132.6,
+"y": 13.5,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 1,
+"bb": [
+132.6,
+13.5,
+132.6,
+13.5
+]
+},
+{
+"ref": "J13",
+"val": "Conn_02x16_Odd_Even",
+"fp": "Connector_PinHeader_2.54mm:PinHeader_2x16_P2.54mm_Vertical",
+"x": 92.2,
+"y": 18.5,
+"rot": 90.0,
+"side": "F.Cu",
+"npads": 32,
+"bb": [
+92.2,
+15.96,
+130.3,
+18.5
+]
+},
+{
+"ref": "STITCH01",
+"val": "StitchingVia-0.4mmDrill",
+"fp": "flyingcarsfootprints:StitchingVia-0.4mmDrill",
+"x": 134.7,
+"y": 31.4,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 1,
+"bb": [
+134.7,
+31.4,
+134.7,
+31.4
+]
+},
+{
+"ref": "STITCH01",
+"val": "StitchingVia-0.4mmDrill",
+"fp": "flyingcarsfootprints:StitchingVia-0.4mmDrill",
+"x": 146.5,
+"y": 16.4,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 1,
+"bb": [
+146.5,
+16.4,
+146.5,
+16.4
+]
+},
+{
+"ref": "C29",
+"val": "1uF",
+"fp": "Capacitor_SMD:C_0603_1608Metric",
+"x": 126.525,
+"y": 89.49,
+"rot": 180.0,
+"side": "F.Cu",
+"npads": 2,
+"bb": [
+125.75,
+89.49,
+127.3,
+89.49
+]
+},
+{
+"ref": "C14",
+"val": "10uF",
+"fp": "Capacitor_SMD:C_0805_2012Metric",
+"x": 132.7,
+"y": 50.6,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 2,
+"bb": [
+131.75,
+50.6,
+133.65,
+50.6
+]
+},
+{
+"ref": "MT1",
+"val": "MountingHole_Pad",
+"fp": "MountingHole:MountingHole_3.2mm_M3_Pad",
+"x": 71.0,
+"y": 16.5,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 1,
+"bb": [
+71.0,
+16.5,
+71.0,
+16.5
+]
+},
+{
+"ref": "D5",
+"val": "Yellow",
+"fp": "LED_SMD:LED_0603_1608Metric",
+"x": 70.0,
+"y": 54.91,
+"rot": -90.0,
+"side": "F.Cu",
+"npads": 2,
+"bb": [
+70.0,
+54.12,
+70.0,
+55.7
+]
+},
+{
+"ref": "STITCH01",
+"val": "StitchingVia-0.4mmDrill",
+"fp": "flyingcarsfootprints:StitchingVia-0.4mmDrill",
+"x": 134.05,
+"y": 28.8,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 1,
+"bb": [
+134.05,
+28.8,
+134.05,
+28.8
+]
+},
+{
+"ref": "U7",
+"val": "W25Q32JVSS",
+"fp": "Package_SO:SOIC-8_5.3x5.3mm_P1.27mm",
+"x": 112.2,
+"y": 45.4,
+"rot": 180.0,
+"side": "F.Cu",
+"npads": 8,
+"bb": [
+108.61,
+43.49,
+115.79,
+47.3
+]
+},
+{
+"ref": "C7",
+"val": "33pF",
+"fp": "Capacitor_SMD:C_0402_1005Metric",
+"x": 138.71,
+"y": 22.68,
+"rot": -90.0,
+"side": "F.Cu",
+"npads": 2,
+"bb": [
+138.71,
+22.2,
+138.71,
+23.16
+]
+},
+{
+"ref": "STITCH01",
+"val": "StitchingVia-0.4mmDrill",
+"fp": "flyingcarsfootprints:StitchingVia-0.4mmDrill",
+"x": 140.3,
+"y": 15.0,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 1,
+"bb": [
+140.3,
+15.0,
+140.3,
+15.0
+]
+},
+{
+"ref": "C2",
+"val": "1uF",
+"fp": "Capacitor_SMD:C_0603_1608Metric",
+"x": 140.3,
+"y": 37.9,
+"rot": 180.0,
+"side": "F.Cu",
+"npads": 2,
+"bb": [
+139.53,
+37.9,
+141.08,
+37.9
+]
+},
+{
+"ref": "STITCHSM01",
+"val": "StitchingVia-0.3mm",
+"fp": "flyingcarsfootprints:StitchingVia-0.3mm",
+"x": 101.1,
+"y": 13.9,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 1,
+"bb": [
+101.1,
+13.9,
+101.1,
+13.9
+]
+},
+{
+"ref": "STITCH01",
+"val": "StitchingVia-0.4mmDrill",
+"fp": "flyingcarsfootprints:StitchingVia-0.4mmDrill",
+"x": 127.0,
+"y": 49.0,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 1,
+"bb": [
+127.0,
+49.0,
+127.0,
+49.0
+]
+},
+{
+"ref": "STITCH01",
+"val": "StitchingVia-0.4mmDrill",
+"fp": "flyingcarsfootprints:StitchingVia-0.4mmDrill",
+"x": 96.3,
+"y": 85.4,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 1,
+"bb": [
+96.3,
+85.4,
+96.3,
+85.4
+]
+},
+{
+"ref": "C25",
+"val": "1uF",
+"fp": "Capacitor_SMD:C_0603_1608Metric",
+"x": 80.7,
+"y": 89.0,
+"rot": 180.0,
+"side": "F.Cu",
+"npads": 2,
+"bb": [
+79.92,
+89.0,
+81.48,
+89.0
+]
+},
+{
+"ref": "R27",
+"val": "10k",
+"fp": "Resistor_SMD:R_0402_1005Metric",
+"x": 72.6,
+"y": 91.4,
+"rot": 90.0,
+"side": "F.Cu",
+"npads": 2,
+"bb": [
+72.6,
+90.89,
+72.6,
+91.91
+]
+},
+{
+"ref": "STITCH22",
+"val": "StitchingVia-0.4mmDrill",
+"fp": "flyingcarsfootprints:StitchingVia-0.4mmDrill",
+"x": 130.2,
+"y": 78.3,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 1,
+"bb": [
+130.2,
+78.3,
+130.2,
+78.3
+]
+},
+{
+"ref": "C13",
+"val": "1uF",
+"fp": "Capacitor_SMD:C_0603_1608Metric",
+"x": 70.1,
+"y": 28.0,
+"rot": -90.0,
+"side": "F.Cu",
+"npads": 2,
+"bb": [
+70.1,
+27.23,
+70.1,
+28.77
+]
+},
+{
+"ref": "SW3",
+"val": "434121025816",
+"fp": "TinyTapeout:434121025816",
+"x": 70.7,
+"y": 70.0,
+"rot": 90.0,
+"side": "F.Cu",
+"npads": 2,
+"bb": [
+70.7,
+66.75,
+70.7,
+73.25
+]
+},
+{
+"ref": "STITCH01",
+"val": "StitchingVia-0.4mmDrill",
+"fp": "flyingcarsfootprints:StitchingVia-0.4mmDrill",
+"x": 118.0,
+"y": 88.5,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 1,
+"bb": [
+118.0,
+88.5,
+118.0,
+88.5
+]
+},
+{
+"ref": "C22",
+"val": "1uF",
+"fp": "Capacitor_SMD:C_0603_1608Metric",
+"x": 84.866327,
+"y": 20.436056,
+"rot": -90.0,
+"side": "F.Cu",
+"npads": 2,
+"bb": [
+84.87,
+19.66,
+84.87,
+21.21
+]
+},
+{
+"ref": "D3",
+"val": "Yellow",
+"fp": "LED_SMD:LED_0603_1608Metric",
+"x": 145.2,
+"y": 44.4,
+"rot": 90.0,
+"side": "F.Cu",
+"npads": 2,
+"bb": [
+145.2,
+43.61,
+145.2,
+45.19
+]
+},
+{
+"ref": "R17",
+"val": "1.2K",
+"fp": "Resistor_SMD:R_0402_1005Metric",
+"x": 144.0,
+"y": 43.2,
+"rot": -90.0,
+"side": "F.Cu",
+"npads": 2,
+"bb": [
+144.0,
+42.69,
+144.0,
+43.71
+]
+},
+{
+"ref": "STITCH01",
+"val": "StitchingVia-0.4mmDrill",
+"fp": "flyingcarsfootprints:StitchingVia-0.4mmDrill",
+"x": 82.9,
+"y": 84.1,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 1,
+"bb": [
+82.9,
+84.1,
+82.9,
+84.1
+]
+},
+{
+"ref": "STITCH01",
+"val": "StitchingVia-0.4mmDrill",
+"fp": "flyingcarsfootprints:StitchingVia-0.4mmDrill",
+"x": 103.8,
+"y": 90.6,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 1,
+"bb": [
+103.8,
+90.6,
+103.8,
+90.6
+]
+},
+{
+"ref": "STITCH01",
+"val": "StitchingVia-0.4mmDrill",
+"fp": "flyingcarsfootprints:StitchingVia-0.4mmDrill",
+"x": 77.9,
+"y": 40.85,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 1,
+"bb": [
+77.9,
+40.85,
+77.9,
+40.85
+]
+},
+{
+"ref": "STITCH01",
+"val": "StitchingVia-0.4mmDrill",
+"fp": "flyingcarsfootprints:StitchingVia-0.4mmDrill",
+"x": 106.9,
+"y": 76.9,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 1,
+"bb": [
+106.9,
+76.9,
+106.9,
+76.9
+]
+},
+{
+"ref": "D1",
+"val": "TVS",
+"fp": "Diode_SMD:D_0603_1608Metric",
+"x": 144.645,
+"y": 21.8,
+"rot": 180.0,
+"side": "F.Cu",
+"npads": 2,
+"bb": [
+143.86,
+21.8,
+145.43,
+21.8
+]
+},
+{
+"ref": "STITCHSM01",
+"val": "StitchingVia-0.3mm",
+"fp": "flyingcarsfootprints:StitchingVia-0.3mm",
+"x": 110.85,
+"y": 63.0,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 1,
+"bb": [
+110.85,
+63.0,
+110.85,
+63.0
+]
+},
+{
+"ref": "STITCH01",
+"val": "StitchingVia-0.4mmDrill",
+"fp": "flyingcarsfootprints:StitchingVia-0.4mmDrill",
+"x": 78.2,
+"y": 85.2,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 1,
+"bb": [
+78.2,
+85.2,
+78.2,
+85.2
+]
+},
+{
+"ref": "STITCH18",
+"val": "StitchingVia-0.4mmDrill",
+"fp": "flyingcarsfootprints:StitchingVia-0.4mmDrill",
+"x": 87.3,
+"y": 31.1,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 1,
+"bb": [
+87.3,
+31.1,
+87.3,
+31.1
+]
+},
+{
+"ref": "R35",
+"val": "10k",
+"fp": "Resistor_SMD:R_0402_1005Metric",
+"x": 83.466327,
+"y": 18.336056,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 2,
+"bb": [
+82.96,
+18.34,
+83.98,
+18.34
+]
+},
+{
+"ref": "STITCH01",
+"val": "StitchingVia-0.4mmDrill",
+"fp": "flyingcarsfootprints:StitchingVia-0.4mmDrill",
+"x": 127.5,
+"y": 82.4,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 1,
+"bb": [
+127.5,
+82.4,
+127.5,
+82.4
+]
+},
+{
+"ref": "STITCH01",
+"val": "StitchingVia-0.4mmDrill",
+"fp": "flyingcarsfootprints:StitchingVia-0.4mmDrill",
+"x": 121.2,
+"y": 55.9,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 1,
+"bb": [
+121.2,
+55.9,
+121.2,
+55.9
+]
+},
+{
+"ref": "STITCH01",
+"val": "StitchingVia-0.4mmDrill",
+"fp": "flyingcarsfootprints:StitchingVia-0.4mmDrill",
+"x": 81.7,
+"y": 60.1,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 1,
+"bb": [
+81.7,
+60.1,
+81.7,
+60.1
+]
+},
+{
+"ref": "STITCH01",
+"val": "StitchingVia-0.4mmDrill",
+"fp": "flyingcarsfootprints:StitchingVia-0.4mmDrill",
+"x": 115.05,
+"y": 36.65,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 1,
+"bb": [
+115.05,
+36.65,
+115.05,
+36.65
+]
+},
+{
+"ref": "STITCHSM01",
+"val": "StitchingVia-0.3mm",
+"fp": "flyingcarsfootprints:StitchingVia-0.3mm",
+"x": 108.0,
+"y": 65.85,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 1,
+"bb": [
+108.0,
+65.85,
+108.0,
+65.85
+]
+},
+{
+"ref": "U5",
+"val": "MCP6001-OT",
+"fp": "Package_TO_SOT_SMD:SOT-23-5",
+"x": 79.766327,
+"y": 19.436056,
+"rot": 180.0,
+"side": "F.Cu",
+"npads": 5,
+"bb": [
+78.63,
+18.49,
+80.9,
+20.39
+]
+},
+{
+"ref": "STITCHSM01",
+"val": "StitchingVia-0.3mm",
+"fp": "flyingcarsfootprints:StitchingVia-0.3mm",
+"x": 88.9,
+"y": 71.2,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 1,
+"bb": [
+88.9,
+71.2,
+88.9,
+71.2
+]
+},
+{
+"ref": "R39",
+"val": "10k",
+"fp": "Resistor_SMD:R_0402_1005Metric",
+"x": 147.75,
+"y": 71.07,
+"rot": 90.0,
+"side": "F.Cu",
+"npads": 2,
+"bb": [
+147.75,
+70.56,
+147.75,
+71.58
+]
+},
+{
+"ref": "C43",
+"val": "100n",
+"fp": "Capacitor_SMD:C_0402_1005Metric",
+"x": 109.4,
+"y": 70.735,
+"rot": -90.0,
+"side": "F.Cu",
+"npads": 2,
+"bb": [
+109.4,
+70.25,
+109.4,
+71.22
+]
+},
+{
+"ref": "C46",
+"val": "4.7u",
+"fp": "Capacitor_SMD:C_0603_1608Metric",
+"x": 114.0,
+"y": 56.5,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 2,
+"bb": [
+113.22,
+56.5,
+114.78,
+56.5
+]
+},
+{
+"ref": "STITCH01",
+"val": "StitchingVia-0.4mmDrill",
+"fp": "flyingcarsfootprints:StitchingVia-0.4mmDrill",
+"x": 137.6,
+"y": 45.7,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 1,
+"bb": [
+137.6,
+45.7,
+137.6,
+45.7
+]
+},
+{
+"ref": "J1",
+"val": "USB_C",
+"fp": "TinyTapeout:USB_C_Receptacle_HRO_TYPE-C-31-M-12",
+"x": 143.21,
+"y": 15.0,
+"rot": 180.0,
+"side": "F.Cu",
+"npads": 22,
+"bb": [
+138.89,
+13.95,
+147.53,
+19.05
+]
+},
+{
+"ref": "R36",
+"val": "510",
+"fp": "Resistor_SMD:R_0402_1005Metric",
+"x": 70.4,
+"y": 57.41,
+"rot": 90.0,
+"side": "F.Cu",
+"npads": 2,
+"bb": [
+70.4,
+56.9,
+70.4,
+57.92
+]
+},
+{
+"ref": "D16",
+"val": "5VTVS",
+"fp": "Diode_SMD:D_SOD-882",
+"x": 95.2,
+"y": 25.46189,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 4,
+"bb": [
+94.85,
+25.46,
+95.55,
+25.46
+]
+},
+{
+"ref": "R23",
+"val": "1k",
+"fp": "Resistor_SMD:R_0402_1005Metric",
+"x": 78.8,
+"y": 86.8,
+"rot": 90.0,
+"side": "F.Cu",
+"npads": 2,
+"bb": [
+78.8,
+86.29,
+78.8,
+87.31
+]
+},
+{
+"ref": "C17",
+"val": "6800pF",
+"fp": "Capacitor_SMD:C_0603_1608Metric",
+"x": 135.11,
+"y": 15.525,
+"rot": 90.0,
+"side": "F.Cu",
+"npads": 2,
+"bb": [
+135.11,
+14.75,
+135.11,
+16.3
+]
+},
+{
+"ref": "STITCHSM01",
+"val": "StitchingVia-0.3mm",
+"fp": "flyingcarsfootprints:StitchingVia-0.3mm",
+"x": 110.9,
+"y": 64.1,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 1,
+"bb": [
+110.9,
+64.1,
+110.9,
+64.1
+]
+},
+{
+"ref": "STITCH01",
+"val": "StitchingVia-0.4mmDrill",
+"fp": "flyingcarsfootprints:StitchingVia-0.4mmDrill",
+"x": 93.7,
+"y": 90.9,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 1,
+"bb": [
+93.7,
+90.9,
+93.7,
+90.9
+]
+},
+{
+"ref": "STITCH8",
+"val": "StitchingVia-0.4mmDrill",
+"fp": "flyingcarsfootprints:StitchingVia-0.4mmDrill",
+"x": 69.8,
+"y": 52.61,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 1,
+"bb": [
+69.8,
+52.61,
+69.8,
+52.61
+]
+},
+{
+"ref": "R42",
+"val": "10k",
+"fp": "Resistor_SMD:R_0402_1005Metric",
+"x": 117.3125,
+"y": 45.165,
+"rot": -90.0,
+"side": "F.Cu",
+"npads": 2,
+"bb": [
+117.31,
+44.66,
+117.31,
+45.67
+]
+},
+{
+"ref": "STITCH01",
+"val": "StitchingVia-0.4mmDrill",
+"fp": "flyingcarsfootprints:StitchingVia-0.4mmDrill",
+"x": 105.8,
+"y": 84.3,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 1,
+"bb": [
+105.8,
+84.3,
+105.8,
+84.3
+]
+},
+{
+"ref": "C33",
+"val": "100n",
+"fp": "Capacitor_SMD:C_0402_1005Metric",
+"x": 102.4875,
+"y": 63.335,
+"rot": 180.0,
+"side": "F.Cu",
+"npads": 2,
+"bb": [
+102.01,
+63.34,
+102.97,
+63.34
+]
+},
+{
+"ref": "C26",
+"val": "100n",
+"fp": "Capacitor_SMD:C_0402_1005Metric",
+"x": 101.62,
+"y": 90.7,
+"rot": 180.0,
+"side": "F.Cu",
+"npads": 2,
+"bb": [
+101.14,
+90.7,
+102.1,
+90.7
+]
+},
+{
+"ref": "STITCH01",
+"val": "StitchingVia-0.4mmDrill",
+"fp": "flyingcarsfootprints:StitchingVia-0.4mmDrill",
+"x": 103.8,
+"y": 88.5,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 1,
+"bb": [
+103.8,
+88.5,
+103.8,
+88.5
+]
+},
+{
+"ref": "STITCH19",
+"val": "StitchingVia-0.4mmDrill",
+"fp": "flyingcarsfootprints:StitchingVia-0.4mmDrill",
+"x": 150.9,
+"y": 27.5,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 1,
+"bb": [
+150.9,
+27.5,
+150.9,
+27.5
+]
+},
+{
+"ref": "R29",
+"val": "10k",
+"fp": "Resistor_SMD:R_0402_1005Metric",
+"x": 120.0,
+"y": 37.6,
+"rot": 90.0,
+"side": "F.Cu",
+"npads": 2,
+"bb": [
+120.0,
+37.09,
+120.0,
+38.11
+]
+},
+{
+"ref": "STITCH01",
+"val": "StitchingVia-0.4mmDrill",
+"fp": "flyingcarsfootprints:StitchingVia-0.4mmDrill",
+"x": 81.7,
+"y": 65.9,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 1,
+"bb": [
+81.7,
+65.9,
+81.7,
+65.9
+]
+},
+{
+"ref": "C31",
+"val": "100n",
+"fp": "Capacitor_SMD:C_0402_1005Metric",
+"x": 106.7,
+"y": 47.0,
+"rot": 90.0,
+"side": "F.Cu",
+"npads": 2,
+"bb": [
+106.7,
+46.52,
+106.7,
+47.48
+]
+},
+{
+"ref": "STITCH01",
+"val": "StitchingVia-0.4mmDrill",
+"fp": "flyingcarsfootprints:StitchingVia-0.4mmDrill",
+"x": 93.8,
+"y": 85.4,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 1,
+"bb": [
+93.8,
+85.4,
+93.8,
+85.4
+]
+},
+{
+"ref": "STITCHSM01",
+"val": "StitchingVia-0.3mm",
+"fp": "flyingcarsfootprints:StitchingVia-0.3mm",
+"x": 112.7,
+"y": 65.85,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 1,
+"bb": [
+112.7,
+65.85,
+112.7,
+65.85
+]
+},
+{
+"ref": "STITCH20",
+"val": "StitchingVia-0.4mmDrill",
+"fp": "flyingcarsfootprints:StitchingVia-0.4mmDrill",
+"x": 150.9,
+"y": 32.5,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 1,
+"bb": [
+150.9,
+32.5,
+150.9,
+32.5
+]
+},
+{
+"ref": "STITCH01",
+"val": "StitchingVia-0.4mmDrill",
+"fp": "flyingcarsfootprints:StitchingVia-0.4mmDrill",
+"x": 129.7,
+"y": 49.0,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 1,
+"bb": [
+129.7,
+49.0,
+129.7,
+49.0
+]
+},
+{
+"ref": "STITCH01",
+"val": "StitchingVia-0.4mmDrill",
+"fp": "flyingcarsfootprints:StitchingVia-0.4mmDrill",
+"x": 96.2,
+"y": 54.5,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 1,
+"bb": [
+96.2,
+54.5,
+96.2,
+54.5
+]
+},
+{
+"ref": "STITCH15",
+"val": "StitchingVia-0.4mmDrill",
+"fp": "flyingcarsfootprints:StitchingVia-0.4mmDrill",
+"x": 76.0,
+"y": 13.5,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 1,
+"bb": [
+76.0,
+13.5,
+76.0,
+13.5
+]
+},
+{
+"ref": "C32",
+"val": "14pF",
+"fp": "Capacitor_SMD:C_0402_1005Metric",
+"x": 113.0875,
+"y": 73.235,
+"rot": -90.0,
+"side": "F.Cu",
+"npads": 2,
+"bb": [
+113.09,
+72.75,
+113.09,
+73.72
+]
+},
+{
+"ref": "STITCH01",
+"val": "StitchingVia-0.4mmDrill",
+"fp": "flyingcarsfootprints:StitchingVia-0.4mmDrill",
+"x": 93.8,
+"y": 71.2,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 1,
+"bb": [
+93.8,
+71.2,
+93.8,
+71.2
+]
+},
+{
+"ref": "C35",
+"val": "100n",
+"fp": "Capacitor_SMD:C_0402_1005Metric",
+"x": 118.4875,
+"y": 63.035,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 2,
+"bb": [
+118.01,
+63.03,
+118.97,
+63.03
+]
+},
+{
+"ref": "C3",
+"val": "10uF",
+"fp": "Capacitor_SMD:C_0805_2012Metric",
+"x": 140.25,
+"y": 39.65,
+"rot": 180.0,
+"side": "F.Cu",
+"npads": 2,
+"bb": [
+139.3,
+39.65,
+141.2,
+39.65
+]
+},
+{
+"ref": "C44",
+"val": "100n",
+"fp": "Capacitor_SMD:C_0402_1005Metric",
+"x": 101.771,
+"y": 65.626787,
+"rot": 180.0,
+"side": "F.Cu",
+"npads": 2,
+"bb": [
+101.29,
+65.63,
+102.25,
+65.63
+]
+},
+{
+"ref": "STITCH11",
+"val": "StitchingVia-0.4mmDrill",
+"fp": "flyingcarsfootprints:StitchingVia-0.4mmDrill",
+"x": 68.0,
+"y": 70.1,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 1,
+"bb": [
+68.0,
+70.1,
+68.0,
+70.1
+]
+},
+{
+"ref": "C27",
+"val": "1uF",
+"fp": "Capacitor_SMD:C_0603_1608Metric",
+"x": 101.395,
+"y": 89.5,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 2,
+"bb": [
+100.62,
+89.5,
+102.17,
+89.5
+]
+},
+{
+"ref": "C18",
+"val": "100n",
+"fp": "Capacitor_SMD:C_0402_1005Metric",
+"x": 73.2,
+"y": 58.9,
+"rot": 180.0,
+"side": "F.Cu",
+"npads": 2,
+"bb": [
+72.72,
+58.9,
+73.68,
+58.9
+]
+},
+{
+"ref": "J16",
+"val": "613012243121",
+"fp": "TinyTapeout:PinSocket_2x06_P2.54mm_PMODHost1A",
+"x": 138.42,
+"y": 93.0,
+"rot": 90.0,
+"side": "F.Cu",
+"npads": 12,
+"bb": [
+125.72,
+93.0,
+138.42,
+95.54
+]
+},
+{
+"ref": "STITCH01",
+"val": "StitchingVia-0.4mmDrill",
+"fp": "flyingcarsfootprints:StitchingVia-0.4mmDrill",
+"x": 89.85,
+"y": 37.95,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 1,
+"bb": [
+89.85,
+37.95,
+89.85,
+37.95
+]
+},
+{
+"ref": "STITCH01",
+"val": "StitchingVia-0.4mmDrill",
+"fp": "flyingcarsfootprints:StitchingVia-0.4mmDrill",
+"x": 115.9,
+"y": 76.7,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 1,
+"bb": [
+115.9,
+76.7,
+115.9,
+76.7
+]
+},
+{
+"ref": "STITCH10",
+"val": "StitchingVia-0.4mmDrill",
+"fp": "flyingcarsfootprints:StitchingVia-0.4mmDrill",
+"x": 68.0,
+"y": 65.1,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 1,
+"bb": [
+68.0,
+65.1,
+68.0,
+65.1
+]
+},
+{
+"ref": "D24",
+"val": "5VTVS",
+"fp": "Diode_SMD:D_SOD-882",
+"x": 98.5,
+"y": 28.0,
+"rot": 180.0,
+"side": "F.Cu",
+"npads": 4,
+"bb": [
+98.15,
+28.0,
+98.85,
+28.0
+]
+},
+{
+"ref": "C34",
+"val": "4.7u",
+"fp": "Capacitor_SMD:C_0402_1005Metric",
+"x": 111.4875,
+"y": 70.735,
+"rot": -90.0,
+"side": "F.Cu",
+"npads": 2,
+"bb": [
+111.49,
+70.25,
+111.49,
+71.22
+]
+},
+{
+"ref": "D17",
+"val": "5VTVS",
+"fp": "Diode_SMD:D_SOD-882",
+"x": 105.2,
+"y": 28.0,
+"rot": 180.0,
+"side": "F.Cu",
+"npads": 4,
+"bb": [
+104.85,
+28.0,
+105.55,
+28.0
+]
+},
+{
+"ref": "R11",
+"val": "1M",
+"fp": "Resistor_SMD:R_0603_1608Metric",
+"x": 136.61,
+"y": 15.5,
+"rot": 90.0,
+"side": "F.Cu",
+"npads": 2,
+"bb": [
+136.61,
+14.68,
+136.61,
+16.32
+]
+},
+{
+"ref": "STITCH17",
+"val": "StitchingVia-0.4mmDrill",
+"fp": "flyingcarsfootprints:StitchingVia-0.4mmDrill",
+"x": 86.0,
+"y": 13.5,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 1,
+"bb": [
+86.0,
+13.5,
+86.0,
+13.5
+]
+},
+{
+"ref": "TTLOGO1",
+"val": "TT_logo",
+"fp": "Logos:TT_logo",
+"x": 80.8,
+"y": 25.3,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 0,
+"bb": [
+80.8,
+25.3,
+80.8,
+25.3
+]
+},
+{
+"ref": "STITCH01",
+"val": "StitchingVia-0.4mmDrill",
+"fp": "flyingcarsfootprints:StitchingVia-0.4mmDrill",
+"x": 120.4,
+"y": 77.9,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 1,
+"bb": [
+120.4,
+77.9,
+120.4,
+77.9
+]
+},
+{
+"ref": "STITCH10",
+"val": "StitchingVia-0.4mmDrill",
+"fp": "flyingcarsfootprints:StitchingVia-0.4mmDrill",
+"x": 72.9,
+"y": 86.9,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 1,
+"bb": [
+72.9,
+86.9,
+72.9,
+86.9
+]
+},
+{
+"ref": "C8",
+"val": "100n",
+"fp": "Capacitor_SMD:C_0402_1005Metric",
+"x": 135.35,
+"y": 57.1,
+"rot": 90.0,
+"side": "F.Cu",
+"npads": 2,
+"bb": [
+135.35,
+56.62,
+135.35,
+57.58
+]
+},
+{
+"ref": "STITCHSM01",
+"val": "StitchingVia-0.3mm",
+"fp": "flyingcarsfootprints:StitchingVia-0.3mm",
+"x": 117.5,
+"y": 39.9,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 1,
+"bb": [
+117.5,
+39.9,
+117.5,
+39.9
+]
+},
+{
+"ref": "STITCH01",
+"val": "StitchingVia-0.4mmDrill",
+"fp": "flyingcarsfootprints:StitchingVia-0.4mmDrill",
+"x": 131.1,
+"y": 42.3,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 1,
+"bb": [
+131.1,
+42.3,
+131.1,
+42.3
+]
+},
+{
+"ref": "C9",
+"val": "33pF",
+"fp": "Capacitor_SMD:C_0402_1005Metric",
+"x": 144.3,
+"y": 23.0,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 2,
+"bb": [
+143.82,
+23.0,
+144.78,
+23.0
+]
+},
+{
+"ref": "D7",
+"val": "5VTVS",
+"fp": "Diode_SMD:D_SOD-882",
+"x": 121.7,
+"y": 28.0,
+"rot": 180.0,
+"side": "F.Cu",
+"npads": 4,
+"bb": [
+121.35,
+28.0,
+122.05,
+28.0
+]
+},
+{
+"ref": "STITCH01",
+"val": "StitchingVia-0.4mmDrill",
+"fp": "flyingcarsfootprints:StitchingVia-0.4mmDrill",
+"x": 110.0,
+"y": 41.85,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 1,
+"bb": [
+110.0,
+41.85,
+110.0,
+41.85
+]
+},
+{
+"ref": "STITCH3",
+"val": "StitchingVia-0.4mmDrill",
+"fp": "flyingcarsfootprints:StitchingVia-0.4mmDrill",
+"x": 69.8,
+"y": 39.96,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 1,
+"bb": [
+69.8,
+39.96,
+69.8,
+39.96
+]
+},
+{
+"ref": "STITCH18",
+"val": "StitchingVia-0.4mmDrill",
+"fp": "flyingcarsfootprints:StitchingVia-0.4mmDrill",
+"x": 84.1,
+"y": 29.0,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 1,
+"bb": [
+84.1,
+29.0,
+84.1,
+29.0
+]
+},
+{
+"ref": "J12",
+"val": "Conn_02x05_Odd_Even",
+"fp": "Connector_PinSocket_2.54mm:PinSocket_2x05_P2.54mm_Vertical",
+"x": 141.88,
+"y": 60.4,
+"rot": 180.0,
+"side": "F.Cu",
+"npads": 10,
+"bb": [
+141.88,
+50.24,
+144.42,
+60.4
+]
+},
+{
+"ref": "U6",
+"val": "RP2350-QFN80",
+"fp": "Package_DFN_QFN:QFN-80-1EP_10x10mm_P0.4mm_EP3.4x3.4mm",
+"x": 110.3175,
+"y": 63.535,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 90,
+"bb": [
+105.37,
+58.58,
+115.27,
+68.48
+]
+},
+{
+"ref": "J8",
+"val": "Conn_01x02",
+"fp": "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical",
+"x": 150.0,
+"y": 90.895,
+"rot": 180.0,
+"side": "F.Cu",
+"npads": 2,
+"bb": [
+150.0,
+88.35,
+150.0,
+90.89
+]
+},
+{
+"ref": "STITCH01",
+"val": "StitchingVia-0.4mmDrill",
+"fp": "flyingcarsfootprints:StitchingVia-0.4mmDrill",
+"x": 69.8,
+"y": 34.9,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 1,
+"bb": [
+69.8,
+34.9,
+69.8,
+34.9
+]
+},
+{
+"ref": "STITCH01",
+"val": "StitchingVia-0.4mmDrill",
+"fp": "flyingcarsfootprints:StitchingVia-0.4mmDrill",
+"x": 121.6,
+"y": 42.3,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 1,
+"bb": [
+121.6,
+42.3,
+121.6,
+42.3
+]
+},
+{
+"ref": "J7",
+"val": "Conn_01x16",
+"fp": "Connector_PinHeader_2.54mm:PinHeader_1x16_P2.54mm_Vertical",
+"x": 150.0,
+"y": 83.28,
+"rot": 180.0,
+"side": "F.Cu",
+"npads": 16,
+"bb": [
+150.0,
+45.18,
+150.0,
+83.28
+]
+},
+{
+"ref": "STITCH01",
+"val": "StitchingVia-0.4mmDrill",
+"fp": "flyingcarsfootprints:StitchingVia-0.4mmDrill",
+"x": 104.4,
+"y": 76.9,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 1,
+"bb": [
+104.4,
+76.9,
+104.4,
+76.9
+]
+},
+{
+"ref": "Q1",
+"val": "DMG2305UX-7",
+"fp": "Package_TO_SOT_SMD:SOT-23",
+"x": 76.566327,
+"y": 17.136056,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 3,
+"bb": [
+75.63,
+16.19,
+77.5,
+18.09
+]
+},
+{
+"ref": "MT2",
+"val": "MountingHole_Pad",
+"fp": "MountingHole:MountingHole_3.2mm_M3_Pad",
+"x": 144.0,
+"y": 89.0,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 1,
+"bb": [
+144.0,
+89.0,
+144.0,
+89.0
+]
+},
+{
+"ref": "J14",
+"val": "613012243121",
+"fp": "TinyTapeout:PinSocket_2x06_P2.54mm_PMODHost1A",
+"x": 92.7,
+"y": 93.0,
+"rot": 90.0,
+"side": "F.Cu",
+"npads": 12,
+"bb": [
+80.0,
+93.0,
+92.7,
+95.54
+]
+},
+{
+"ref": "STITCH01",
+"val": "StitchingVia-0.4mmDrill",
+"fp": "flyingcarsfootprints:StitchingVia-0.4mmDrill",
+"x": 137.1,
+"y": 78.2,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 1,
+"bb": [
+137.1,
+78.2,
+137.1,
+78.2
+]
+},
+{
+"ref": "STITCH18",
+"val": "StitchingVia-0.4mmDrill",
+"fp": "flyingcarsfootprints:StitchingVia-0.4mmDrill",
+"x": 150.9,
+"y": 17.5,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 1,
+"bb": [
+150.9,
+17.5,
+150.9,
+17.5
+]
+},
+{
+"ref": "STITCH12",
+"val": "StitchingVia-0.4mmDrill",
+"fp": "flyingcarsfootprints:StitchingVia-0.4mmDrill",
+"x": 68.0,
+"y": 75.1,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 1,
+"bb": [
+68.0,
+75.1,
+68.0,
+75.1
+]
+},
+{
+"ref": "STITCHSM01",
+"val": "StitchingVia-0.3mm",
+"fp": "flyingcarsfootprints:StitchingVia-0.3mm",
+"x": 127.2,
+"y": 47.4,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 1,
+"bb": [
+127.2,
+47.4,
+127.2,
+47.4
+]
+},
+{
+"ref": "R18",
+"val": "510",
+"fp": "Resistor_SMD:R_0402_1005Metric",
+"x": 73.9,
+"y": 28.5,
+"rot": 90.0,
+"side": "F.Cu",
+"npads": 2,
+"bb": [
+73.9,
+27.99,
+73.9,
+29.01
+]
+},
+{
+"ref": "R6",
+"val": "1k",
+"fp": "Resistor_SMD:R_0402_1005Metric",
+"x": 69.79,
+"y": 41.285714,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 2,
+"bb": [
+69.28,
+41.29,
+70.3,
+41.29
+]
+},
+{
+"ref": "STITCH01",
+"val": "StitchingVia-0.4mmDrill",
+"fp": "flyingcarsfootprints:StitchingVia-0.4mmDrill",
+"x": 96.3,
+"y": 93.5,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 1,
+"bb": [
+96.3,
+93.5,
+96.3,
+93.5
+]
+},
+{
+"ref": "D13",
+"val": "5VTVS",
+"fp": "Diode_SMD:D_SOD-882",
+"x": 105.1,
+"y": 25.46189,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 4,
+"bb": [
+104.75,
+25.46,
+105.45,
+25.46
+]
+},
+{
+"ref": "R14",
+"val": "10k",
+"fp": "Resistor_SMD:R_0402_1005Metric",
+"x": 70.2,
+"y": 62.9,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 2,
+"bb": [
+69.69,
+62.9,
+70.71,
+62.9
+]
+},
+{
+"ref": "STITCHSM01",
+"val": "StitchingVia-0.3mm",
+"fp": "flyingcarsfootprints:StitchingVia-0.3mm",
+"x": 135.3,
+"y": 90.9,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 1,
+"bb": [
+135.3,
+90.9,
+135.3,
+90.9
+]
+},
+{
+"ref": "STITCH01",
+"val": "StitchingVia-0.4mmDrill",
+"fp": "flyingcarsfootprints:StitchingVia-0.4mmDrill",
+"x": 147.9,
+"y": 93.3,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 1,
+"bb": [
+147.9,
+93.3,
+147.9,
+93.3
+]
+},
+{
+"ref": "R22",
+"val": "1k",
+"fp": "Resistor_SMD:R_0402_1005Metric",
+"x": 73.61,
+"y": 91.4,
+"rot": -90.0,
+"side": "F.Cu",
+"npads": 2,
+"bb": [
+73.61,
+90.89,
+73.61,
+91.91
+]
+},
+{
+"ref": "J5",
+"val": "TT_HRS_BREAKOUT_REVB",
+"fp": "TinyTapeout:TT_HRS_CARRIER_REVC",
+"x": 93.225,
+"y": 46.3,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 114,
+"bb": [
+91.42,
+37.25,
+133.02,
+69.0
+]
+},
+{
+"ref": "STITCH13",
+"val": "StitchingVia-0.4mmDrill",
+"fp": "flyingcarsfootprints:StitchingVia-0.4mmDrill",
+"x": 68.0,
+"y": 80.1,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 1,
+"bb": [
+68.0,
+80.1,
+68.0,
+80.1
+]
+},
+{
+"ref": "R12",
+"val": "10k",
+"fp": "Resistor_SMD:R_0402_1005Metric",
+"x": 118.4,
+"y": 46.1,
+"rot": -90.0,
+"side": "F.Cu",
+"npads": 2,
+"bb": [
+118.4,
+45.59,
+118.4,
+46.61
+]
+},
+{
+"ref": "U2",
+"val": "NC7SP14P5X",
+"fp": "Package_TO_SOT_SMD:SOT-353_SC-70-5",
+"x": 73.3,
+"y": 61.1,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 5,
+"bb": [
+72.41,
+60.45,
+74.19,
+61.75
+]
+},
+{
+"ref": "STITCH01",
+"val": "StitchingVia-0.4mmDrill",
+"fp": "flyingcarsfootprints:StitchingVia-0.4mmDrill",
+"x": 124.2,
+"y": 88.4,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 1,
+"bb": [
+124.2,
+88.4,
+124.2,
+88.4
+]
+},
+{
+"ref": "STITCH01",
+"val": "StitchingVia-0.4mmDrill",
+"fp": "flyingcarsfootprints:StitchingVia-0.4mmDrill",
+"x": 81.7,
+"y": 53.0,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 1,
+"bb": [
+81.7,
+53.0,
+81.7,
+53.0
+]
+},
+{
+"ref": "D25",
+"val": "5VTVS",
+"fp": "Diode_SMD:D_SOD-882",
+"x": 108.5,
+"y": 25.46189,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 4,
+"bb": [
+108.15,
+25.46,
+108.85,
+25.46
+]
+},
+{
+"ref": "STITCHSM01",
+"val": "StitchingVia-0.3mm",
+"fp": "flyingcarsfootprints:StitchingVia-0.3mm",
+"x": 109.9,
+"y": 84.0,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 1,
+"bb": [
+109.9,
+84.0,
+109.9,
+84.0
+]
+},
+{
+"ref": "C38",
+"val": "100n",
+"fp": "Capacitor_SMD:C_0402_1005Metric",
+"x": 107.4,
+"y": 70.735,
+"rot": -90.0,
+"side": "F.Cu",
+"npads": 2,
+"bb": [
+107.4,
+70.25,
+107.4,
+71.22
+]
+},
+{
+"ref": "STITCH01",
+"val": "StitchingVia-0.4mmDrill",
+"fp": "flyingcarsfootprints:StitchingVia-0.4mmDrill",
+"x": 75.3,
+"y": 20.1,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 1,
+"bb": [
+75.3,
+20.1,
+75.3,
+20.1
+]
+},
+{
+"ref": "STITCH01",
+"val": "StitchingVia-0.4mmDrill",
+"fp": "flyingcarsfootprints:StitchingVia-0.4mmDrill",
+"x": 146.6,
+"y": 45.2,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 1,
+"bb": [
+146.6,
+45.2,
+146.6,
+45.2
+]
+},
+{
+"ref": "STITCH01",
+"val": "StitchingVia-0.4mmDrill",
+"fp": "flyingcarsfootprints:StitchingVia-0.4mmDrill",
+"x": 100.9,
+"y": 54.5,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 1,
+"bb": [
+100.9,
+54.5,
+100.9,
+54.5
+]
+},
+{
+"ref": "STITCH01",
+"val": "StitchingVia-0.4mmDrill",
+"fp": "flyingcarsfootprints:StitchingVia-0.4mmDrill",
+"x": 82.9,
+"y": 88.3,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 1,
+"bb": [
+82.9,
+88.3,
+82.9,
+88.3
+]
+},
+{
+"ref": "R20",
+"val": "510",
+"fp": "Resistor_SMD:R_0402_1005Metric",
+"x": 145.413578,
+"y": 65.266421,
+"rot": -90.0,
+"side": "F.Cu",
+"npads": 2,
+"bb": [
+145.41,
+64.76,
+145.41,
+65.78
+]
+},
+{
+"ref": "STITCH01",
+"val": "StitchingVia-0.4mmDrill",
+"fp": "flyingcarsfootprints:StitchingVia-0.4mmDrill",
+"x": 91.8,
+"y": 58.0,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 1,
+"bb": [
+91.8,
+58.0,
+91.8,
+58.0
+]
+},
+{
+"ref": "C23",
+"val": "1uF",
+"fp": "Capacitor_SMD:C_0603_1608Metric",
+"x": 83.066327,
+"y": 20.436056,
+"rot": -90.0,
+"side": "F.Cu",
+"npads": 2,
+"bb": [
+83.07,
+19.66,
+83.07,
+21.21
+]
+},
+{
+"ref": "STITCH01",
+"val": "StitchingVia-0.4mmDrill",
+"fp": "flyingcarsfootprints:StitchingVia-0.4mmDrill",
+"x": 76.4,
+"y": 92.8,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 1,
+"bb": [
+76.4,
+92.8,
+76.4,
+92.8
+]
+},
+{
+"ref": "R41",
+"val": "27",
+"fp": "Resistor_SMD:R_0402_1005Metric",
+"x": 111.75,
+"y": 51.4,
+"rot": -90.0,
+"side": "F.Cu",
+"npads": 2,
+"bb": [
+111.75,
+50.89,
+111.75,
+51.91
+]
+},
+{
+"ref": "R5",
+"val": "1k",
+"fp": "Resistor_SMD:R_0402_1005Metric",
+"x": 69.79,
+"y": 38.757143,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 2,
+"bb": [
+69.28,
+38.76,
+70.3,
+38.76
+]
+},
+{
+"ref": "STITCH01",
+"val": "StitchingVia-0.4mmDrill",
+"fp": "flyingcarsfootprints:StitchingVia-0.4mmDrill",
+"x": 90.7,
+"y": 62.0,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 1,
+"bb": [
+90.7,
+62.0,
+90.7,
+62.0
+]
+},
+{
+"ref": "C41",
+"val": "100n",
+"fp": "Capacitor_SMD:C_0402_1005Metric",
+"x": 102.4875,
+"y": 61.335,
+"rot": 180.0,
+"side": "F.Cu",
+"npads": 2,
+"bb": [
+102.01,
+61.34,
+102.97,
+61.34
+]
+},
+{
+"ref": "C15",
+"val": "1uF",
+"fp": "Capacitor_SMD:C_0603_1608Metric",
+"x": 150.6,
+"y": 40.8,
+"rot": -90.0,
+"side": "F.Cu",
+"npads": 2,
+"bb": [
+150.6,
+40.02,
+150.6,
+41.57
+]
+},
+{
+"ref": "STITCHSM01",
+"val": "StitchingVia-0.3mm",
+"fp": "flyingcarsfootprints:StitchingVia-0.3mm",
+"x": 134.1,
+"y": 72.6,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 1,
+"bb": [
+134.1,
+72.6,
+134.1,
+72.6
+]
+},
+{
+"ref": "D23",
+"val": "5VTVS",
+"fp": "Diode_SMD:D_SOD-882",
+"x": 128.5,
+"y": 28.0,
+"rot": 180.0,
+"side": "F.Cu",
+"npads": 4,
+"bb": [
+128.15,
+28.0,
+128.85,
+28.0
+]
+},
+{
+"ref": "C6",
+"val": "33pF",
+"fp": "Capacitor_SMD:C_0402_1005Metric",
+"x": 148.1,
+"y": 22.4,
+"rot": -90.0,
+"side": "F.Cu",
+"npads": 2,
+"bb": [
+148.1,
+21.92,
+148.1,
+22.88
+]
+},
+{
+"ref": "STITCHSM01",
+"val": "StitchingVia-0.3mm",
+"fp": "flyingcarsfootprints:StitchingVia-0.3mm",
+"x": 130.0,
+"y": 74.0,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 1,
+"bb": [
+130.0,
+74.0,
+130.0,
+74.0
+]
+},
+{
+"ref": "STITCH01",
+"val": "StitchingVia-0.4mmDrill",
+"fp": "flyingcarsfootprints:StitchingVia-0.4mmDrill",
+"x": 75.5,
+"y": 80.4,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 1,
+"bb": [
+75.5,
+80.4,
+75.5,
+80.4
+]
+},
+{
+"ref": "STITCH01",
+"val": "StitchingVia-0.4mmDrill",
+"fp": "flyingcarsfootprints:StitchingVia-0.4mmDrill",
+"x": 83.7,
+"y": 62.0,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 1,
+"bb": [
+83.7,
+62.0,
+83.7,
+62.0
+]
+},
+{
+"ref": "STITCH01",
+"val": "StitchingVia-0.4mmDrill",
+"fp": "flyingcarsfootprints:StitchingVia-0.4mmDrill",
+"x": 134.7,
+"y": 84.3,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 1,
+"bb": [
+134.7,
+84.3,
+134.7,
+84.3
+]
+},
+{
+"ref": "D10",
+"val": "5VTVS",
+"fp": "Diode_SMD:D_SOD-882",
+"x": 115.3,
+"y": 25.46189,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 4,
+"bb": [
+114.95,
+25.46,
+115.65,
+25.46
+]
+},
+{
+"ref": "STITCH4",
+"val": "StitchingVia-0.4mmDrill",
+"fp": "flyingcarsfootprints:StitchingVia-0.4mmDrill",
+"x": 69.8,
+"y": 45.1,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 1,
+"bb": [
+69.8,
+45.1,
+69.8,
+45.1
+]
+},
+{
+"ref": "C28",
+"val": "100n",
+"fp": "Capacitor_SMD:C_0402_1005Metric",
+"x": 126.3,
+"y": 90.7,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 2,
+"bb": [
+125.82,
+90.7,
+126.78,
+90.7
+]
+},
+{
+"ref": "C30",
+"val": "14pF",
+"fp": "Capacitor_SMD:C_0402_1005Metric",
+"x": 107.5,
+"y": 75.32,
+"rot": 90.0,
+"side": "F.Cu",
+"npads": 2,
+"bb": [
+107.5,
+74.84,
+107.5,
+75.8
+]
+},
+{
+"ref": "J3",
+"val": "DF12NB(5.0)-60DP-0.5V(51)",
+"fp": "TinyTapeout:TT_BREAKOUT_PINHEADER_PLACEHOLDER_WITHPAD",
+"x": 93.225,
+"y": 46.3,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 1,
+"bb": [
+93.22,
+46.3,
+93.22,
+46.3
+]
+},
+{
+"ref": "J6",
+"val": "Conn_01x03",
+"fp": "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical",
+"x": 123.18,
+"y": 95.54,
+"rot": -90.0,
+"side": "F.Cu",
+"npads": 3,
+"bb": [
+118.1,
+95.54,
+123.18,
+95.54
+]
+},
+{
+"ref": "R30",
+"val": "510",
+"fp": "Resistor_SMD:R_0402_1005Metric",
+"x": 139.413578,
+"y": 65.266421,
+"rot": -90.0,
+"side": "F.Cu",
+"npads": 2,
+"bb": [
+139.41,
+64.76,
+139.41,
+65.78
+]
+},
+{
+"ref": "R19",
+"val": "510",
+"fp": "Resistor_SMD:R_0402_1005Metric",
+"x": 143.913578,
+"y": 65.266421,
+"rot": -90.0,
+"side": "F.Cu",
+"npads": 2,
+"bb": [
+143.91,
+64.76,
+143.91,
+65.78
+]
+},
+{
+"ref": "STITCH9",
+"val": "StitchingVia-0.4mmDrill",
+"fp": "flyingcarsfootprints:StitchingVia-0.4mmDrill",
+"x": 68.0,
+"y": 60.1,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 1,
+"bb": [
+68.0,
+60.1,
+68.0,
+60.1
+]
+},
+{
+"ref": "C40",
+"val": "100n",
+"fp": "Capacitor_SMD:C_0402_1005Metric",
+"x": 118.4875,
+"y": 64.035,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 2,
+"bb": [
+118.01,
+64.03,
+118.97,
+64.03
+]
+},
+{
+"ref": "STITCHSM01",
+"val": "StitchingVia-0.3mm",
+"fp": "flyingcarsfootprints:StitchingVia-0.3mm",
+"x": 120.4,
+"y": 71.2,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 1,
+"bb": [
+120.4,
+71.2,
+120.4,
+71.2
+]
+},
+{
+"ref": "STITCHSM01",
+"val": "StitchingVia-0.3mm",
+"fp": "flyingcarsfootprints:StitchingVia-0.3mm",
+"x": 123.9,
+"y": 13.9,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 1,
+"bb": [
+123.9,
+13.9,
+123.9,
+13.9
+]
+},
+{
+"ref": "R31",
+"val": "10k",
+"fp": "Resistor_SMD:R_0402_1005Metric",
+"x": 122.4,
+"y": 37.6,
+"rot": 90.0,
+"side": "F.Cu",
+"npads": 2,
+"bb": [
+122.4,
+37.09,
+122.4,
+38.11
+]
+},
+{
+"ref": "D12",
+"val": "5VTVS",
+"fp": "Diode_SMD:D_SOD-882",
+"x": 94.7,
+"y": 28.0,
+"rot": 180.0,
+"side": "F.Cu",
+"npads": 4,
+"bb": [
+94.35,
+28.0,
+95.05,
+28.0
+]
+},
+{
+"ref": "STITCH01",
+"val": "StitchingVia-0.4mmDrill",
+"fp": "flyingcarsfootprints:StitchingVia-0.4mmDrill",
+"x": 77.1,
+"y": 15.9,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 1,
+"bb": [
+77.1,
+15.9,
+77.1,
+15.9
+]
+},
+{
+"ref": "OSHWBADGE1",
+"val": "OSHW_BADGE",
+"fp": "OSHW:OSHW_BADGE",
+"x": 119.486352,
+"y": 82.808454,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 0,
+"bb": [
+119.49,
+82.81,
+119.49,
+82.81
+]
+},
+{
+"ref": "STITCH18",
+"val": "StitchingVia-0.4mmDrill",
+"fp": "flyingcarsfootprints:StitchingVia-0.4mmDrill",
+"x": 70.1,
+"y": 31.1,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 1,
+"bb": [
+70.1,
+31.1,
+70.1,
+31.1
+]
+},
+{
+"ref": "R32",
+"val": "510",
+"fp": "Resistor_SMD:R_0402_1005Metric",
+"x": 145.513578,
+"y": 82.666421,
+"rot": 90.0,
+"side": "F.Cu",
+"npads": 2,
+"bb": [
+145.51,
+82.16,
+145.51,
+83.18
+]
+},
+{
+"ref": "STITCH01",
+"val": "StitchingVia-0.4mmDrill",
+"fp": "flyingcarsfootprints:StitchingVia-0.4mmDrill",
+"x": 124.3,
+"y": 33.5,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 1,
+"bb": [
+124.3,
+33.5,
+124.3,
+33.5
+]
+},
+{
+"ref": "STITCH01",
+"val": "StitchingVia-0.4mmDrill",
+"fp": "flyingcarsfootprints:StitchingVia-0.4mmDrill",
+"x": 120.4,
+"y": 88.5,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 1,
+"bb": [
+120.4,
+88.5,
+120.4,
+88.5
+]
+},
+{
+"ref": "C47",
+"val": "4.7u",
+"fp": "Capacitor_SMD:C_0603_1608Metric",
+"x": 114.0,
+"y": 55.0,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 2,
+"bb": [
+113.22,
+55.0,
+114.78,
+55.0
+]
+},
+{
+"ref": "D14",
+"val": "5VTVS",
+"fp": "Diode_SMD:D_SOD-882",
+"x": 115.5,
+"y": 28.0,
+"rot": 180.0,
+"side": "F.Cu",
+"npads": 4,
+"bb": [
+115.15,
+28.0,
+115.85,
+28.0
+]
+},
+{
+"ref": "D11",
+"val": "5VTVS",
+"fp": "Diode_SMD:D_SOD-882",
+"x": 123.1,
+"y": 25.46189,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 4,
+"bb": [
+122.75,
+25.46,
+123.45,
+25.46
+]
+},
+{
+"ref": "U1",
+"val": "TLV1117LV33",
+"fp": "Package_TO_SOT_SMD:SOT-223-3_TabPin2",
+"x": 138.65,
+"y": 44.25,
+"rot": 180.0,
+"side": "F.Cu",
+"npads": 4,
+"bb": [
+135.5,
+41.95,
+141.8,
+46.55
+]
+},
+{
+"ref": "C4",
+"val": "22uF",
+"fp": "Capacitor_SMD:C_0805_2012Metric",
+"x": 131.5,
+"y": 26.7,
+"rot": 90.0,
+"side": "F.Cu",
+"npads": 2,
+"bb": [
+131.5,
+25.75,
+131.5,
+27.65
+]
+},
+{
+"ref": "STITCH01",
+"val": "StitchingVia-0.4mmDrill",
+"fp": "flyingcarsfootprints:StitchingVia-0.4mmDrill",
+"x": 90.7,
+"y": 59.5,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 1,
+"bb": [
+90.7,
+59.5,
+90.7,
+59.5
+]
+},
+{
+"ref": "STITCH8",
+"val": "StitchingVia-0.4mmDrill",
+"fp": "flyingcarsfootprints:StitchingVia-0.4mmDrill",
+"x": 74.45,
+"y": 53.1,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 1,
+"bb": [
+74.45,
+53.1,
+74.45,
+53.1
+]
+},
+{
+"ref": "STITCHSM01",
+"val": "StitchingVia-0.3mm",
+"fp": "flyingcarsfootprints:StitchingVia-0.3mm",
+"x": 135.3,
+"y": 87.6,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 1,
+"bb": [
+135.3,
+87.6,
+135.3,
+87.6
+]
+},
+{
+"ref": "FID2",
+"val": "Fiducial",
+"fp": "Fiducial:Fiducial_1mm_Mask2mm",
+"x": 69.5,
+"y": 91.5,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 1,
+"bb": [
+69.5,
+91.5,
+69.5,
+91.5
+]
+},
+{
+"ref": "R44",
+"val": "0",
+"fp": "Resistor_SMD:R_0402_1005Metric",
+"x": 117.3125,
+"y": 47.065,
+"rot": 90.0,
+"side": "F.Cu",
+"npads": 2,
+"bb": [
+117.31,
+46.55,
+117.31,
+47.57
+]
+},
+{
+"ref": "STITCH01",
+"val": "StitchingVia-0.4mmDrill",
+"fp": "flyingcarsfootprints:StitchingVia-0.4mmDrill",
+"x": 145.4,
+"y": 46.7,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 1,
+"bb": [
+145.4,
+46.7,
+145.4,
+46.7
+]
+},
+{
+"ref": "R37",
+"val": "5.1k",
+"fp": "Resistor_SMD:R_0402_1005Metric",
+"x": 147.75,
+"y": 76.13,
+"rot": -90.0,
+"side": "F.Cu",
+"npads": 2,
+"bb": [
+147.75,
+75.62,
+147.75,
+76.64
+]
+},
+{
+"ref": "STITCH15",
+"val": "StitchingVia-0.4mmDrill",
+"fp": "flyingcarsfootprints:StitchingVia-0.4mmDrill",
+"x": 68.0,
+"y": 90.1,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 1,
+"bb": [
+68.0,
+90.1,
+68.0,
+90.1
+]
+},
+{
+"ref": "STITCH8",
+"val": "StitchingVia-0.4mmDrill",
+"fp": "flyingcarsfootprints:StitchingVia-0.4mmDrill",
+"x": 68.0,
+"y": 55.1,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 1,
+"bb": [
+68.0,
+55.1,
+68.0,
+55.1
+]
+},
+{
+"ref": "R13",
+"val": "1k",
+"fp": "Resistor_SMD:R_0402_1005Metric",
+"x": 148.1,
+"y": 29.4,
+"rot": 90.0,
+"side": "F.Cu",
+"npads": 2,
+"bb": [
+148.1,
+28.89,
+148.1,
+29.91
+]
+},
+{
+"ref": "C42",
+"val": "100n",
+"fp": "Capacitor_SMD:C_0402_1005Metric",
+"x": 110.3,
+"y": 54.8,
+"rot": 90.0,
+"side": "F.Cu",
+"npads": 2,
+"bb": [
+110.3,
+54.32,
+110.3,
+55.28
+]
+},
+{
+"ref": "STITCHSM01",
+"val": "StitchingVia-0.3mm",
+"fp": "flyingcarsfootprints:StitchingVia-0.3mm",
+"x": 109.7,
+"y": 64.1,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 1,
+"bb": [
+109.7,
+64.1,
+109.7,
+64.1
+]
+},
+{
+"ref": "STITCH01",
+"val": "StitchingVia-0.4mmDrill",
+"fp": "flyingcarsfootprints:StitchingVia-0.4mmDrill",
+"x": 135.5,
+"y": 33.5,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 1,
+"bb": [
+135.5,
+33.5,
+135.5,
+33.5
+]
+},
+{
+"ref": "C19",
+"val": "1uF",
+"fp": "Capacitor_SMD:C_0603_1608Metric",
+"x": 70.4,
+"y": 59.9,
+"rot": 90.0,
+"side": "F.Cu",
+"npads": 2,
+"bb": [
+70.4,
+59.12,
+70.4,
+60.67
+]
+},
+{
+"ref": "D15",
+"val": "5VTVS",
+"fp": "Diode_SMD:D_SOD-882",
+"x": 125.5,
+"y": 28.0,
+"rot": 180.0,
+"side": "F.Cu",
+"npads": 4,
+"bb": [
+125.15,
+28.0,
+125.85,
+28.0
+]
+},
+{
+"ref": "STITCH01",
+"val": "StitchingVia-0.4mmDrill",
+"fp": "flyingcarsfootprints:StitchingVia-0.4mmDrill",
+"x": 143.7,
+"y": 40.4,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 1,
+"bb": [
+143.7,
+40.4,
+143.7,
+40.4
+]
+},
+{
+"ref": "J4",
+"val": "Conn_01x04",
+"fp": "Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical",
+"x": 148.58,
+"y": 95.54,
+"rot": -90.0,
+"side": "F.Cu",
+"npads": 4,
+"bb": [
+140.96,
+95.54,
+148.58,
+95.54
+]
+},
+{
+"ref": "D9",
+"val": "5VTVS",
+"fp": "Diode_SMD:D_SOD-882",
+"x": 102.3,
+"y": 28.0,
+"rot": 180.0,
+"side": "F.Cu",
+"npads": 4,
+"bb": [
+101.95,
+28.0,
+102.65,
+28.0
+]
+},
+{
+"ref": "STITCH01",
+"val": "StitchingVia-0.4mmDrill",
+"fp": "flyingcarsfootprints:StitchingVia-0.4mmDrill",
+"x": 129.7,
+"y": 51.6,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 1,
+"bb": [
+129.7,
+51.6,
+129.7,
+51.6
+]
+},
+{
+"ref": "STITCH01",
+"val": "StitchingVia-0.4mmDrill",
+"fp": "flyingcarsfootprints:StitchingVia-0.4mmDrill",
+"x": 139.8,
+"y": 43.3,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 1,
+"bb": [
+139.8,
+43.3,
+139.8,
+43.3
+]
+},
+{
+"ref": "R21",
+"val": "510",
+"fp": "Resistor_SMD:R_0402_1005Metric",
+"x": 143.913578,
+"y": 82.666421,
+"rot": 90.0,
+"side": "F.Cu",
+"npads": 2,
+"bb": [
+143.91,
+82.16,
+143.91,
+83.18
+]
+},
+{
+"ref": "STITCH01",
+"val": "StitchingVia-0.4mmDrill",
+"fp": "flyingcarsfootprints:StitchingVia-0.4mmDrill",
+"x": 133.8,
+"y": 36.0,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 1,
+"bb": [
+133.8,
+36.0,
+133.8,
+36.0
+]
+},
+{
+"ref": "STITCH01",
+"val": "StitchingVia-0.4mmDrill",
+"fp": "flyingcarsfootprints:StitchingVia-0.4mmDrill",
+"x": 78.4,
+"y": 88.5,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 1,
+"bb": [
+78.4,
+88.5,
+78.4,
+88.5
+]
+},
+{
+"ref": "D2",
+"val": "TVS",
+"fp": "Diode_SMD:D_0603_1608Metric",
+"x": 141.645,
+"y": 21.8,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 2,
+"bb": [
+140.86,
+21.8,
+142.43,
+21.8
+]
+},
+{
+"ref": "STITCH01",
+"val": "StitchingVia-0.4mmDrill",
+"fp": "flyingcarsfootprints:StitchingVia-0.4mmDrill",
+"x": 94.1,
+"y": 60.2,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 1,
+"bb": [
+94.1,
+60.2,
+94.1,
+60.2
+]
+},
+{
+"ref": "STITCH01",
+"val": "StitchingVia-0.4mmDrill",
+"fp": "flyingcarsfootprints:StitchingVia-0.4mmDrill",
+"x": 122.2,
+"y": 31.4,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 1,
+"bb": [
+122.2,
+31.4,
+122.2,
+31.4
+]
+},
+{
+"ref": "STITCH01",
+"val": "StitchingVia-0.4mmDrill",
+"fp": "flyingcarsfootprints:StitchingVia-0.4mmDrill",
+"x": 76.3,
+"y": 42.55,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 1,
+"bb": [
+76.3,
+42.55,
+76.3,
+42.55
+]
+},
+{
+"ref": "D20",
+"val": "5VTVS",
+"fp": "Diode_SMD:D_SOD-882",
+"x": 98.4,
+"y": 25.4,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 4,
+"bb": [
+98.05,
+25.4,
+98.75,
+25.4
+]
+},
+{
+"ref": "R16",
+"val": "0",
+"fp": "Resistor_SMD:R_0402_1005Metric",
+"x": 74.1,
+"y": 62.9,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 2,
+"bb": [
+73.59,
+62.9,
+74.61,
+62.9
+]
+},
+{
+"ref": "SW4",
+"val": "434121025816",
+"fp": "TinyTapeout:434121025816",
+"x": 70.7,
+"y": 83.0,
+"rot": -90.0,
+"side": "F.Cu",
+"npads": 2,
+"bb": [
+70.7,
+79.75,
+70.7,
+86.25
+]
+},
+{
+"ref": "STITCH10",
+"val": "StitchingVia-0.4mmDrill",
+"fp": "flyingcarsfootprints:StitchingVia-0.4mmDrill",
+"x": 72.9,
+"y": 65.1,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 1,
+"bb": [
+72.9,
+65.1,
+72.9,
+65.1
+]
+},
+{
+"ref": "Y1",
+"val": "12.0MHz",
+"fp": "Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm",
+"x": 110.1,
+"y": 74.8,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 4,
+"bb": [
+109.0,
+73.95,
+111.2,
+75.65
+]
+},
+{
+"ref": "D26",
+"val": "5VTVS",
+"fp": "Diode_SMD:D_SOD-882",
+"x": 101.8,
+"y": 25.46189,
+"rot": 0.0,
+"side": "F.Cu",
+"npads": 4,
+"bb": [
+101.45,
+25.46,
+102.15,
+25.46
+]
+},
+{
+"ref": "JP6",
+"val": "SolderJumper_2_Bridged",
+"fp": "TinyTapeout:SolderJumper-2_0603",
+"x": 128.2,
+"y": 74.771429,
+"rot": 0.0,
+"side": "B.Cu",
+"npads": 2,
+"bb": [
+127.37,
+74.77,
+129.02,
+74.77
+]
+},
+{
+"ref": "JP9",
+"val": "SolderJumper_2_Bridged",
+"fp": "TinyTapeout:SolderJumper-2_0603",
+"x": 128.2,
+"y": 79.1,
+"rot": 0.0,
+"side": "B.Cu",
+"npads": 2,
+"bb": [
+127.37,
+79.1,
+129.02,
+79.1
+]
+},
+{
+"ref": "JP3",
+"val": "SolderJumper_2_Bridged",
+"fp": "TinyTapeout:SolderJumper-2_0603",
+"x": 128.2,
+"y": 70.442857,
+"rot": 0.0,
+"side": "B.Cu",
+"npads": 2,
+"bb": [
+127.37,
+70.44,
+129.02,
+70.44
+]
+},
+{
+"ref": "JP8",
+"val": "SolderJumper_2_Bridged",
+"fp": "TinyTapeout:SolderJumper-2_0603",
+"x": 128.2,
+"y": 77.657143,
+"rot": 0.0,
+"side": "B.Cu",
+"npads": 2,
+"bb": [
+127.37,
+77.66,
+129.02,
+77.66
+]
+},
+{
+"ref": "JP2",
+"val": "SolderJumper_2_Bridged",
+"fp": "TinyTapeout:SolderJumper-2_0603",
+"x": 128.2,
+"y": 69.0,
+"rot": 0.0,
+"side": "B.Cu",
+"npads": 2,
+"bb": [
+127.37,
+69.0,
+129.02,
+69.0
+]
+},
+{
+"ref": "JP7",
+"val": "SolderJumper_2_Bridged",
+"fp": "TinyTapeout:SolderJumper-2_0603",
+"x": 128.2,
+"y": 76.214286,
+"rot": 0.0,
+"side": "B.Cu",
+"npads": 2,
+"bb": [
+127.37,
+76.21,
+129.02,
+76.21
+]
+},
+{
+"ref": "JP5",
+"val": "SolderJumper_2_Bridged",
+"fp": "TinyTapeout:SolderJumper-2_0603",
+"x": 128.2,
+"y": 73.328571,
+"rot": 0.0,
+"side": "B.Cu",
+"npads": 2,
+"bb": [
+127.37,
+73.33,
+129.02,
+73.33
+]
+},
+{
+"ref": "PSYLOGOB",
+"val": "PSYLOGO",
+"fp": "flyingcarsfootprints:PsychoLogoSmall",
+"x": 88.9,
+"y": 76.3,
+"rot": 180.0,
+"side": "B.Cu",
+"npads": 0,
+"bb": [
+88.9,
+76.3,
+88.9,
+76.3
+]
+},
+{
+"ref": "JP4",
+"val": "SolderJumper_2_Bridged",
+"fp": "TinyTapeout:SolderJumper-2_0603",
+"x": 128.2,
+"y": 71.885714,
+"rot": 0.0,
+"side": "B.Cu",
+"npads": 2,
+"bb": [
+127.37,
+71.89,
+129.02,
+71.89
+]
+},
+{
+"ref": "TTLOGO1",
+"val": "TT_logo",
+"fp": "Logos:TT_logo",
+"x": 109.459833,
+"y": 43.1,
+"rot": 180.0,
+"side": "B.Cu",
+"npads": 0,
+"bb": [
+109.46,
+43.1,
+109.46,
+43.1
+]
+}
+],
+"holes": [
+{
+"ref": "MT1",
+"x": 71.0,
+"y": 16.5,
+"d": 3.2,
+"type": "thru_hole"
+},
+{
+"ref": "MT2",
+"x": 144.0,
+"y": 89.0,
+"d": 3.2,
+"type": "thru_hole"
+}
+],
+"pads": [
+[
+116.3,
+68.22,
+"smd",
+"F.Cu",
+0.62
+],
+[
+116.3,
+69.18,
+"smd",
+"F.Cu",
+0.62
+],
+[
+101.9,
+57.7,
+"thru_hole",
+"F.Cu",
+0.82
+],
+[
+139.5,
+79.45,
+"smd",
+"F.Cu",
+2.3
+],
+[
+141.0,
+79.45,
+"smd",
+"F.Cu",
+2.3
+],
+[
+142.5,
+79.45,
+"smd",
+"F.Cu",
+2.3
+],
+[
+144.0,
+79.45,
+"smd",
+"F.Cu",
+2.3
+],
+[
+145.5,
+79.45,
+"smd",
+"F.Cu",
+2.3
+],
+[
+145.5,
+68.55,
+"smd",
+"F.Cu",
+2.3
+],
+[
+144.0,
+68.55,
+"smd",
+"F.Cu",
+2.3
+],
+[
+142.5,
+68.55,
+"smd",
+"F.Cu",
+2.3
+],
+[
+141.0,
+68.55,
+"smd",
+"F.Cu",
+2.3
+],
+[
+139.5,
+68.55,
+"smd",
+"F.Cu",
+2.3
+],
+[
+68.5,
+25.5,
+"smd",
+"F.Cu",
+1.0
+],
+[
+118.2,
+53.2,
+"thru_hole",
+"F.Cu",
+0.82
+],
+[
+89.85,
+36.05,
+"thru_hole",
+"F.Cu",
+0.82
+],
+[
+136.8,
+30.25,
+"thru_hole",
+"F.Cu",
+0.82
+],
+[
+93.05,
+31.0,
+"thru_hole",
+"F.Cu",
+0.82
+],
+[
+142.49,
+23.0,
+"smd",
+"F.Cu",
+0.62
+],
+[
+141.53,
+23.0,
+"smd",
+"F.Cu",
+0.62
+],
+[
+148.5,
+42.6,
+"thru_hole",
+"F.Cu",
+0.82
+],
+[
+149.2,
+40.0,
+"thru_hole",
+"F.Cu",
+0.82
+],
+[
+69.28,
+43.814,
+"smd",
+"F.Cu",
+0.64
+],
+[
+70.3,
+43.814,
+"smd",
+"F.Cu",
+0.64
+],
+[
+109.9,
+91.0,
+"thru_hole",
+"F.Cu",
+0.62
+],
+[
+110.977,
+72.435,
+"smd",
+"F.Cu",
+0.64
+],
+[
+111.998,
+72.435,
+"smd",
+"F.Cu",
+0.64
+],
+[
+121.3,
+86.5,
+"thru_hole",
+"F.Cu",
+0.82
+],
+[
+98.5,
+71.2,
+"thru_hole",
+"F.Cu",
+0.82
+],
+[
+93.5,
+13.9,
+"thru_hole",
+"F.Cu",
+0.62
+],
+[
+150.9,
+37.5,
+"thru_hole",
+"F.Cu",
+0.82
+],
+[
+139.513,
+36.4,
+"smd",
+"F.Cu",
+0.95
+],
+[
+141.088,
+36.4,
+"smd",
+"F.Cu",
+0.95
+],
+[
+131.4,
+88.5,
+"thru_hole",
+"F.Cu",
+0.62
+],
+[
+79.995,
+90.19,
+"smd",
+"F.Cu",
+0.62
+],
+[
+80.955,
+90.19,
+"smd",
+"F.Cu",
+0.62
+],
+[
+120.4,
+84.5,
+"thru_hole",
+"F.Cu",
+0.82
+],
+[
+88.7,
+37.88,
+"smd",
+"F.Cu",
+0.62
+],
+[
+88.7,
+36.92,
+"smd",
+"F.Cu",
+0.62
+],
+[
+132.42,
+52.1,
+"smd",
+"F.Cu",
+0.62
+],
+[
+133.38,
+52.1,
+"smd",
+"F.Cu",
+0.62
+],
+[
+81.0,
+13.5,
+"thru_hole",
+"F.Cu",
+0.82
+],
+[
+137.6,
+43.3,
+"thru_hole",
+"F.Cu",
+0.82
+],
+[
+147.0,
+38.75,
+"smd",
+"F.Cu",
+1.5
+],
+[
+147.0,
+32.25,
+"smd",
+"F.Cu",
+1.5
+],
+[
+69.8,
+37.43,
+"thru_hole",
+"F.Cu",
+0.82
+],
+[
+95.6,
+62.0,
+"thru_hole",
+"F.Cu",
+0.82
+],
+[
+112.8,
+41.85,
+"thru_hole",
+"F.Cu",
+0.82
+],
+[
+83.441,
+15.936,
+"thru_hole",
+"F.Cu",
+1.7
+],
+[
+80.901,
+15.936,
+"thru_hole",
+"F.Cu",
+1.7
+],
+[
+149.2,
+13.5,
+"thru_hole",
+"F.Cu",
+0.82
+],
+[
+138.75,
+33.8,
+"thru_hole",
+"F.Cu",
+0.82
+],
+[
+150.0,
+15.5,
+"smd",
+"F.Cu",
+1.0
+],
+[
+73.8,
+25.122,
+"smd",
+"F.Cu",
+0.95
+],
+[
+73.8,
+26.698,
+"smd",
+"F.Cu",
+0.95
+],
+[
+68.0,
+85.1,
+"thru_hole",
+"F.Cu",
+0.82
+],
+[
+80.45,
+38.15,
+"thru_hole",
+"F.Cu",
+0.82
+],
+[
+139.3,
+86.3,
+"thru_hole",
+"F.Cu",
+0.82
+],
+[
+124.2,
+90.6,
+"thru_hole",
+"F.Cu",
+0.82
+],
+[
+116.6,
+57.2,
+"smd",
+"F.Cu",
+0.62
+],
+[
+116.6,
+58.16,
+"smd",
+"F.Cu",
+0.62
+],
+[
+69.28,
+48.871,
+"smd",
+"F.Cu",
+0.64
+],
+[
+70.3,
+48.871,
+"smd",
+"F.Cu",
+0.64
+],
+[
+117.6,
+59.08,
+"smd",
+"F.Cu",
+0.62
+],
+[
+117.6,
+58.12,
+"smd",
+"F.Cu",
+0.62
+],
+[
+113.0,
+81.9,
+"thru_hole",
+"F.Cu",
+0.82
+],
+[
+119.15,
+28.0,
+"smd",
+"F.Cu",
+0.6
+],
+[
+118.45,
+28.0,
+"smd",
+"F.Cu",
+0.6
+],
+[
+119.15,
+28.0,
+"smd",
+"F.Cu",
+0.7
+],
+[
+118.45,
+28.0,
+"smd",
+"F.Cu",
+0.7
+],
+[
+69.28,
+46.343,
+"smd",
+"F.Cu",
+0.64
+],
+[
+70.3,
+46.343,
+"smd",
+"F.Cu",
+0.64
+],
+[
+131.4,
+91.6,
+"thru_hole",
+"F.Cu",
+0.62
+],
+[
+72.4,
+45.1,
+"thru_hole",
+"F.Cu",
+0.82
+],
+[
+89.85,
+29.0,
+"thru_hole",
+"F.Cu",
+0.82
+],
+[
+78.5,
+29.0,
+"thru_hole",
+"F.Cu",
+0.82
+],
+[
+72.59,
+88.62,
+"smd",
+"F.Cu",
+0.62
+],
+[
+72.59,
+89.58,
+"smd",
+"F.Cu",
+0.62
+],
+[
+89.85,
+31.05,
+"thru_hole",
+"F.Cu",
+0.82
+],
+[
+116.6,
+55.27,
+"smd",
+"F.Cu",
+0.64
+],
+[
+116.6,
+56.29,
+"smd",
+"F.Cu",
+0.64
+],
+[
+128.7,
+90.6,
+"thru_hole",
+"F.Cu",
+0.82
+],
+[
+130.0,
+27.68,
+"smd",
+"F.Cu",
+0.62
+],
+[
+130.0,
+26.72,
+"smd",
+"F.Cu",
+0.62
+],
+[
+118.25,
+25.462,
+"smd",
+"F.Cu",
+0.6
+],
+[
+118.95,
+25.462,
+"smd",
+"F.Cu",
+0.6
+],
+[
+118.25,
+25.462,
+"smd",
+"F.Cu",
+0.7
+],
+[
+118.95,
+25.462,
+"smd",
+"F.Cu",
+0.7
+],
+[
+96.625,
+67.1,
+"smd",
+"F.Cu",
+0.95
+],
+[
+94.975,
+67.1,
+"smd",
+"F.Cu",
+0.95
+],
+[
+137.8,
+34.962,
+"smd",
+"F.Cu",
+1.4
+],
+[
+137.8,
+36.837,
+"smd",
+"F.Cu",
+1.4
+],
+[
+118.8,
+36.7,
+"thru_hole",
+"F.Cu",
+0.82
+],
+[
+112.7,
+61.25,
+"thru_hole",
+"F.Cu",
+0.62
+],
+[
+104.7,
+51.4,
+"thru_hole",
+"F.Cu",
+0.82
+],
+[
+84.856,
+18.336,
+"smd",
+"F.Cu",
+0.64
+],
+[
+85.876,
+18.336,
+"smd",
+"F.Cu",
+0.64
+],
+[
+69.28,
+36.229,
+"smd",
+"F.Cu",
+0.64
+],
+[
+70.3,
+36.229,
+"smd",
+"F.Cu",
+0.64
+],
+[
+120.4,
+73.4,
+"thru_hole",
+"F.Cu",
+0.82
+],
+[
+69.8,
+42.49,
+"thru_hole",
+"F.Cu",
+0.82
+],
+[
+126.45,
+31.4,
+"thru_hole",
+"F.Cu",
+0.82
+],
+[
+74.3,
+33.61,
+"smd",
+"F.Cu",
+2.6
+],
+[
+74.3,
+36.15,
+"smd",
+"F.Cu",
+2.6
+],
+[
+74.3,
+38.69,
+"smd",
+"F.Cu",
+2.6
+],
+[
+74.3,
+41.23,
+"smd",
+"F.Cu",
+2.6
+],
+[
+74.3,
+43.77,
+"smd",
+"F.Cu",
+2.6
+],
+[
+74.3,
+46.31,
+"smd",
+"F.Cu",
+2.6
+],
+[
+74.3,
+48.85,
+"smd",
+"F.Cu",
+2.6
+],
+[
+74.3,
+51.39,
+"smd",
+"F.Cu",
+2.6
+],
+[
+82.7,
+51.39,
+"smd",
+"F.Cu",
+2.6
+],
+[
+82.7,
+48.85,
+"smd",
+"F.Cu",
+2.6
+],
+[
+82.7,
+46.31,
+"smd",
+"F.Cu",
+2.6
+],
+[
+82.7,
+43.77,
+"smd",
+"F.Cu",
+2.6
+],
+[
+82.7,
+41.23,
+"smd",
+"F.Cu",
+2.6
+],
+[
+82.7,
+38.69,
+"smd",
+"F.Cu",
+2.6
+],
+[
+82.7,
+36.15,
+"smd",
+"F.Cu",
+2.6
+],
+[
+82.7,
+33.61,
+"smd",
+"F.Cu",
+2.6
+],
+[
+115.56,
+93.0,
+"thru_hole",
+"F.Cu",
+1.7
+],
+[
+113.02,
+93.0,
+"thru_hole",
+"F.Cu",
+1.7
+],
+[
+110.48,
+93.0,
+"thru_hole",
+"F.Cu",
+1.7
+],
+[
+107.94,
+93.0,
+"thru_hole",
+"F.Cu",
+1.7
+],
+[
+105.4,
+93.0,
+"thru_hole",
+"F.Cu",
+1.7
+],
+[
+102.86,
+93.0,
+"thru_hole",
+"F.Cu",
+1.7
+],
+[
+115.56,
+95.54,
+"thru_hole",
+"F.Cu",
+1.7
+],
+[
+113.02,
+95.54,
+"thru_hole",
+"F.Cu",
+1.7
+],
+[
+110.48,
+95.54,
+"thru_hole",
+"F.Cu",
+1.7
+],
+[
+107.94,
+95.54,
+"thru_hole",
+"F.Cu",
+1.7
+],
+[
+105.4,
+95.54,
+"thru_hole",
+"F.Cu",
+1.7
+],
+[
+102.86,
+95.54,
+"thru_hole",
+"F.Cu",
+1.7
+],
+[
+139.7,
+22.18,
+"smd",
+"F.Cu",
+0.64
+],
+[
+139.7,
+23.2,
+"smd",
+"F.Cu",
+0.64
+],
+[
+125.35,
+25.462,
+"smd",
+"F.Cu",
+0.6
+],
+[
+126.05,
+25.462,
+"smd",
+"F.Cu",
+0.6
+],
+[
+125.35,
+25.462,
+"smd",
+"F.Cu",
+0.7
+],
+[
+126.05,
+25.462,
+"smd",
+"F.Cu",
+0.7
+],
+[
+109.75,
+63.0,
+"thru_hole",
+"F.Cu",
+0.62
+],
+[
+77.46,
+95.54,
+"thru_hole",
+"F.Cu",
+1.7
+],
+[
+74.92,
+95.54,
+"thru_hole",
+"F.Cu",
+1.7
+],
+[
+72.38,
+95.54,
+"thru_hole",
+"F.Cu",
+1.7
+],
+[
+69.84,
+95.54,
+"thru_hole",
+"F.Cu",
+1.7
+],
+[
+139.514,
+83.176,
+"smd",
+"F.Cu",
+0.64
+],
+[
+139.514,
+82.156,
+"smd",
+"F.Cu",
+0.64
+],
+[
+94.1,
+36.1,
+"thru_hole",
+"F.Cu",
+0.82
+],
+[
+119.2,
+90.6,
+"thru_hole",
+"F.Cu",
+0.82
+],
+[
+136.5,
+69.7,
+"thru_hole",
+"F.Cu",
+0.62
+],
+[
+122.4,
+39.78,
+"smd",
+"F.Cu",
+0.64
+],
+[
+122.4,
+40.8,
+"smd",
+"F.Cu",
+0.64
+],
+[
+112.45,
+25.462,
+"smd",
+"F.Cu",
+0.6
+],
+[
+113.15,
+25.462,
+"smd",
+"F.Cu",
+0.6
+],
+[
+112.45,
+25.462,
+"smd",
+"F.Cu",
+0.7
+],
+[
+113.15,
+25.462,
+"smd",
+"F.Cu",
+0.7
+],
+[
+112.35,
+28.0,
+"smd",
+"F.Cu",
+0.6
+],
+[
+111.65,
+28.0,
+"smd",
+"F.Cu",
+0.6
+],
+[
+112.35,
+28.0,
+"smd",
+"F.Cu",
+0.7
+],
+[
+111.65,
+28.0,
+"smd",
+"F.Cu",
+0.7
+],
+[
+74.95,
+90.987,
+"smd",
+"F.Cu",
+1.325
+],
+[
+75.6,
+90.987,
+"smd",
+"F.Cu",
+1.325
+],
+[
+76.25,
+90.987,
+"smd",
+"F.Cu",
+1.325
+],
+[
+76.25,
+89.212,
+"smd",
+"F.Cu",
+1.325
+],
+[
+74.95,
+89.212,
+"smd",
+"F.Cu",
+1.325
+],
+[
+142.15,
+33.2,
+"thru_hole",
+"F.Cu",
+0.82
+],
+[
+111.2,
+13.9,
+"thru_hole",
+"F.Cu",
+0.62
+],
+[
+140.55,
+31.45,
+"thru_hole",
+"F.Cu",
+0.82
+],
+[
+71.69,
+62.9,
+"smd",
+"F.Cu",
+0.64
+],
+[
+72.71,
+62.9,
+"smd",
+"F.Cu",
+0.64
+],
+[
+72.5,
+93.1,
+"thru_hole",
+"F.Cu",
+0.82
+],
+[
+72.9,
+77.1,
+"thru_hole",
+"F.Cu",
+0.82
+],
+[
+140.914,
+83.176,
+"smd",
+"F.Cu",
+0.64
+],
+[
+140.914,
+82.156,
+"smd",
+"F.Cu",
+0.64
+],
+[
+71.9,
+26.45,
+"smd",
+"F.Cu",
+1.45
+],
+[
+71.9,
+28.35,
+"smd",
+"F.Cu",
+1.45
+],
+[
+96.3,
+88.3,
+"thru_hole",
+"F.Cu",
+0.82
+],
+[
+140.914,
+64.756,
+"smd",
+"F.Cu",
+0.64
+],
+[
+140.914,
+65.776,
+"smd",
+"F.Cu",
+0.64
+],
+[
+88.9,
+66.5,
+"thru_hole",
+"F.Cu",
+0.62
+],
+[
+78.3,
+82.7,
+"thru_hole",
+"F.Cu",
+0.82
+],
+[
+139.475,
+34.9,
+"smd",
+"F.Cu",
+0.95
+],
+[
+141.025,
+34.9,
+"smd",
+"F.Cu",
+0.95
+],
+[
+147.75,
+73.09,
+"smd",
+"F.Cu",
+0.64
+],
+[
+147.75,
+74.11,
+"smd",
+"F.Cu",
+0.64
+],
+[
+77.066,
+20.446,
+"smd",
+"F.Cu",
+0.64
+],
+[
+77.066,
+19.426,
+"smd",
+"F.Cu",
+0.64
+],
+[
+81.8,
+71.0,
+"thru_hole",
+"F.Cu",
+0.82
+],
+[
+106.7,
+56.18,
+"smd",
+"F.Cu",
+0.62
+],
+[
+106.7,
+55.22,
+"smd",
+"F.Cu",
+0.62
+],
+[
+92.65,
+28.0,
+"smd",
+"F.Cu",
+0.6
+],
+[
+91.95,
+28.0,
+"smd",
+"F.Cu",
+0.6
+],
+[
+92.65,
+28.0,
+"smd",
+"F.Cu",
+0.7
+],
+[
+91.95,
+28.0,
+"smd",
+"F.Cu",
+0.7
+],
+[
+147.1,
+21.9,
+"smd",
+"F.Cu",
+0.64
+],
+[
+147.1,
+22.92,
+"smd",
+"F.Cu",
+0.64
+],
+[
+81.8,
+76.9,
+"thru_hole",
+"F.Cu",
+0.82
+],
+[
+69.29,
+33.7,
+"smd",
+"F.Cu",
+0.64
+],
+[
+70.31,
+33.7,
+"smd",
+"F.Cu",
+0.64
+],
+[
+128.7,
+88.4,
+"thru_hole",
+"F.Cu",
+0.82
+],
+[
+76.2,
+86.9,
+"thru_hole",
+"F.Cu",
+0.82
+],
+[
+73.6,
+88.62,
+"smd",
+"F.Cu",
+0.62
+],
+[
+73.6,
+89.58,
+"smd",
+"F.Cu",
+0.62
+],
+[
+113.04,
+53.1,
+"smd",
+"F.Cu",
+1.82
+],
+[
+114.86,
+53.1,
+"smd",
+"F.Cu",
+1.82
+],
+[
+139.8,
+74.3,
+"thru_hole",
+"F.Cu",
+0.82
+],
+[
+116.8,
+72.5,
+"thru_hole",
+"F.Cu",
+0.82
+],
+[
+108.85,
+28.0,
+"smd",
+"F.Cu",
+0.6
+],
+[
+108.15,
+28.0,
+"smd",
+"F.Cu",
+0.6
+],
+[
+108.85,
+28.0,
+"smd",
+"F.Cu",
+0.7
+],
+[
+108.15,
+28.0,
+"smd",
+"F.Cu",
+0.7
+],
+[
+122.2,
+35.6,
+"thru_hole",
+"F.Cu",
+0.82
+],
+[
+110.7,
+50.89,
+"smd",
+"F.Cu",
+0.64
+],
+[
+110.7,
+51.91,
+"smd",
+"F.Cu",
+0.64
+],
+[
+130.5,
+33.5,
+"thru_hole",
+"F.Cu",
+0.82
+],
+[
+131.225,
+61.3,
+"smd",
+"F.Cu",
+0.2
+],
+[
+100.32,
+95.54,
+"thru_hole",
+"F.Cu",
+1.7
+],
+[
+97.78,
+95.54,
+"thru_hole",
+"F.Cu",
+1.7
+],
+[
+95.24,
+95.54,
+"thru_hole",
+"F.Cu",
+1.7
+],
+[
+69.29,
+51.4,
+"smd",
+"F.Cu",
+0.64
+],
+[
+70.31,
+51.4,
+"smd",
+"F.Cu",
+0.64
+],
+[
+119.7,
+67.3,
+"thru_hole",
+"F.Cu",
+0.62
+],
+[
+132.6,
+13.5,
+"thru_hole",
+"F.Cu",
+0.82
+],
+[
+92.2,
+18.5,
+"thru_hole",
+"F.Cu",
+1.7
+],
+[
+92.2,
+15.96,
+"thru_hole",
+"F.Cu",
+1.7
+],
+[
+94.74,
+18.5,
+"thru_hole",
+"F.Cu",
+1.7
+],
+[
+94.74,
+15.96,
+"thru_hole",
+"F.Cu",
+1.7
+],
+[
+97.28,
+18.5,
+"thru_hole",
+"F.Cu",
+1.7
+],
+[
+97.28,
+15.96,
+"thru_hole",
+"F.Cu",
+1.7
+],
+[
+99.82,
+18.5,
+"thru_hole",
+"F.Cu",
+1.7
+],
+[
+99.82,
+15.96,
+"thru_hole",
+"F.Cu",
+1.7
+],
+[
+102.36,
+18.5,
+"thru_hole",
+"F.Cu",
+1.7
+],
+[
+102.36,
+15.96,
+"thru_hole",
+"F.Cu",
+1.7
+],
+[
+104.9,
+18.5,
+"thru_hole",
+"F.Cu",
+1.7
+],
+[
+104.9,
+15.96,
+"thru_hole",
+"F.Cu",
+1.7
+],
+[
+107.44,
+18.5,
+"thru_hole",
+"F.Cu",
+1.7
+],
+[
+107.44,
+15.96,
+"thru_hole",
+"F.Cu",
+1.7
+],
+[
+109.98,
+18.5,
+"thru_hole",
+"F.Cu",
+1.7
+],
+[
+109.98,
+15.96,
+"thru_hole",
+"F.Cu",
+1.7
+],
+[
+112.52,
+18.5,
+"thru_hole",
+"F.Cu",
+1.7
+],
+[
+112.52,
+15.96,
+"thru_hole",
+"F.Cu",
+1.7
+],
+[
+115.06,
+18.5,
+"thru_hole",
+"F.Cu",
+1.7
+],
+[
+115.06,
+15.96,
+"thru_hole",
+"F.Cu",
+1.7
+],
+[
+117.6,
+18.5,
+"thru_hole",
+"F.Cu",
+1.7
+],
+[
+117.6,
+15.96,
+"thru_hole",
+"F.Cu",
+1.7
+],
+[
+120.14,
+18.5,
+"thru_hole",
+"F.Cu",
+1.7
+],
+[
+120.14,
+15.96,
+"thru_hole",
+"F.Cu",
+1.7
+],
+[
+122.68,
+18.5,
+"thru_hole",
+"F.Cu",
+1.7
+],
+[
+122.68,
+15.96,
+"thru_hole",
+"F.Cu",
+1.7
+],
+[
+125.22,
+18.5,
+"thru_hole",
+"F.Cu",
+1.7
+],
+[
+125.22,
+15.96,
+"thru_hole",
+"F.Cu",
+1.7
+],
+[
+127.76,
+18.5,
+"thru_hole",
+"F.Cu",
+1.7
+],
+[
+127.76,
+15.96,
+"thru_hole",
+"F.Cu",
+1.7
+],
+[
+130.3,
+18.5,
+"thru_hole",
+"F.Cu",
+1.7
+],
+[
+130.3,
+15.96,
+"thru_hole",
+"F.Cu",
+1.7
+],
+[
+134.7,
+31.4,
+"thru_hole",
+"F.Cu",
+0.82
+],
+[
+146.5,
+16.4,
+"thru_hole",
+"F.Cu",
+0.82
+],
+[
+127.3,
+89.49,
+"smd",
+"F.Cu",
+0.95
+],
+[
+125.75,
+89.49,
+"smd",
+"F.Cu",
+0.95
+],
+[
+131.75,
+50.6,
+"smd",
+"F.Cu",
+1.45
+],
+[
+133.65,
+50.6,
+"smd",
+"F.Cu",
+1.45
+],
+[
+71.0,
+16.5,
+"thru_hole",
+"F.Cu",
+6.4
+],
+[
+70.0,
+54.122,
+"smd",
+"F.Cu",
+0.95
+],
+[
+70.0,
+55.697,
+"smd",
+"F.Cu",
+0.95
+],
+[
+134.05,
+28.8,
+"thru_hole",
+"F.Cu",
+0.82
+],
+[
+115.788,
+47.305,
+"smd",
+"F.Cu",
+1.625
+],
+[
+115.788,
+46.035,
+"smd",
+"F.Cu",
+1.625
+],
+[
+115.788,
+44.765,
+"smd",
+"F.Cu",
+1.625
+],
+[
+115.788,
+43.495,
+"smd",
+"F.Cu",
+1.625
+],
+[
+108.612,
+43.495,
+"smd",
+"F.Cu",
+1.625
+],
+[
+108.612,
+44.765,
+"smd",
+"F.Cu",
+1.625
+],
+[
+108.612,
+46.035,
+"smd",
+"F.Cu",
+1.625
+],
+[
+108.612,
+47.305,
+"smd",
+"F.Cu",
+1.625
+],
+[
+138.71,
+22.2,
+"smd",
+"F.Cu",
+0.62
+],
+[
+138.71,
+23.16,
+"smd",
+"F.Cu",
+0.62
+],
+[
+140.3,
+15.0,
+"thru_hole",
+"F.Cu",
+0.82
+],
+[
+141.075,
+37.9,
+"smd",
+"F.Cu",
+0.95
+],
+[
+139.525,
+37.9,
+"smd",
+"F.Cu",
+0.95
+],
+[
+101.1,
+13.9,
+"thru_hole",
+"F.Cu",
+0.62
+],
+[
+127.0,
+49.0,
+"thru_hole",
+"F.Cu",
+0.82
+],
+[
+96.3,
+85.4,
+"thru_hole",
+"F.Cu",
+0.82
+],
+[
+81.475,
+89.0,
+"smd",
+"F.Cu",
+0.95
+],
+[
+79.925,
+89.0,
+"smd",
+"F.Cu",
+0.95
+],
+[
+72.6,
+91.91,
+"smd",
+"F.Cu",
+0.64
+],
+[
+72.6,
+90.89,
+"smd",
+"F.Cu",
+0.64
+],
+[
+130.2,
+78.3,
+"thru_hole",
+"F.Cu",
+0.82
+],
+[
+70.1,
+27.225,
+"smd",
+"F.Cu",
+0.95
+],
+[
+70.1,
+28.775,
+"smd",
+"F.Cu",
+0.95
+],
+[
+70.7,
+73.25,
+"smd",
+"F.Cu",
+1.5
+],
+[
+70.7,
+66.75,
+"smd",
+"F.Cu",
+1.5
+],
+[
+118.0,
+88.5,
+"thru_hole",
+"F.Cu",
+0.82
+],
+[
+84.866,
+19.661,
+"smd",
+"F.Cu",
+0.95
+],
+[
+84.866,
+21.211,
+"smd",
+"F.Cu",
+0.95
+],
+[
+145.2,
+45.188,
+"smd",
+"F.Cu",
+0.95
+],
+[
+145.2,
+43.612,
+"smd",
+"F.Cu",
+0.95
+],
+[
+144.0,
+42.69,
+"smd",
+"F.Cu",
+0.64
+],
+[
+144.0,
+43.71,
+"smd",
+"F.Cu",
+0.64
+],
+[
+82.9,
+84.1,
+"thru_hole",
+"F.Cu",
+0.82
+],
+[
+103.8,
+90.6,
+"thru_hole",
+"F.Cu",
+0.82
+],
+[
+77.9,
+40.85,
+"thru_hole",
+"F.Cu",
+0.82
+],
+[
+106.9,
+76.9,
+"thru_hole",
+"F.Cu",
+0.82
+],
+[
+145.433,
+21.8,
+"smd",
+"F.Cu",
+0.95
+],
+[
+143.858,
+21.8,
+"smd",
+"F.Cu",
+0.95
+],
+[
+110.85,
+63.0,
+"thru_hole",
+"F.Cu",
+0.62
+],
+[
+78.2,
+85.2,
+"thru_hole",
+"F.Cu",
+0.82
+],
+[
+87.3,
+31.1,
+"thru_hole",
+"F.Cu",
+0.82
+],
+[
+82.956,
+18.336,
+"smd",
+"F.Cu",
+0.64
+],
+[
+83.976,
+18.336,
+"smd",
+"F.Cu",
+0.64
+],
+[
+127.5,
+82.4,
+"thru_hole",
+"F.Cu",
+0.82
+],
+[
+121.2,
+55.9,
+"thru_hole",
+"F.Cu",
+0.82
+],
+[
+81.7,
+60.1,
+"thru_hole",
+"F.Cu",
+0.82
+],
+[
+115.05,
+36.65,
+"thru_hole",
+"F.Cu",
+0.82
+],
+[
+108.0,
+65.85,
+"thru_hole",
+"F.Cu",
+0.62
+],
+[
+80.904,
+20.386,
+"smd",
+"F.Cu",
+1.325
+],
+[
+80.904,
+19.436,
+"smd",
+"F.Cu",
+1.325
+],
+[
+80.904,
+18.486,
+"smd",
+"F.Cu",
+1.325
+],
+[
+78.629,
+18.486,
+"smd",
+"F.Cu",
+1.325
+],
+[
+78.629,
+20.386,
+"smd",
+"F.Cu",
+1.325
+],
+[
+88.9,
+71.2,
+"thru_hole",
+"F.Cu",
+0.62
+],
+[
+147.75,
+71.58,
+"smd",
+"F.Cu",
+0.64
+],
+[
+147.75,
+70.56,
+"smd",
+"F.Cu",
+0.64
+],
+[
+109.4,
+70.255,
+"smd",
+"F.Cu",
+0.62
+],
+[
+109.4,
+71.215,
+"smd",
+"F.Cu",
+0.62
+],
+[
+113.225,
+56.5,
+"smd",
+"F.Cu",
+0.95
+],
+[
+114.775,
+56.5,
+"smd",
+"F.Cu",
+0.95
+],
+[
+137.6,
+45.7,
+"thru_hole",
+"F.Cu",
+0.82
+],
+[
+146.1,
+17.6,
+"np_thru_hole",
+"F.Cu",
+0.65
+],
+[
+140.32,
+17.6,
+"np_thru_hole",
+"F.Cu",
+0.65
+],
+[
+146.46,
+19.045,
+"smd",
+"F.Cu",
+1.45
+],
+[
+145.66,
+19.045,
+"smd",
+"F.Cu",
+1.45
+],
+[
+144.46,
+19.045,
+"smd",
+"F.Cu",
+1.45
+],
+[
+143.46,
+19.045,
+"smd",
+"F.Cu",
+1.45
+],
+[
+142.96,
+19.045,
+"smd",
+"F.Cu",
+1.45
+],
+[
+141.96,
+19.045,
+"smd",
+"F.Cu",
+1.45
+],
+[
+140.76,
+19.045,
+"smd",
+"F.Cu",
+1.45
+],
+[
+139.96,
+19.045,
+"smd",
+"F.Cu",
+1.45
+],
+[
+139.96,
+19.045,
+"smd",
+"F.Cu",
+1.45
+],
+[
+140.76,
+19.045,
+"smd",
+"F.Cu",
+1.45
+],
+[
+141.46,
+19.045,
+"smd",
+"F.Cu",
+1.45
+],
+[
+142.46,
+19.045,
+"smd",
+"F.Cu",
+1.45
+],
+[
+143.96,
+19.045,
+"smd",
+"F.Cu",
+1.45
+],
+[
+144.96,
+19.045,
+"smd",
+"F.Cu",
+1.45
+],
+[
+145.66,
+19.045,
+"smd",
+"F.Cu",
+1.45
+],
+[
+146.46,
+19.045,
+"smd",
+"F.Cu",
+1.45
+],
+[
+147.53,
+18.13,
+"thru_hole",
+"F.Cu",
+2.1
+],
+[
+147.53,
+13.95,
+"thru_hole",
+"F.Cu",
+1.6
+],
+[
+138.89,
+18.13,
+"thru_hole",
+"F.Cu",
+2.1
+],
+[
+138.89,
+13.95,
+"thru_hole",
+"F.Cu",
+1.6
+],
+[
+70.4,
+57.92,
+"smd",
+"F.Cu",
+0.64
+],
+[
+70.4,
+56.9,
+"smd",
+"F.Cu",
+0.64
+],
+[
+94.85,
+25.462,
+"smd",
+"F.Cu",
+0.6
+],
+[
+95.55,
+25.462,
+"smd",
+"F.Cu",
+0.6
+],
+[
+94.85,
+25.462,
+"smd",
+"F.Cu",
+0.7
+],
+[
+95.55,
+25.462,
+"smd",
+"F.Cu",
+0.7
+],
+[
+78.8,
+87.31,
+"smd",
+"F.Cu",
+0.64
+],
+[
+78.8,
+86.29,
+"smd",
+"F.Cu",
+0.64
+],
+[
+135.11,
+16.3,
+"smd",
+"F.Cu",
+0.95
+],
+[
+135.11,
+14.75,
+"smd",
+"F.Cu",
+0.95
+],
+[
+110.9,
+64.1,
+"thru_hole",
+"F.Cu",
+0.62
+],
+[
+93.7,
+90.9,
+"thru_hole",
+"F.Cu",
+0.82
+],
+[
+69.8,
+52.61,
+"thru_hole",
+"F.Cu",
+0.82
+],
+[
+117.312,
+44.655,
+"smd",
+"F.Cu",
+0.64
+],
+[
+117.312,
+45.675,
+"smd",
+"F.Cu",
+0.64
+],
+[
+105.8,
+84.3,
+"thru_hole",
+"F.Cu",
+0.82
+],
+[
+102.968,
+63.335,
+"smd",
+"F.Cu",
+0.62
+],
+[
+102.007,
+63.335,
+"smd",
+"F.Cu",
+0.62
+],
+[
+102.1,
+90.7,
+"smd",
+"F.Cu",
+0.62
+],
+[
+101.14,
+90.7,
+"smd",
+"F.Cu",
+0.62
+],
+[
+103.8,
+88.5,
+"thru_hole",
+"F.Cu",
+0.82
+],
+[
+150.9,
+27.5,
+"thru_hole",
+"F.Cu",
+0.82
+],
+[
+120.0,
+38.11,
+"smd",
+"F.Cu",
+0.64
+],
+[
+120.0,
+37.09,
+"smd",
+"F.Cu",
+0.64
+],
+[
+81.7,
+65.9,
+"thru_hole",
+"F.Cu",
+0.82
+],
+[
+106.7,
+47.48,
+"smd",
+"F.Cu",
+0.62
+],
+[
+106.7,
+46.52,
+"smd",
+"F.Cu",
+0.62
+],
+[
+93.8,
+85.4,
+"thru_hole",
+"F.Cu",
+0.82
+],
+[
+112.7,
+65.85,
+"thru_hole",
+"F.Cu",
+0.62
+],
+[
+150.9,
+32.5,
+"thru_hole",
+"F.Cu",
+0.82
+],
+[
+129.7,
+49.0,
+"thru_hole",
+"F.Cu",
+0.82
+],
+[
+96.2,
+54.5,
+"thru_hole",
+"F.Cu",
+0.82
+],
+[
+76.0,
+13.5,
+"thru_hole",
+"F.Cu",
+0.82
+],
+[
+113.088,
+72.755,
+"smd",
+"F.Cu",
+0.62
+],
+[
+113.088,
+73.715,
+"smd",
+"F.Cu",
+0.62
+],
+[
+93.8,
+71.2,
+"thru_hole",
+"F.Cu",
+0.82
+],
+[
+118.007,
+63.035,
+"smd",
+"F.Cu",
+0.62
+],
+[
+118.968,
+63.035,
+"smd",
+"F.Cu",
+0.62
+],
+[
+141.2,
+39.65,
+"smd",
+"F.Cu",
+1.45
+],
+[
+139.3,
+39.65,
+"smd",
+"F.Cu",
+1.45
+],
+[
+102.251,
+65.627,
+"smd",
+"F.Cu",
+0.62
+],
+[
+101.291,
+65.627,
+"smd",
+"F.Cu",
+0.62
+],
+[
+68.0,
+70.1,
+"thru_hole",
+"F.Cu",
+0.82
+],
+[
+100.62,
+89.5,
+"smd",
+"F.Cu",
+0.95
+],
+[
+102.17,
+89.5,
+"smd",
+"F.Cu",
+0.95
+],
+[
+73.68,
+58.9,
+"smd",
+"F.Cu",
+0.62
+],
+[
+72.72,
+58.9,
+"smd",
+"F.Cu",
+0.62
+],
+[
+138.42,
+93.0,
+"thru_hole",
+"F.Cu",
+1.7
+],
+[
+135.88,
+93.0,
+"thru_hole",
+"F.Cu",
+1.7
+],
+[
+133.34,
+93.0,
+"thru_hole",
+"F.Cu",
+1.7
+],
+[
+130.8,
+93.0,
+"thru_hole",
+"F.Cu",
+1.7
+],
+[
+128.26,
+93.0,
+"thru_hole",
+"F.Cu",
+1.7
+],
+[
+125.72,
+93.0,
+"thru_hole",
+"F.Cu",
+1.7
+],
+[
+138.42,
+95.54,
+"thru_hole",
+"F.Cu",
+1.7
+],
+[
+135.88,
+95.54,
+"thru_hole",
+"F.Cu",
+1.7
+],
+[
+133.34,
+95.54,
+"thru_hole",
+"F.Cu",
+1.7
+],
+[
+130.8,
+95.54,
+"thru_hole",
+"F.Cu",
+1.7
+],
+[
+128.26,
+95.54,
+"thru_hole",
+"F.Cu",
+1.7
+],
+[
+125.72,
+95.54,
+"thru_hole",
+"F.Cu",
+1.7
+],
+[
+89.85,
+37.95,
+"thru_hole",
+"F.Cu",
+0.82
+],
+[
+115.9,
+76.7,
+"thru_hole",
+"F.Cu",
+0.82
+],
+[
+68.0,
+65.1,
+"thru_hole",
+"F.Cu",
+0.82
+],
+[
+98.85,
+28.0,
+"smd",
+"F.Cu",
+0.6
+],
+[
+98.15,
+28.0,
+"smd",
+"F.Cu",
+0.6
+],
+[
+98.85,
+28.0,
+"smd",
+"F.Cu",
+0.7
+],
+[
+98.15,
+28.0,
+"smd",
+"F.Cu",
+0.7
+],
+[
+111.487,
+70.255,
+"smd",
+"F.Cu",
+0.62
+],
+[
+111.487,
+71.215,
+"smd",
+"F.Cu",
+0.62
+],
+[
+105.55,
+28.0,
+"smd",
+"F.Cu",
+0.6
+],
+[
+104.85,
+28.0,
+"smd",
+"F.Cu",
+0.6
+],
+[
+105.55,
+28.0,
+"smd",
+"F.Cu",
+0.7
+],
+[
+104.85,
+28.0,
+"smd",
+"F.Cu",
+0.7
+],
+[
+136.61,
+16.325,
+"smd",
+"F.Cu",
+0.95
+],
+[
+136.61,
+14.675,
+"smd",
+"F.Cu",
+0.95
+],
+[
+86.0,
+13.5,
+"thru_hole",
+"F.Cu",
+0.82
+],
+[
+120.4,
+77.9,
+"thru_hole",
+"F.Cu",
+0.82
+],
+[
+72.9,
+86.9,
+"thru_hole",
+"F.Cu",
+0.82
+],
+[
+135.35,
+57.58,
+"smd",
+"F.Cu",
+0.62
+],
+[
+135.35,
+56.62,
+"smd",
+"F.Cu",
+0.62
+],
+[
+117.5,
+39.9,
+"thru_hole",
+"F.Cu",
+0.62
+],
+[
+131.1,
+42.3,
+"thru_hole",
+"F.Cu",
+0.82
+],
+[
+143.82,
+23.0,
+"smd",
+"F.Cu",
+0.62
+],
+[
+144.78,
+23.0,
+"smd",
+"F.Cu",
+0.62
+],
+[
+122.05,
+28.0,
+"smd",
+"F.Cu",
+0.6
+],
+[
+121.35,
+28.0,
+"smd",
+"F.Cu",
+0.6
+],
+[
+122.05,
+28.0,
+"smd",
+"F.Cu",
+0.7
+],
+[
+121.35,
+28.0,
+"smd",
+"F.Cu",
+0.7
+],
+[
+110.0,
+41.85,
+"thru_hole",
+"F.Cu",
+0.82
+],
+[
+69.8,
+39.96,
+"thru_hole",
+"F.Cu",
+0.82
+],
+[
+84.1,
+29.0,
+"thru_hole",
+"F.Cu",
+0.82
+],
+[
+141.88,
+60.4,
+"thru_hole",
+"F.Cu",
+1.7
+],
+[
+144.42,
+60.4,
+"thru_hole",
+"F.Cu",
+1.7
+],
+[
+141.88,
+57.86,
+"thru_hole",
+"F.Cu",
+1.7
+],
+[
+144.42,
+57.86,
+"thru_hole",
+"F.Cu",
+1.7
+],
+[
+141.88,
+55.32,
+"thru_hole",
+"F.Cu",
+1.7
+],
+[
+144.42,
+55.32,
+"thru_hole",
+"F.Cu",
+1.7
+],
+[
+141.88,
+52.78,
+"thru_hole",
+"F.Cu",
+1.7
+],
+[
+144.42,
+52.78,
+"thru_hole",
+"F.Cu",
+1.7
+],
+[
+141.88,
+50.24,
+"thru_hole",
+"F.Cu",
+1.7
+],
+[
+144.42,
+50.24,
+"thru_hole",
+"F.Cu",
+1.7
+],
+[
+109.188,
+62.405,
+"smd",
+"F.Cu",
+0.91
+],
+[
+109.188,
+63.535,
+"smd",
+"F.Cu",
+0.91
+],
+[
+109.188,
+64.665,
+"smd",
+"F.Cu",
+0.91
+],
+[
+110.317,
+62.405,
+"smd",
+"F.Cu",
+0.91
+],
+[
+110.317,
+63.535,
+"smd",
+"F.Cu",
+0.91
+],
+[
+110.317,
+64.665,
+"smd",
+"F.Cu",
+0.91
+],
+[
+111.447,
+62.405,
+"smd",
+"F.Cu",
+0.91
+],
+[
+111.447,
+63.535,
+"smd",
+"F.Cu",
+0.91
+],
+[
+111.447,
+64.665,
+"smd",
+"F.Cu",
+0.91
+],
+[
+105.367,
+59.735,
+"smd",
+"F.Cu",
+0.8
+],
+[
+105.367,
+60.135,
+"smd",
+"F.Cu",
+0.8
+],
+[
+105.367,
+60.535,
+"smd",
+"F.Cu",
+0.8
+],
+[
+105.367,
+60.935,
+"smd",
+"F.Cu",
+0.8
+],
+[
+105.367,
+61.335,
+"smd",
+"F.Cu",
+0.8
+],
+[
+105.367,
+61.735,
+"smd",
+"F.Cu",
+0.8
+],
+[
+105.367,
+62.135,
+"smd",
+"F.Cu",
+0.8
+],
+[
+105.367,
+62.535,
+"smd",
+"F.Cu",
+0.8
+],
+[
+105.367,
+62.935,
+"smd",
+"F.Cu",
+0.8
+],
+[
+105.367,
+63.335,
+"smd",
+"F.Cu",
+0.8
+],
+[
+105.367,
+63.735,
+"smd",
+"F.Cu",
+0.8
+],
+[
+105.367,
+64.135,
+"smd",
+"F.Cu",
+0.8
+],
+[
+105.367,
+64.535,
+"smd",
+"F.Cu",
+0.8
+],
+[
+105.367,
+64.935,
+"smd",
+"F.Cu",
+0.8
+],
+[
+105.367,
+65.335,
+"smd",
+"F.Cu",
+0.8
+],
+[
+105.367,
+65.735,
+"smd",
+"F.Cu",
+0.8
+],
+[
+105.367,
+66.135,
+"smd",
+"F.Cu",
+0.8
+],
+[
+105.367,
+66.535,
+"smd",
+"F.Cu",
+0.8
+],
+[
+105.367,
+66.935,
+"smd",
+"F.Cu",
+0.8
+],
+[
+105.367,
+67.335,
+"smd",
+"F.Cu",
+0.8
+],
+[
+106.517,
+68.485,
+"smd",
+"F.Cu",
+0.8
+],
+[
+106.917,
+68.485,
+"smd",
+"F.Cu",
+0.8
+],
+[
+107.317,
+68.485,
+"smd",
+"F.Cu",
+0.8
+],
+[
+107.718,
+68.485,
+"smd",
+"F.Cu",
+0.8
+],
+[
+108.117,
+68.485,
+"smd",
+"F.Cu",
+0.8
+],
+[
+108.517,
+68.485,
+"smd",
+"F.Cu",
+0.8
+],
+[
+108.917,
+68.485,
+"smd",
+"F.Cu",
+0.8
+],
+[
+109.317,
+68.485,
+"smd",
+"F.Cu",
+0.8
+],
+[
+109.718,
+68.485,
+"smd",
+"F.Cu",
+0.8
+],
+[
+110.117,
+68.485,
+"smd",
+"F.Cu",
+0.8
+],
+[
+110.517,
+68.485,
+"smd",
+"F.Cu",
+0.8
+],
+[
+110.917,
+68.485,
+"smd",
+"F.Cu",
+0.8
+],
+[
+111.317,
+68.485,
+"smd",
+"F.Cu",
+0.8
+],
+[
+111.718,
+68.485,
+"smd",
+"F.Cu",
+0.8
+],
+[
+112.117,
+68.485,
+"smd",
+"F.Cu",
+0.8
+],
+[
+112.517,
+68.485,
+"smd",
+"F.Cu",
+0.8
+],
+[
+112.917,
+68.485,
+"smd",
+"F.Cu",
+0.8
+],
+[
+113.317,
+68.485,
+"smd",
+"F.Cu",
+0.8
+],
+[
+113.718,
+68.485,
+"smd",
+"F.Cu",
+0.8
+],
+[
+114.117,
+68.485,
+"smd",
+"F.Cu",
+0.8
+],
+[
+115.267,
+67.335,
+"smd",
+"F.Cu",
+0.8
+],
+[
+115.267,
+66.935,
+"smd",
+"F.Cu",
+0.8
+],
+[
+115.267,
+66.535,
+"smd",
+"F.Cu",
+0.8
+],
+[
+115.267,
+66.135,
+"smd",
+"F.Cu",
+0.8
+],
+[
+115.267,
+65.735,
+"smd",
+"F.Cu",
+0.8
+],
+[
+115.267,
+65.335,
+"smd",
+"F.Cu",
+0.8
+],
+[
+115.267,
+64.935,
+"smd",
+"F.Cu",
+0.8
+],
+[
+115.267,
+64.535,
+"smd",
+"F.Cu",
+0.8
+],
+[
+115.267,
+64.135,
+"smd",
+"F.Cu",
+0.8
+],
+[
+115.267,
+63.735,
+"smd",
+"F.Cu",
+0.8
+],
+[
+115.267,
+63.335,
+"smd",
+"F.Cu",
+0.8
+],
+[
+115.267,
+62.935,
+"smd",
+"F.Cu",
+0.8
+],
+[
+115.267,
+62.535,
+"smd",
+"F.Cu",
+0.8
+],
+[
+115.267,
+62.135,
+"smd",
+"F.Cu",
+0.8
+],
+[
+115.267,
+61.735,
+"smd",
+"F.Cu",
+0.8
+],
+[
+115.267,
+61.335,
+"smd",
+"F.Cu",
+0.8
+],
+[
+115.267,
+60.935,
+"smd",
+"F.Cu",
+0.8
+],
+[
+115.267,
+60.535,
+"smd",
+"F.Cu",
+0.8
+],
+[
+115.267,
+60.135,
+"smd",
+"F.Cu",
+0.8
+],
+[
+115.267,
+59.735,
+"smd",
+"F.Cu",
+0.8
+],
+[
+114.117,
+58.585,
+"smd",
+"F.Cu",
+0.8
+],
+[
+113.718,
+58.585,
+"smd",
+"F.Cu",
+0.8
+],
+[
+113.317,
+58.585,
+"smd",
+"F.Cu",
+0.8
+],
+[
+112.917,
+58.585,
+"smd",
+"F.Cu",
+0.8
+],
+[
+112.517,
+58.585,
+"smd",
+"F.Cu",
+0.8
+],
+[
+112.117,
+58.585,
+"smd",
+"F.Cu",
+0.8
+],
+[
+111.718,
+58.585,
+"smd",
+"F.Cu",
+0.8
+],
+[
+111.317,
+58.585,
+"smd",
+"F.Cu",
+0.8
+],
+[
+110.917,
+58.585,
+"smd",
+"F.Cu",
+0.8
+],
+[
+110.517,
+58.585,
+"smd",
+"F.Cu",
+0.8
+],
+[
+110.117,
+58.585,
+"smd",
+"F.Cu",
+0.8
+],
+[
+109.718,
+58.585,
+"smd",
+"F.Cu",
+0.8
+],
+[
+109.317,
+58.585,
+"smd",
+"F.Cu",
+0.8
+],
+[
+108.917,
+58.585,
+"smd",
+"F.Cu",
+0.8
+],
+[
+108.517,
+58.585,
+"smd",
+"F.Cu",
+0.8
+],
+[
+108.117,
+58.585,
+"smd",
+"F.Cu",
+0.8
+],
+[
+107.718,
+58.585,
+"smd",
+"F.Cu",
+0.8
+],
+[
+107.317,
+58.585,
+"smd",
+"F.Cu",
+0.8
+],
+[
+106.917,
+58.585,
+"smd",
+"F.Cu",
+0.8
+],
+[
+106.517,
+58.585,
+"smd",
+"F.Cu",
+0.8
+],
+[
+110.317,
+63.535,
+"smd",
+"F.Cu",
+3.4
+],
+[
+150.0,
+90.895,
+"thru_hole",
+"F.Cu",
+1.7
+],
+[
+150.0,
+88.355,
+"thru_hole",
+"F.Cu",
+1.7
+],
+[
+69.8,
+34.9,
+"thru_hole",
+"F.Cu",
+0.82
+],
+[
+121.6,
+42.3,
+"thru_hole",
+"F.Cu",
+0.82
+],
+[
+150.0,
+83.28,
+"thru_hole",
+"F.Cu",
+1.7
+],
+[
+150.0,
+80.74,
+"thru_hole",
+"F.Cu",
+1.7
+],
+[
+150.0,
+78.2,
+"thru_hole",
+"F.Cu",
+1.7
+],
+[
+150.0,
+75.66,
+"thru_hole",
+"F.Cu",
+1.7
+],
+[
+150.0,
+73.12,
+"thru_hole",
+"F.Cu",
+1.7
+],
+[
+150.0,
+70.58,
+"thru_hole",
+"F.Cu",
+1.7
+],
+[
+150.0,
+68.04,
+"thru_hole",
+"F.Cu",
+1.7
+],
+[
+150.0,
+65.5,
+"thru_hole",
+"F.Cu",
+1.7
+],
+[
+150.0,
+62.96,
+"thru_hole",
+"F.Cu",
+1.7
+],
+[
+150.0,
+60.42,
+"thru_hole",
+"F.Cu",
+1.7
+],
+[
+150.0,
+57.88,
+"thru_hole",
+"F.Cu",
+1.7
+],
+[
+150.0,
+55.34,
+"thru_hole",
+"F.Cu",
+1.7
+],
+[
+150.0,
+52.8,
+"thru_hole",
+"F.Cu",
+1.7
+],
+[
+150.0,
+50.26,
+"thru_hole",
+"F.Cu",
+1.7
+],
+[
+150.0,
+47.72,
+"thru_hole",
+"F.Cu",
+1.7
+],
+[
+150.0,
+45.18,
+"thru_hole",
+"F.Cu",
+1.7
+],
+[
+104.4,
+76.9,
+"thru_hole",
+"F.Cu",
+0.82
+],
+[
+75.629,
+16.186,
+"smd",
+"F.Cu",
+1.475
+],
+[
+75.629,
+18.086,
+"smd",
+"F.Cu",
+1.475
+],
+[
+77.504,
+17.136,
+"smd",
+"F.Cu",
+1.475
+],
+[
+144.0,
+89.0,
+"thru_hole",
+"F.Cu",
+6.4
+],
+[
+92.7,
+93.0,
+"thru_hole",
+"F.Cu",
+1.7
+],
+[
+90.16,
+93.0,
+"thru_hole",
+"F.Cu",
+1.7
+],
+[
+87.62,
+93.0,
+"thru_hole",
+"F.Cu",
+1.7
+],
+[
+85.08,
+93.0,
+"thru_hole",
+"F.Cu",
+1.7
+],
+[
+82.54,
+93.0,
+"thru_hole",
+"F.Cu",
+1.7
+],
+[
+80.0,
+93.0,
+"thru_hole",
+"F.Cu",
+1.7
+],
+[
+92.7,
+95.54,
+"thru_hole",
+"F.Cu",
+1.7
+],
+[
+90.16,
+95.54,
+"thru_hole",
+"F.Cu",
+1.7
+],
+[
+87.62,
+95.54,
+"thru_hole",
+"F.Cu",
+1.7
+],
+[
+85.08,
+95.54,
+"thru_hole",
+"F.Cu",
+1.7
+],
+[
+82.54,
+95.54,
+"thru_hole",
+"F.Cu",
+1.7
+],
+[
+80.0,
+95.54,
+"thru_hole",
+"F.Cu",
+1.7
+],
+[
+137.1,
+78.2,
+"thru_hole",
+"F.Cu",
+0.82
+],
+[
+150.9,
+17.5,
+"thru_hole",
+"F.Cu",
+0.82
+],
+[
+68.0,
+75.1,
+"thru_hole",
+"F.Cu",
+0.82
+],
+[
+127.2,
+47.4,
+"thru_hole",
+"F.Cu",
+0.62
+],
+[
+73.9,
+29.01,
+"smd",
+"F.Cu",
+0.64
+],
+[
+73.9,
+27.99,
+"smd",
+"F.Cu",
+0.64
+],
+[
+69.28,
+41.286,
+"smd",
+"F.Cu",
+0.64
+],
+[
+70.3,
+41.286,
+"smd",
+"F.Cu",
+0.64
+],
+[
+96.3,
+93.5,
+"thru_hole",
+"F.Cu",
+0.82
+],
+[
+104.75,
+25.462,
+"smd",
+"F.Cu",
+0.6
+],
+[
+105.45,
+25.462,
+"smd",
+"F.Cu",
+0.6
+],
+[
+104.75,
+25.462,
+"smd",
+"F.Cu",
+0.7
+],
+[
+105.45,
+25.462,
+"smd",
+"F.Cu",
+0.7
+],
+[
+69.69,
+62.9,
+"smd",
+"F.Cu",
+0.64
+],
+[
+70.71,
+62.9,
+"smd",
+"F.Cu",
+0.64
+],
+[
+135.3,
+90.9,
+"thru_hole",
+"F.Cu",
+0.62
+],
+[
+147.9,
+93.3,
+"thru_hole",
+"F.Cu",
+0.82
+],
+[
+73.61,
+90.89,
+"smd",
+"F.Cu",
+0.64
+],
+[
+73.61,
+91.91,
+"smd",
+"F.Cu",
+0.64
+],
+[
+91.425,
+39.0,
+"smd",
+"F.Cu",
+1.6
+],
+[
+95.025,
+39.0,
+"smd",
+"F.Cu",
+1.6
+],
+[
+91.425,
+39.5,
+"smd",
+"F.Cu",
+1.6
+],
+[
+95.025,
+39.5,
+"smd",
+"F.Cu",
+1.6
+],
+[
+91.425,
+40.0,
+"smd",
+"F.Cu",
+1.6
+],
+[
+95.025,
+40.0,
+"smd",
+"F.Cu",
+1.6
+],
+[
+91.425,
+40.5,
+"smd",
+"F.Cu",
+1.6
+],
+[
+95.025,
+40.5,
+"smd",
+"F.Cu",
+1.6
+],
+[
+91.425,
+41.0,
+"smd",
+"F.Cu",
+1.6
+],
+[
+95.025,
+41.0,
+"smd",
+"F.Cu",
+1.6
+],
+[
+91.425,
+41.5,
+"smd",
+"F.Cu",
+1.6
+],
+[
+95.025,
+41.5,
+"smd",
+"F.Cu",
+1.6
+],
+[
+91.425,
+42.0,
+"smd",
+"F.Cu",
+1.6
+],
+[
+95.025,
+42.0,
+"smd",
+"F.Cu",
+1.6
+],
+[
+91.425,
+42.5,
+"smd",
+"F.Cu",
+1.6
+],
+[
+95.025,
+42.5,
+"smd",
+"F.Cu",
+1.6
+],
+[
+91.425,
+43.0,
+"smd",
+"F.Cu",
+1.6
+],
+[
+95.025,
+43.0,
+"smd",
+"F.Cu",
+1.6
+],
+[
+91.425,
+43.5,
+"smd",
+"F.Cu",
+1.6
+],
+[
+95.025,
+43.5,
+"smd",
+"F.Cu",
+1.6
+],
+[
+91.425,
+44.0,
+"smd",
+"F.Cu",
+1.6
+],
+[
+95.025,
+44.0,
+"smd",
+"F.Cu",
+1.6
+],
+[
+91.425,
+44.5,
+"smd",
+"F.Cu",
+1.6
+],
+[
+95.025,
+44.5,
+"smd",
+"F.Cu",
+1.6
+],
+[
+91.425,
+45.0,
+"smd",
+"F.Cu",
+1.6
+],
+[
+95.025,
+45.0,
+"smd",
+"F.Cu",
+1.6
+],
+[
+91.425,
+45.5,
+"smd",
+"F.Cu",
+1.6
+],
+[
+95.025,
+45.5,
+"smd",
+"F.Cu",
+1.6
+],
+[
+91.425,
+46.0,
+"smd",
+"F.Cu",
+1.6
+],
+[
+95.025,
+46.0,
+"smd",
+"F.Cu",
+1.6
+],
+[
+91.425,
+46.5,
+"smd",
+"F.Cu",
+1.6
+],
+[
+95.025,
+46.5,
+"smd",
+"F.Cu",
+1.6
+],
+[
+91.425,
+47.0,
+"smd",
+"F.Cu",
+1.6
+],
+[
+95.025,
+47.0,
+"smd",
+"F.Cu",
+1.6
+],
+[
+91.425,
+47.5,
+"smd",
+"F.Cu",
+1.6
+],
+[
+95.025,
+47.5,
+"smd",
+"F.Cu",
+1.6
+],
+[
+91.425,
+48.0,
+"smd",
+"F.Cu",
+1.6
+],
+[
+95.025,
+48.0,
+"smd",
+"F.Cu",
+1.6
+],
+[
+91.425,
+48.5,
+"smd",
+"F.Cu",
+1.6
+],
+[
+95.025,
+48.5,
+"smd",
+"F.Cu",
+1.6
+],
+[
+91.425,
+49.0,
+"smd",
+"F.Cu",
+1.6
+],
+[
+95.025,
+49.0,
+"smd",
+"F.Cu",
+1.6
+],
+[
+91.425,
+49.5,
+"smd",
+"F.Cu",
+1.6
+],
+[
+95.025,
+49.5,
+"smd",
+"F.Cu",
+1.6
+],
+[
+91.425,
+50.0,
+"smd",
+"F.Cu",
+1.6
+],
+[
+95.025,
+50.0,
+"smd",
+"F.Cu",
+1.6
+],
+[
+91.425,
+50.5,
+"smd",
+"F.Cu",
+1.6
+],
+[
+95.025,
+50.5,
+"smd",
+"F.Cu",
+1.6
+],
+[
+91.425,
+51.0,
+"smd",
+"F.Cu",
+1.6
+],
+[
+95.025,
+51.0,
+"smd",
+"F.Cu",
+1.6
+],
+[
+91.425,
+51.5,
+"smd",
+"F.Cu",
+1.6
+],
+[
+95.025,
+51.5,
+"smd",
+"F.Cu",
+1.6
+],
+[
+91.425,
+52.0,
+"smd",
+"F.Cu",
+1.6
+],
+[
+95.025,
+52.0,
+"smd",
+"F.Cu",
+1.6
+],
+[
+91.425,
+52.5,
+"smd",
+"F.Cu",
+1.6
+],
+[
+95.025,
+52.5,
+"smd",
+"F.Cu",
+1.6
+],
+[
+91.425,
+53.0,
+"smd",
+"F.Cu",
+1.6
+],
+[
+95.025,
+53.0,
+"smd",
+"F.Cu",
+1.6
+],
+[
+91.425,
+53.5,
+"smd",
+"F.Cu",
+1.6
+],
+[
+95.025,
+53.5,
+"smd",
+"F.Cu",
+1.6
+],
+[
+129.425,
+55.25,
+"smd",
+"F.Cu",
+1.6
+],
+[
+133.025,
+55.25,
+"smd",
+"F.Cu",
+1.6
+],
+[
+129.425,
+55.75,
+"smd",
+"F.Cu",
+1.6
+],
+[
+133.025,
+55.75,
+"smd",
+"F.Cu",
+1.6
+],
+[
+129.425,
+56.25,
+"smd",
+"F.Cu",
+1.6
+],
+[
+133.025,
+56.25,
+"smd",
+"F.Cu",
+1.6
+],
+[
+129.425,
+56.75,
+"smd",
+"F.Cu",
+1.6
+],
+[
+133.025,
+56.75,
+"smd",
+"F.Cu",
+1.6
+],
+[
+129.425,
+57.25,
+"smd",
+"F.Cu",
+1.6
+],
+[
+133.025,
+57.25,
+"smd",
+"F.Cu",
+1.6
+],
+[
+129.425,
+57.75,
+"smd",
+"F.Cu",
+1.6
+],
+[
+133.025,
+57.75,
+"smd",
+"F.Cu",
+1.6
+],
+[
+129.425,
+58.25,
+"smd",
+"F.Cu",
+1.6
+],
+[
+133.025,
+58.25,
+"smd",
+"F.Cu",
+1.6
+],
+[
+129.425,
+58.75,
+"smd",
+"F.Cu",
+1.6
+],
+[
+133.025,
+58.75,
+"smd",
+"F.Cu",
+1.6
+],
+[
+129.425,
+59.25,
+"smd",
+"F.Cu",
+1.6
+],
+[
+133.025,
+59.25,
+"smd",
+"F.Cu",
+1.6
+],
+[
+129.425,
+59.75,
+"smd",
+"F.Cu",
+1.6
+],
+[
+133.025,
+59.75,
+"smd",
+"F.Cu",
+1.6
+],
+[
+129.425,
+60.25,
+"smd",
+"F.Cu",
+1.6
+],
+[
+133.025,
+60.25,
+"smd",
+"F.Cu",
+1.6
+],
+[
+129.425,
+60.75,
+"smd",
+"F.Cu",
+1.6
+],
+[
+133.025,
+60.75,
+"smd",
+"F.Cu",
+1.6
+],
+[
+129.425,
+61.25,
+"smd",
+"F.Cu",
+1.6
+],
+[
+133.025,
+61.25,
+"smd",
+"F.Cu",
+1.6
+],
+[
+129.425,
+61.75,
+"smd",
+"F.Cu",
+1.6
+],
+[
+133.025,
+61.75,
+"smd",
+"F.Cu",
+1.6
+],
+[
+129.425,
+62.25,
+"smd",
+"F.Cu",
+1.6
+],
+[
+133.025,
+62.25,
+"smd",
+"F.Cu",
+1.6
+],
+[
+129.425,
+62.75,
+"smd",
+"F.Cu",
+1.6
+],
+[
+133.025,
+62.75,
+"smd",
+"F.Cu",
+1.6
+],
+[
+129.425,
+63.25,
+"smd",
+"F.Cu",
+1.6
+],
+[
+133.025,
+63.25,
+"smd",
+"F.Cu",
+1.6
+],
+[
+129.425,
+63.75,
+"smd",
+"F.Cu",
+1.6
+],
+[
+133.025,
+63.75,
+"smd",
+"F.Cu",
+1.6
+],
+[
+129.425,
+64.25,
+"smd",
+"F.Cu",
+1.6
+],
+[
+133.025,
+64.25,
+"smd",
+"F.Cu",
+1.6
+],
+[
+129.425,
+64.75,
+"smd",
+"F.Cu",
+1.6
+],
+[
+133.025,
+64.75,
+"smd",
+"F.Cu",
+1.6
+],
+[
+129.425,
+65.25,
+"smd",
+"F.Cu",
+1.6
+],
+[
+133.025,
+65.25,
+"smd",
+"F.Cu",
+1.6
+],
+[
+129.425,
+65.75,
+"smd",
+"F.Cu",
+1.6
+],
+[
+133.025,
+65.75,
+"smd",
+"F.Cu",
+1.6
+],
+[
+129.425,
+66.25,
+"smd",
+"F.Cu",
+1.6
+],
+[
+133.025,
+66.25,
+"smd",
+"F.Cu",
+1.6
+],
+[
+129.425,
+66.75,
+"smd",
+"F.Cu",
+1.6
+],
+[
+133.025,
+66.75,
+"smd",
+"F.Cu",
+1.6
+],
+[
+129.425,
+67.25,
+"smd",
+"F.Cu",
+1.6
+],
+[
+133.025,
+67.25,
+"smd",
+"F.Cu",
+1.6
+],
+[
+93.225,
+37.25,
+"smd",
+"F.Cu",
+1.8
+],
+[
+131.225,
+53.5,
+"smd",
+"F.Cu",
+1.8
+],
+[
+93.225,
+55.25,
+"smd",
+"F.Cu",
+1.8
+],
+[
+131.225,
+69.0,
+"smd",
+"F.Cu",
+1.8
+],
+[
+68.0,
+80.1,
+"thru_hole",
+"F.Cu",
+0.82
+],
+[
+118.4,
+45.59,
+"smd",
+"F.Cu",
+0.64
+],
+[
+118.4,
+46.61,
+"smd",
+"F.Cu",
+0.64
+],
+[
+72.412,
+60.45,
+"smd",
+"F.Cu",
+1.325
+],
+[
+72.412,
+61.1,
+"smd",
+"F.Cu",
+1.325
+],
+[
+72.412,
+61.75,
+"smd",
+"F.Cu",
+1.325
+],
+[
+74.188,
+61.75,
+"smd",
+"F.Cu",
+1.325
+],
+[
+74.188,
+60.45,
+"smd",
+"F.Cu",
+1.325
+],
+[
+124.2,
+88.4,
+"thru_hole",
+"F.Cu",
+0.82
+],
+[
+81.7,
+53.0,
+"thru_hole",
+"F.Cu",
+0.82
+],
+[
+108.15,
+25.462,
+"smd",
+"F.Cu",
+0.6
+],
+[
+108.85,
+25.462,
+"smd",
+"F.Cu",
+0.6
+],
+[
+108.15,
+25.462,
+"smd",
+"F.Cu",
+0.7
+],
+[
+108.85,
+25.462,
+"smd",
+"F.Cu",
+0.7
+],
+[
+109.9,
+84.0,
+"thru_hole",
+"F.Cu",
+0.62
+],
+[
+107.4,
+70.255,
+"smd",
+"F.Cu",
+0.62
+],
+[
+107.4,
+71.215,
+"smd",
+"F.Cu",
+0.62
+],
+[
+75.3,
+20.1,
+"thru_hole",
+"F.Cu",
+0.82
+],
+[
+146.6,
+45.2,
+"thru_hole",
+"F.Cu",
+0.82
+],
+[
+100.9,
+54.5,
+"thru_hole",
+"F.Cu",
+0.82
+],
+[
+82.9,
+88.3,
+"thru_hole",
+"F.Cu",
+0.82
+],
+[
+145.414,
+64.756,
+"smd",
+"F.Cu",
+0.64
+],
+[
+145.414,
+65.776,
+"smd",
+"F.Cu",
+0.64
+],
+[
+91.8,
+58.0,
+"thru_hole",
+"F.Cu",
+0.82
+],
+[
+83.066,
+19.661,
+"smd",
+"F.Cu",
+0.95
+],
+[
+83.066,
+21.211,
+"smd",
+"F.Cu",
+0.95
+],
+[
+76.4,
+92.8,
+"thru_hole",
+"F.Cu",
+0.82
+],
+[
+111.75,
+50.89,
+"smd",
+"F.Cu",
+0.64
+],
+[
+111.75,
+51.91,
+"smd",
+"F.Cu",
+0.64
+],
+[
+69.28,
+38.757,
+"smd",
+"F.Cu",
+0.64
+],
+[
+70.3,
+38.757,
+"smd",
+"F.Cu",
+0.64
+],
+[
+90.7,
+62.0,
+"thru_hole",
+"F.Cu",
+0.82
+],
+[
+102.968,
+61.335,
+"smd",
+"F.Cu",
+0.62
+],
+[
+102.007,
+61.335,
+"smd",
+"F.Cu",
+0.62
+],
+[
+150.6,
+40.025,
+"smd",
+"F.Cu",
+0.95
+],
+[
+150.6,
+41.575,
+"smd",
+"F.Cu",
+0.95
+],
+[
+134.1,
+72.6,
+"thru_hole",
+"F.Cu",
+0.62
+],
+[
+128.85,
+28.0,
+"smd",
+"F.Cu",
+0.6
+],
+[
+128.15,
+28.0,
+"smd",
+"F.Cu",
+0.6
+],
+[
+128.85,
+28.0,
+"smd",
+"F.Cu",
+0.7
+],
+[
+128.15,
+28.0,
+"smd",
+"F.Cu",
+0.7
+],
+[
+148.1,
+21.92,
+"smd",
+"F.Cu",
+0.62
+],
+[
+148.1,
+22.88,
+"smd",
+"F.Cu",
+0.62
+],
+[
+130.0,
+74.0,
+"thru_hole",
+"F.Cu",
+0.62
+],
+[
+75.5,
+80.4,
+"thru_hole",
+"F.Cu",
+0.82
+],
+[
+83.7,
+62.0,
+"thru_hole",
+"F.Cu",
+0.82
+],
+[
+134.7,
+84.3,
+"thru_hole",
+"F.Cu",
+0.82
+],
+[
+114.95,
+25.462,
+"smd",
+"F.Cu",
+0.6
+],
+[
+115.65,
+25.462,
+"smd",
+"F.Cu",
+0.6
+],
+[
+114.95,
+25.462,
+"smd",
+"F.Cu",
+0.7
+],
+[
+115.65,
+25.462,
+"smd",
+"F.Cu",
+0.7
+],
+[
+69.8,
+45.1,
+"thru_hole",
+"F.Cu",
+0.82
+],
+[
+125.82,
+90.7,
+"smd",
+"F.Cu",
+0.62
+],
+[
+126.78,
+90.7,
+"smd",
+"F.Cu",
+0.62
+],
+[
+107.5,
+75.8,
+"smd",
+"F.Cu",
+0.62
+],
+[
+107.5,
+74.84,
+"smd",
+"F.Cu",
+0.62
+],
+[
+93.225,
+46.3,
+"smd",
+"F.Cu",
+0.2
+],
+[
+123.18,
+95.54,
+"thru_hole",
+"F.Cu",
+1.7
+],
+[
+120.64,
+95.54,
+"thru_hole",
+"F.Cu",
+1.7
+],
+[
+118.1,
+95.54,
+"thru_hole",
+"F.Cu",
+1.7
+],
+[
+139.414,
+64.756,
+"smd",
+"F.Cu",
+0.64
+],
+[
+139.414,
+65.776,
+"smd",
+"F.Cu",
+0.64
+],
+[
+143.914,
+64.756,
+"smd",
+"F.Cu",
+0.64
+],
+[
+143.914,
+65.776,
+"smd",
+"F.Cu",
+0.64
+],
+[
+68.0,
+60.1,
+"thru_hole",
+"F.Cu",
+0.82
+],
+[
+118.007,
+64.035,
+"smd",
+"F.Cu",
+0.62
+],
+[
+118.968,
+64.035,
+"smd",
+"F.Cu",
+0.62
+],
+[
+120.4,
+71.2,
+"thru_hole",
+"F.Cu",
+0.62
+],
+[
+123.9,
+13.9,
+"thru_hole",
+"F.Cu",
+0.62
+],
+[
+122.4,
+38.11,
+"smd",
+"F.Cu",
+0.64
+],
+[
+122.4,
+37.09,
+"smd",
+"F.Cu",
+0.64
+],
+[
+95.05,
+28.0,
+"smd",
+"F.Cu",
+0.6
+],
+[
+94.35,
+28.0,
+"smd",
+"F.Cu",
+0.6
+],
+[
+95.05,
+28.0,
+"smd",
+"F.Cu",
+0.7
+],
+[
+94.35,
+28.0,
+"smd",
+"F.Cu",
+0.7
+],
+[
+77.1,
+15.9,
+"thru_hole",
+"F.Cu",
+0.82
+],
+[
+70.1,
+31.1,
+"thru_hole",
+"F.Cu",
+0.82
+],
+[
+145.514,
+83.176,
+"smd",
+"F.Cu",
+0.64
+],
+[
+145.514,
+82.156,
+"smd",
+"F.Cu",
+0.64
+],
+[
+124.3,
+33.5,
+"thru_hole",
+"F.Cu",
+0.82
+],
+[
+120.4,
+88.5,
+"thru_hole",
+"F.Cu",
+0.82
+],
+[
+113.225,
+55.0,
+"smd",
+"F.Cu",
+0.95
+],
+[
+114.775,
+55.0,
+"smd",
+"F.Cu",
+0.95
+],
+[
+115.85,
+28.0,
+"smd",
+"F.Cu",
+0.6
+],
+[
+115.15,
+28.0,
+"smd",
+"F.Cu",
+0.6
+],
+[
+115.85,
+28.0,
+"smd",
+"F.Cu",
+0.7
+],
+[
+115.15,
+28.0,
+"smd",
+"F.Cu",
+0.7
+],
+[
+122.75,
+25.462,
+"smd",
+"F.Cu",
+0.6
+],
+[
+123.45,
+25.462,
+"smd",
+"F.Cu",
+0.6
+],
+[
+122.75,
+25.462,
+"smd",
+"F.Cu",
+0.7
+],
+[
+123.45,
+25.462,
+"smd",
+"F.Cu",
+0.7
+],
+[
+141.8,
+46.55,
+"smd",
+"F.Cu",
+2.0
+],
+[
+141.8,
+44.25,
+"smd",
+"F.Cu",
+2.0
+],
+[
+135.5,
+44.25,
+"smd",
+"F.Cu",
+3.8
+],
+[
+141.8,
+41.95,
+"smd",
+"F.Cu",
+2.0
+],
+[
+131.5,
+27.65,
+"smd",
+"F.Cu",
+1.45
+],
+[
+131.5,
+25.75,
+"smd",
+"F.Cu",
+1.45
+],
+[
+90.7,
+59.5,
+"thru_hole",
+"F.Cu",
+0.82
+],
+[
+74.45,
+53.1,
+"thru_hole",
+"F.Cu",
+0.82
+],
+[
+135.3,
+87.6,
+"thru_hole",
+"F.Cu",
+0.62
+],
+[
+69.5,
+91.5,
+"smd",
+"F.Cu",
+1.0
+],
+[
+117.312,
+47.575,
+"smd",
+"F.Cu",
+0.64
+],
+[
+117.312,
+46.555,
+"smd",
+"F.Cu",
+0.64
+],
+[
+145.4,
+46.7,
+"thru_hole",
+"F.Cu",
+0.82
+],
+[
+147.75,
+75.62,
+"smd",
+"F.Cu",
+0.64
+],
+[
+147.75,
+76.64,
+"smd",
+"F.Cu",
+0.64
+],
+[
+68.0,
+90.1,
+"thru_hole",
+"F.Cu",
+0.82
+],
+[
+68.0,
+55.1,
+"thru_hole",
+"F.Cu",
+0.82
+],
+[
+148.1,
+29.91,
+"smd",
+"F.Cu",
+0.64
+],
+[
+148.1,
+28.89,
+"smd",
+"F.Cu",
+0.64
+],
+[
+110.3,
+55.28,
+"smd",
+"F.Cu",
+0.62
+],
+[
+110.3,
+54.32,
+"smd",
+"F.Cu",
+0.62
+],
+[
+109.7,
+64.1,
+"thru_hole",
+"F.Cu",
+0.62
+],
+[
+135.5,
+33.5,
+"thru_hole",
+"F.Cu",
+0.82
+],
+[
+70.4,
+60.675,
+"smd",
+"F.Cu",
+0.95
+],
+[
+70.4,
+59.125,
+"smd",
+"F.Cu",
+0.95
+],
+[
+125.85,
+28.0,
+"smd",
+"F.Cu",
+0.6
+],
+[
+125.15,
+28.0,
+"smd",
+"F.Cu",
+0.6
+],
+[
+125.85,
+28.0,
+"smd",
+"F.Cu",
+0.7
+],
+[
+125.15,
+28.0,
+"smd",
+"F.Cu",
+0.7
+],
+[
+143.7,
+40.4,
+"thru_hole",
+"F.Cu",
+0.82
+],
+[
+148.58,
+95.54,
+"thru_hole",
+"F.Cu",
+1.7
+],
+[
+146.04,
+95.54,
+"thru_hole",
+"F.Cu",
+1.7
+],
+[
+143.5,
+95.54,
+"thru_hole",
+"F.Cu",
+1.7
+],
+[
+140.96,
+95.54,
+"thru_hole",
+"F.Cu",
+1.7
+],
+[
+102.65,
+28.0,
+"smd",
+"F.Cu",
+0.6
+],
+[
+101.95,
+28.0,
+"smd",
+"F.Cu",
+0.6
+],
+[
+102.65,
+28.0,
+"smd",
+"F.Cu",
+0.7
+],
+[
+101.95,
+28.0,
+"smd",
+"F.Cu",
+0.7
+],
+[
+129.7,
+51.6,
+"thru_hole",
+"F.Cu",
+0.82
+],
+[
+139.8,
+43.3,
+"thru_hole",
+"F.Cu",
+0.82
+],
+[
+143.914,
+83.176,
+"smd",
+"F.Cu",
+0.64
+],
+[
+143.914,
+82.156,
+"smd",
+"F.Cu",
+0.64
+],
+[
+133.8,
+36.0,
+"thru_hole",
+"F.Cu",
+0.82
+],
+[
+78.4,
+88.5,
+"thru_hole",
+"F.Cu",
+0.82
+],
+[
+140.858,
+21.8,
+"smd",
+"F.Cu",
+0.95
+],
+[
+142.433,
+21.8,
+"smd",
+"F.Cu",
+0.95
+],
+[
+94.1,
+60.2,
+"thru_hole",
+"F.Cu",
+0.82
+],
+[
+122.2,
+31.4,
+"thru_hole",
+"F.Cu",
+0.82
+],
+[
+76.3,
+42.55,
+"thru_hole",
+"F.Cu",
+0.82
+],
+[
+98.05,
+25.4,
+"smd",
+"F.Cu",
+0.6
+],
+[
+98.75,
+25.4,
+"smd",
+"F.Cu",
+0.6
+],
+[
+98.05,
+25.4,
+"smd",
+"F.Cu",
+0.7
+],
+[
+98.75,
+25.4,
+"smd",
+"F.Cu",
+0.7
+],
+[
+73.59,
+62.9,
+"smd",
+"F.Cu",
+0.64
+],
+[
+74.61,
+62.9,
+"smd",
+"F.Cu",
+0.64
+],
+[
+70.7,
+79.75,
+"smd",
+"F.Cu",
+1.5
+],
+[
+70.7,
+86.25,
+"smd",
+"F.Cu",
+1.5
+],
+[
+72.9,
+65.1,
+"thru_hole",
+"F.Cu",
+0.82
+],
+[
+109.0,
+75.65,
+"smd",
+"F.Cu",
+1.4
+],
+[
+111.2,
+75.65,
+"smd",
+"F.Cu",
+1.4
+],
+[
+111.2,
+73.95,
+"smd",
+"F.Cu",
+1.4
+],
+[
+109.0,
+73.95,
+"smd",
+"F.Cu",
+1.4
+],
+[
+101.45,
+25.462,
+"smd",
+"F.Cu",
+0.6
+],
+[
+102.15,
+25.462,
+"smd",
+"F.Cu",
+0.6
+],
+[
+101.45,
+25.462,
+"smd",
+"F.Cu",
+0.7
+],
+[
+102.15,
+25.462,
+"smd",
+"F.Cu",
+0.7
+],
+[
+127.375,
+74.771,
+"smd",
+"B.Cu",
+0.95
+],
+[
+129.025,
+74.771,
+"smd",
+"B.Cu",
+0.95
+],
+[
+127.375,
+79.1,
+"smd",
+"B.Cu",
+0.95
+],
+[
+129.025,
+79.1,
+"smd",
+"B.Cu",
+0.95
+],
+[
+127.375,
+70.443,
+"smd",
+"B.Cu",
+0.95
+],
+[
+129.025,
+70.443,
+"smd",
+"B.Cu",
+0.95
+],
+[
+127.375,
+77.657,
+"smd",
+"B.Cu",
+0.95
+],
+[
+129.025,
+77.657,
+"smd",
+"B.Cu",
+0.95
+],
+[
+127.375,
+69.0,
+"smd",
+"B.Cu",
+0.95
+],
+[
+129.025,
+69.0,
+"smd",
+"B.Cu",
+0.95
+],
+[
+127.375,
+76.214,
+"smd",
+"B.Cu",
+0.95
+],
+[
+129.025,
+76.214,
+"smd",
+"B.Cu",
+0.95
+],
+[
+127.375,
+73.329,
+"smd",
+"B.Cu",
+0.95
+],
+[
+129.025,
+73.329,
+"smd",
+"B.Cu",
+0.95
+],
+[
+127.375,
+71.886,
+"smd",
+"B.Cu",
+0.95
+],
+[
+129.025,
+71.886,
+"smd",
+"B.Cu",
+0.95
+]
+],
+"thickness": 1.561
+}

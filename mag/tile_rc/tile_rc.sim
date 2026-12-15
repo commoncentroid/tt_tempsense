@@ -1,0 +1,1622 @@
+| units: 500000 tech: sky130A format: MIT
+x tsense_analog_0.vg2 tsense_analog_0.ictat_o tsense_analog_0.sMoc tsense_analog_0.vdda s=23200,916 d=23200,916 l=800 w=400 x=63288 y=32865 sky130_fd_pr__pfet_01v8_lvt
+x a_55688_1778# tsense_analog_0.R2_6 tsense_analog_0.R2_7 VGND s=246240,2004 d=246240,2004 l=19568 w=0 x=55688 y=1778 sky130_fd_pr__res_xhigh_po_2p85
+x tsense_analog_0.m_vcm tsense_analog_0.m_o1 tsense_analog_0.m_tc VGND s=46400,1716 d=46400,1716 l=200 w=800 x=20656 y=28230 sky130_fd_pr__nfet_01v8_lvt
+x tsense_analog_0.m_bsb tsense_analog_0.m_nn tsense_analog_0.m_d VGND s=11600,516 d=11600,516 l=100 w=200 x=25558 y=28030 sky130_fd_pr__nfet_01v8_lvt
+x a_62130_1778# tsense_analog_0.sM3 tsense_analog_0.vdda VGND s=59616,1140 d=59616,1140 l=19968 w=0 x=62130 y=1778 sky130_fd_pr__res_xhigh_po_0p69
+x tsense_analog_0.chopb tsense_analog_0.f tsense_analog_0.A2_g2 VGND s=11600,516 d=11600,516 l=100 w=200 x=40564 y=28830 sky130_fd_pr__nfet_01v8_lvt
+x tsense_analog_0.vdda VGND VGND VGND d=87000,3058 l=1600 w=3000 x=46160 y=35324 sky130_fd_pr__nfet_01v8
+x tsense_analog_0.vg tsense_analog_0.vg tsense_analog_0.sMd1 tsense_analog_0.vdda s=46400,1716 d=46400,1716 l=800 w=800 x=53032 y=32211 sky130_fd_pr__pfet_01v8_lvt
+x VGND VGND VGND VGND d=23200,916 l=800 w=400 x=26662 y=27830 sky130_fd_pr__nfet_01v8_lvt
+x tsense_analog_0.vg2 tsense_analog_0.f tsense_analog_0.sM4 tsense_analog_0.vdda s=23200,916 d=23200,916 l=800 w=400 x=63288 y=32211 sky130_fd_pr__pfet_01v8_lvt
+x tsense_analog_0.z tsense_analog_0.x VGND VGND s=11600,516 d=11600,516 l=400 w=200 x=46482 y=27794 sky130_fd_pr__nfet_01v8
+x VGND VGND VGND s=462400,2720 l=0 w=0 x=42997 y=6485 sky130_fd_pr__pnp_05v5_W3p40L3p40
+x tsense_analog_0.chopb tsense_analog_0.m_nn tsense_analog_0.m_db VGND s=11600,516 d=11600,516 l=100 w=200 x=26386 y=28030 sky130_fd_pr__nfet_01v8_lvt
+x VGND tsense_analog_0.c VGND s=462400,2720 l=0 w=0 x=42997 y=2621 sky130_fd_pr__pnp_05v5_W3p40L3p40
+x tsense_analog_0.vdda VGND VGND VGND d=174000,6116 l=1600 w=3000 x=58002 y=38610 sky130_fd_pr__nfet_01v8
+x tsense_analog_0.vg tsense_analog_0.m_sTi0 tsense_analog_0.m_ti tsense_analog_0.vdda s=23200,858 d=23200,858 l=800 w=800 x=35018 y=33265 sky130_fd_pr__pfet_01v8_lvt
+x tsense_analog_0.m_vbn tsense_analog_0.m_tc tsense_analog_0.m_sTc0 VGND s=23200,858 d=23200,858 l=800 w=800 x=23500 y=28230 sky130_fd_pr__nfet_01v8_lvt
+x a_48580_1778# tsense_analog_0.m_sTi0 tsense_analog_0.vdda VGND s=59616,1140 d=59616,1140 l=2468 w=0 x=48580 y=1778 sky130_fd_pr__res_xhigh_po_0p69
+x tsense_analog_0.m_vcm tsense_analog_0.m_xi tsense_analog_0.m_ti tsense_analog_0.m_ti s=116000,4116 d=58000,2058 l=200 w=2000 x=18290 y=32211 sky130_fd_pr__pfet_01v8_lvt
+x a_64236_1778# tsense_analog_0.m_sbn VGND VGND s=59616,1140 d=59616,1140 l=19968 w=0 x=64236 y=1778 sky130_fd_pr__res_xhigh_po_0p69
+x VGND VGND VGND s=462400,2720 l=0 w=0 x=40421 y=6485 sky130_fd_pr__pnp_05v5_W3p40L3p40
+x VGND VGND VGND s=462400,2720 l=0 w=0 x=40421 y=2621 sky130_fd_pr__pnp_05v5_W3p40L3p40
+x a_61896_1778# tsense_analog_0.sM2 tsense_analog_0.vdda VGND s=59616,1140 d=59616,1140 l=19968 w=0 x=61896 y=1778 sky130_fd_pr__res_xhigh_po_0p69
+x tsense_analog_0.m_vcm tsense_analog_0.m_o1 tsense_analog_0.m_tc VGND s=46400,1716 d=46400,1716 l=200 w=800 x=21032 y=27194 sky130_fd_pr__nfet_01v8_lvt
+x tsense_analog_0.m_xi tsense_analog_0.m_vint VGND VGND s=46400,1716 d=46400,1716 l=400 w=800 x=31366 y=27194 sky130_fd_pr__nfet_01v8_lvt
+x tsense_analog_0.vdda VGND VGND VGND d=87000,3058 l=1600 w=3000 x=61318 y=38610 sky130_fd_pr__nfet_01v8
+x tsense_analog_0.vdda VGND VGND VGND d=87000,3058 l=1600 w=3000 x=47818 y=38610 sky130_fd_pr__nfet_01v8
+x tsense_analog_0.vg tsense_analog_0.m_sTi0 tsense_analog_0.m_ti tsense_analog_0.vdda s=23200,858 d=46400,1716 l=800 w=800 x=36734 y=33265 sky130_fd_pr__pfet_01v8_lvt
+x tsense_analog_0.m_vcm tsense_analog_0.m_xb tsense_analog_0.m_tb tsense_analog_0.m_tb s=116000,4116 d=58000,2058 l=200 w=2000 x=22590 y=32211 sky130_fd_pr__pfet_01v8_lvt
+x VGND tsense_analog_0.c VGND s=462400,2720 l=0 w=0 x=41709 y=5197 sky130_fd_pr__pnp_05v5_W3p40L3p40
+x tsense_analog_0.vdda VGND VGND VGND d=87000,3058 l=1600 w=3000 x=24252 y=38610 sky130_fd_pr__nfet_01v8
+x a_57020_1778# tsense_analog_0.R2_8 tsense_analog_0.R2_9 VGND s=246240,2004 d=246240,2004 l=19568 w=0 x=57020 y=1778 sky130_fd_pr__res_xhigh_po_2p85
+x VGND VGND VGND s=462400,2720 l=0 w=0 x=41709 y=1333 sky130_fd_pr__pnp_05v5_W3p40L3p40
+x tsense_analog_0.vdda VGND VGND VGND d=174000,6116 l=1600 w=3000 x=58002 y=35324 sky130_fd_pr__nfet_01v8
+x tsense_analog_0.vg tsense_analog_0.m_tb tsense_analog_0.m_sTb1 tsense_analog_0.vdda s=23200,858 d=23200,858 l=800 w=800 x=46526 y=33265 sky130_fd_pr__pfet_01v8_lvt
+x tsense_analog_0.m_tb tsense_analog_0.m_tb tsense_analog_0.m_tb tsense_analog_0.m_tb d=58000,2058 l=200 w=2000 x=22214 y=32211 sky130_fd_pr__pfet_01v8_lvt
+x a_51026_1778# tsense_analog_0.f tsense_analog_0.R2_1 VGND s=246240,2004 d=246240,2004 l=19568 w=0 x=51026 y=1778 sky130_fd_pr__res_xhigh_po_2p85
+x tsense_analog_0.chopb tsense_analog_0.A2_ng tsense_analog_0.A2_d1 VGND s=11600,516 d=11600,516 l=100 w=200 x=40840 y=27194 sky130_fd_pr__nfet_01v8_lvt
+x tsense_analog_0.A2_ng tsense_analog_0.A2_d2 VGND VGND s=46400,1716 d=46400,1716 l=400 w=800 x=41968 y=27194 sky130_fd_pr__nfet_01v8_lvt
+x tsense_analog_0.vg tsense_analog_0.m_ti tsense_analog_0.m_sTi0 tsense_analog_0.vdda s=46400,1716 d=23200,858 l=800 w=800 x=34160 y=33265 sky130_fd_pr__pfet_01v8_lvt
+x tsense_analog_0.vg tsense_analog_0.m_tb tsense_analog_0.m_sTb1 tsense_analog_0.vdda s=46400,1716 d=23200,858 l=800 w=800 x=44810 y=32211 sky130_fd_pr__pfet_01v8_lvt
+x tsense_analog_0.vg tsense_analog_0.m_vbn tsense_analog_0.m_sMbp0 tsense_analog_0.vdda s=46400,1716 d=46400,1716 l=800 w=800 x=54984 y=33265 sky130_fd_pr__pfet_01v8_lvt
+x tsense_analog_0.z tsense_analog_0.x VGND VGND s=11600,516 d=11600,516 l=400 w=200 x=47058 y=27194 sky130_fd_pr__nfet_01v8
+x tsense_analog_0.vg tsense_analog_0.m_ti tsense_analog_0.m_sTi1 tsense_analog_0.vdda s=23200,858 d=23200,858 l=800 w=800 x=39426 y=32211 sky130_fd_pr__pfet_01v8_lvt
+x VGND tsense_analog_0.c VGND s=462400,2720 l=0 w=0 x=41709 y=3909 sky130_fd_pr__pnp_05v5_W3p40L3p40
+x a_49282_1778# tsense_analog_0.m_sTb1 tsense_analog_0.vdda VGND s=59616,1140 d=59616,1140 l=2468 w=0 x=49282 y=1778 sky130_fd_pr__res_xhigh_po_0p69
+x tsense_analog_0.A2_ng tsense_analog_0.A2_d1 VGND VGND s=46400,1716 d=46400,1716 l=400 w=800 x=42544 y=27194 sky130_fd_pr__nfet_01v8_lvt
+x tsense_analog_0.vdda VGND VGND VGND d=87000,3058 l=1600 w=3000 x=47818 y=35324 sky130_fd_pr__nfet_01v8
+x tsense_analog_0.vdda VGND VGND VGND d=87000,3058 l=1600 w=3000 x=61318 y=35324 sky130_fd_pr__nfet_01v8
+x chop tsense_analog_0.b tsense_analog_0.A1_g1 VGND s=11600,516 d=11600,516 l=100 w=200 x=35622 y=28830 sky130_fd_pr__nfet_01v8_lvt
+x tsense_analog_0.m_ti tsense_analog_0.m_ti tsense_analog_0.m_ti tsense_analog_0.m_ti d=58000,2058 l=200 w=2000 x=17914 y=32211 sky130_fd_pr__pfet_01v8_lvt
+x VGND VGND VGND VGND d=46400,1716 l=400 w=800 x=33094 y=27194 sky130_fd_pr__nfet_01v8_lvt
+x tsense_analog_0.vdda VGND VGND VGND d=174000,6116 l=1600 w=3000 x=26028 y=38610 sky130_fd_pr__nfet_01v8
+x tsense_analog_0.vg tsense_analog_0.A2_tail tsense_analog_0.A2_st tsense_analog_0.vdda s=46400,1716 d=46400,1716 l=1600 w=800 x=50056 y=33265 sky130_fd_pr__pfet_01v8_lvt
+x tsense_analog_0.m_o3 comp tsense_analog_0.vdda tsense_analog_0.vdda s=23200,916 d=23200,916 l=30 w=400 x=17862 y=27930 sky130_fd_pr__pfet_01v8
+x a_59018_1778# VGND tsense_analog_0.R2_11 VGND s=246240,2004 d=246240,2004 l=19568 w=0 x=59018 y=1778 sky130_fd_pr__res_xhigh_po_2p85
+x a_48346_1778# VGND VGND VGND s=59616,1140 l=2468 w=0 x=48346 y=1778 sky130_fd_pr__res_xhigh_po_0p69
+x VGND VGND VGND VGND d=46400,1716 l=400 w=800 x=43120 y=27194 sky130_fd_pr__nfet_01v8_lvt
+x a_62598_1778# tsense_analog_0.sM4 tsense_analog_0.vdda VGND s=59616,1140 d=59616,1140 l=19968 w=0 x=62598 y=1778 sky130_fd_pr__res_xhigh_po_0p69
+x tsense_analog_0.vdda VGND VGND VGND d=87000,3058 l=1600 w=3000 x=24252 y=35324 sky130_fd_pr__nfet_01v8
+x tsense_analog_0.chopb tsense_analog_0.vn1 tsense_analog_0.A1_d2 VGND s=11600,516 d=11600,516 l=100 w=200 x=36450 y=28830 sky130_fd_pr__nfet_01v8_lvt
+x tsense_analog_0.m_o2 tsense_analog_0.m_o3 tsense_analog_0.vdda tsense_analog_0.vdda s=23200,916 d=23200,916 l=100 w=400 x=18068 y=27966 sky130_fd_pr__pfet_01v8
+x tsense_analog_0.m_vint tsense_analog_0.m_o2 tsense_analog_0.m_tc VGND s=46400,1716 d=46400,1716 l=200 w=800 x=21032 y=28230 sky130_fd_pr__nfet_01v8_lvt
+x chop tsense_analog_0.a tsense_analog_0.A1_g2 VGND s=11600,516 d=11600,516 l=100 w=200 x=35898 y=27194 sky130_fd_pr__nfet_01v8_lvt
+x tsense_analog_0.vdda VGND VGND VGND d=87000,3058 l=1600 w=3000 x=56226 y=38610 sky130_fd_pr__nfet_01v8
+x tsense_analog_0.m_vcm tsense_analog_0.m_ti tsense_analog_0.m_xi tsense_analog_0.m_ti s=58000,2058 d=116000,4116 l=200 w=2000 x=20450 y=32211 sky130_fd_pr__pfet_01v8_lvt
+x tsense_analog_0.vg tsense_analog_0.m_sTb0 tsense_analog_0.m_tb tsense_analog_0.vdda s=23200,858 d=23200,858 l=800 w=800 x=42118 y=33265 sky130_fd_pr__pfet_01v8_lvt
+x tsense_analog_0.m_xi tsense_analog_0.m_xi VGND VGND s=46400,1716 d=46400,1716 l=400 w=800 x=31366 y=28230 sky130_fd_pr__nfet_01v8_lvt
+x tsense_analog_0.m_xi tsense_analog_0.m_xi VGND VGND s=46400,1716 d=46400,1716 l=400 w=800 x=31942 y=27194 sky130_fd_pr__nfet_01v8_lvt
+x tsense_analog_0.A2_g1 tsense_analog_0.A2_d1 tsense_analog_0.A2_tail tsense_analog_0.A2_tail s=116000,4116 d=116000,4116 l=400 w=2000 x=30784 y=32211 sky130_fd_pr__pfet_01v8_lvt
+x a_54356_1778# tsense_analog_0.R2_6 tsense_analog_0.R2_5 VGND s=246240,2004 d=246240,2004 l=19568 w=0 x=54356 y=1778 sky130_fd_pr__res_xhigh_po_2p85
+x a_64704_1778# VGND VGND VGND s=59616,1140 l=19968 w=0 x=64704 y=1778 sky130_fd_pr__res_xhigh_po_0p69
+x tsense_analog_0.A2_g2 tsense_analog_0.A2_d2 tsense_analog_0.A2_tail tsense_analog_0.A2_tail s=116000,4116 d=116000,4116 l=400 w=2000 x=31360 y=32211 sky130_fd_pr__pfet_01v8_lvt
+x tsense_analog_0.vg tsense_analog_0.m_sTi0 tsense_analog_0.m_ti tsense_analog_0.vdda s=23200,858 d=23200,858 l=800 w=800 x=35018 y=32211 sky130_fd_pr__pfet_01v8_lvt
+x tsense_analog_0.m_bsb tsense_analog_0.iptat_o tsense_analog_0.m_s VGND s=11600,516 d=11600,516 l=100 w=200 x=25558 y=27194 sky130_fd_pr__nfet_01v8_lvt
+x tsense_analog_0.ictat_o tsense_analog_0.m_da tsense_analog_0.m_sna VGND s=23200,916 d=23200,916 l=800 w=400 x=28614 y=27194 sky130_fd_pr__nfet_01v8_lvt
+x tsense_analog_0.m_vbn tsense_analog_0.m_sTc0 tsense_analog_0.m_tc VGND s=23200,858 d=23200,858 l=800 w=800 x=22642 y=27194 sky130_fd_pr__nfet_01v8_lvt
+x tsense_analog_0.vdda VGND VGND VGND d=174000,6116 l=1600 w=3000 x=26028 y=35324 sky130_fd_pr__nfet_01v8
+x tsense_analog_0.m_tb tsense_analog_0.m_tb tsense_analog_0.m_tb tsense_analog_0.m_tb d=58000,2058 l=200 w=2000 x=25384 y=32211 sky130_fd_pr__pfet_01v8_lvt
+x tsense_analog_0.vg tsense_analog_0.m_sTb0 tsense_analog_0.m_tb tsense_analog_0.vdda s=23200,858 d=46400,1716 l=800 w=800 x=43834 y=33265 sky130_fd_pr__pfet_01v8_lvt
+x chop tsense_analog_0.m_nn tsense_analog_0.m_da VGND s=11600,516 d=11600,516 l=100 w=200 x=26386 y=27194 sky130_fd_pr__nfet_01v8_lvt
+x a_61194_1778# tsense_analog_0.sMys tsense_analog_0.vdda VGND s=59616,1140 d=59616,1140 l=19968 w=0 x=61194 y=1778 sky130_fd_pr__res_xhigh_po_0p69
+x tsense_analog_0.A2_ng tsense_analog_0.A2_d1 VGND VGND s=46400,1716 d=46400,1716 l=400 w=800 x=41968 y=28230 sky130_fd_pr__nfet_01v8_lvt
+x VGND tsense_analog_0.x tsense_analog_0.vdda tsense_analog_0.vdda s=4872,284 d=4872,284 l=4000 w=84 x=48856 y=32211 sky130_fd_pr__pfet_01v8
+x tsense_analog_0.z tsense_analog_0.x VGND VGND s=11600,516 d=11600,516 l=400 w=200 x=47634 y=27194 sky130_fd_pr__nfet_01v8
+x VGND VGND VGND VGND d=46400,1716 l=200 w=800 x=20280 y=27194 sky130_fd_pr__nfet_01v8_lvt
+x tsense_analog_0.z tsense_analog_0.x VGND VGND s=11600,516 d=11600,516 l=400 w=200 x=47058 y=27794 sky130_fd_pr__nfet_01v8
+x tsense_analog_0.vdda VGND VGND VGND d=87000,3058 l=1600 w=3000 x=56226 y=35324 sky130_fd_pr__nfet_01v8
+x tsense_analog_0.vg tsense_analog_0.m_sTi1 tsense_analog_0.m_ti tsense_analog_0.vdda s=23200,858 d=23200,858 l=800 w=800 x=38568 y=33265 sky130_fd_pr__pfet_01v8_lvt
+x tsense_analog_0.vg tsense_analog_0.m_sTi0 tsense_analog_0.m_ti tsense_analog_0.vdda s=23200,858 d=46400,1716 l=800 w=800 x=36734 y=32211 sky130_fd_pr__pfet_01v8_lvt
+x tsense_analog_0.A2_ng tsense_analog_0.A2_d2 VGND VGND s=46400,1716 d=46400,1716 l=400 w=800 x=42544 y=28230 sky130_fd_pr__nfet_01v8_lvt
+x tsense_analog_0.m_tb tsense_analog_0.m_tb tsense_analog_0.m_tb tsense_analog_0.m_tb d=116000,4116 l=200 w=2000 x=25126 y=32211 sky130_fd_pr__pfet_01v8_lvt
+x tsense_analog_0.m_xb tsense_analog_0.m_d VGND VGND s=46400,1716 d=46400,1716 l=400 w=800 x=33670 y=27194 sky130_fd_pr__nfet_01v8_lvt
+x a_49048_1778# tsense_analog_0.m_sTb0 tsense_analog_0.vdda VGND s=59616,1140 d=59616,1140 l=2468 w=0 x=49048 y=1778 sky130_fd_pr__res_xhigh_po_0p69
+x tsense_analog_0.z tsense_analog_0.x VGND VGND s=11600,516 d=11600,516 l=400 w=200 x=48210 y=27194 sky130_fd_pr__nfet_01v8
+x tsense_analog_0.chopb tsense_analog_0.e3 tsense_analog_0.A2_g1 VGND s=11600,516 d=11600,516 l=100 w=200 x=40288 y=27194 sky130_fd_pr__nfet_01v8_lvt
+x tsense_analog_0.vdda VGND VGND VGND d=87000,3058 l=1600 w=3000 x=22594 y=38610 sky130_fd_pr__nfet_01v8
+x VGND VGND VGND VGND d=46400,1716 l=400 w=800 x=33094 y=28230 sky130_fd_pr__nfet_01v8_lvt
+x tsense_analog_0.m_s tsense_analog_0.m_vint tsense_analog_0.m_ti tsense_analog_0.m_ti s=116000,4116 d=58000,2058 l=200 w=2000 x=19558 y=32211 sky130_fd_pr__pfet_01v8_lvt
+x tsense_analog_0.vg tsense_analog_0.m_tb tsense_analog_0.m_sTb0 tsense_analog_0.vdda s=46400,1716 d=23200,858 l=800 w=800 x=41260 y=33265 sky130_fd_pr__pfet_01v8_lvt
+x a_63300_1778# tsense_analog_0.A2_st tsense_analog_0.vdda VGND s=59616,1140 d=59616,1140 l=19968 w=0 x=63300 y=1778 sky130_fd_pr__res_xhigh_po_0p69
+x a_57686_1778# tsense_analog_0.R2_10 tsense_analog_0.R2_9 VGND s=246240,2004 d=246240,2004 l=19568 w=0 x=57686 y=1778 sky130_fd_pr__res_xhigh_po_2p85
+x VGND VGND VGND VGND d=46400,1716 l=400 w=800 x=43120 y=28230 sky130_fd_pr__nfet_01v8_lvt
+x tsense_analog_0.vg tsense_analog_0.m_tb tsense_analog_0.m_sTb1 tsense_analog_0.vdda s=23200,858 d=23200,858 l=800 w=800 x=46526 y=32211 sky130_fd_pr__pfet_01v8_lvt
+x VGND VGND VGND s=462400,2720 l=0 w=0 x=45573 y=6485 sky130_fd_pr__pnp_05v5_W3p40L3p40
+x a_60960_1778# tsense_analog_0.sMd1 tsense_analog_0.vdda VGND s=59616,1140 d=59616,1140 l=19968 w=0 x=60960 y=1778 sky130_fd_pr__res_xhigh_po_0p69
+x VGND VGND VGND s=462400,2720 l=0 w=0 x=44285 y=6485 sky130_fd_pr__pnp_05v5_W3p40L3p40
+x VGND tsense_analog_0.c VGND s=462400,2720 l=0 w=0 x=42997 y=5197 sky130_fd_pr__pnp_05v5_W3p40L3p40
+x VGND VGND VGND s=462400,2720 l=0 w=0 x=45573 y=2621 sky130_fd_pr__pnp_05v5_W3p40L3p40
+x tsense_analog_0.vdda VGND VGND VGND d=87000,3058 l=1600 w=3000 x=32660 y=38610 sky130_fd_pr__nfet_01v8
+x tsense_analog_0.vg tsense_analog_0.m_vcm tsense_analog_0.m_sMcm0 tsense_analog_0.vdda s=46400,1716 d=46400,1716 l=800 w=800 x=54984 y=32211 sky130_fd_pr__pfet_01v8_lvt
+x tsense_analog_0.m_xi tsense_analog_0.m_vint VGND VGND s=46400,1716 d=46400,1716 l=400 w=800 x=31942 y=28230 sky130_fd_pr__nfet_01v8_lvt
+x a_49750_1778# VGND VGND VGND s=59616,1140 l=2468 w=0 x=49750 y=1778 sky130_fd_pr__res_xhigh_po_0p69
+x a_47126_1778# tsense_analog_0.sd1 VGND VGND s=59616,1140 d=59616,1140 l=168 w=0 x=47126 y=1778 sky130_fd_pr__res_xhigh_po_0p69
+x tsense_analog_0.z tsense_analog_0.x VGND VGND s=11600,516 d=11600,516 l=400 w=200 x=48786 y=27194 sky130_fd_pr__nfet_01v8
+x VGND tsense_analog_0.c VGND s=462400,2720 l=0 w=0 x=44285 y=2621 sky130_fd_pr__pnp_05v5_W3p40L3p40
+x VGND VGND VGND s=462400,2720 l=0 w=0 x=42997 y=1333 sky130_fd_pr__pnp_05v5_W3p40L3p40
+x tsense_analog_0.vg tsense_analog_0.m_ti tsense_analog_0.m_sTi0 tsense_analog_0.vdda s=46400,1716 d=23200,858 l=800 w=800 x=34160 y=32211 sky130_fd_pr__pfet_01v8_lvt
+x a_48814_1778# tsense_analog_0.m_sTi1 tsense_analog_0.vdda VGND s=59616,1140 d=59616,1140 l=2468 w=0 x=48814 y=1778 sky130_fd_pr__res_xhigh_po_0p69
+x VGND VGND VGND s=462400,2720 l=0 w=0 x=40421 y=5197 sky130_fd_pr__pnp_05v5_W3p40L3p40
+x VGND VGND VGND s=462400,2720 l=0 w=0 x=40421 y=1333 sky130_fd_pr__pnp_05v5_W3p40L3p40
+x tsense_analog_0.m_d tsense_analog_0.m_d tsense_analog_0.m_tb tsense_analog_0.m_tb s=116000,4116 d=58000,2058 l=200 w=2000 x=23858 y=32211 sky130_fd_pr__pfet_01v8_lvt
+x tsense_analog_0.vn2 tsense_analog_0.sd2 tsense_analog_0.vg2 VGND s=46400,1658 d=92800,3316 l=400 w=1600 x=44154 y=27312 sky130_fd_pr__nfet_01v8_lvt
+x tsense_analog_0.vn2 tsense_analog_0.vg2 tsense_analog_0.sd2 VGND s=92800,3316 d=46400,1658 l=400 w=1600 x=43696 y=27312 sky130_fd_pr__nfet_01v8_lvt
+x VGND tsense_analog_0.a VGND s=462400,2720 l=0 w=0 x=42997 y=3909 sky130_fd_pr__pnp_05v5_W3p40L3p40
+x tsense_analog_0.vdda VGND VGND VGND d=87000,3058 l=1600 w=3000 x=22594 y=35324 sky130_fd_pr__nfet_01v8
+x tsense_analog_0.m_vbn tsense_analog_0.m_sTc0 tsense_analog_0.m_tc VGND s=23200,858 d=23200,858 l=800 w=800 x=22642 y=28230 sky130_fd_pr__nfet_01v8_lvt
+x tsense_analog_0.m_s tsense_analog_0.m_vint s=19842960,18124 l=4200 w=4200 x=23482 y=14900 sky130_fd_pr__cap_mim_m3_1
+x bs tsense_analog_0.m_bsb tsense_analog_0.vdda tsense_analog_0.vdda s=23200,916 d=23200,916 l=30 w=400 x=17656 y=27930 sky130_fd_pr__pfet_01v8
+x bs tsense_analog_0.m_nn tsense_analog_0.m_s VGND s=11600,516 d=11600,516 l=100 w=200 x=25834 y=28030 sky130_fd_pr__nfet_01v8_lvt
+x tsense_analog_0.vdda VGND VGND VGND d=87000,3058 l=1600 w=3000 x=54568 y=38610 sky130_fd_pr__nfet_01v8
+x tsense_analog_0.vg tsense_analog_0.m_sTb1 tsense_analog_0.m_tb tsense_analog_0.vdda s=23200,858 d=46400,1716 l=800 w=800 x=47384 y=33265 sky130_fd_pr__pfet_01v8_lvt
+x chop tsense_analog_0.A2_ng tsense_analog_0.A2_d2 VGND s=11600,516 d=11600,516 l=100 w=200 x=40840 y=28830 sky130_fd_pr__nfet_01v8_lvt
+x VGND tsense_analog_0.e3 VGND s=462400,2720 l=0 w=0 x=40421 y=3909 sky130_fd_pr__pnp_05v5_W3p40L3p40
+x tsense_analog_0.vdda VGND VGND VGND d=174000,6116 l=1600 w=3000 x=34436 y=38610 sky130_fd_pr__nfet_01v8
+x tsense_analog_0.A2_tail tsense_analog_0.A2_tail tsense_analog_0.A2_tail tsense_analog_0.A2_tail d=116000,4116 l=400 w=2000 x=30208 y=32211 sky130_fd_pr__pfet_01v8_lvt
+x tsense_analog_0.vg tsense_analog_0.m_sTb0 tsense_analog_0.m_tb tsense_analog_0.vdda s=23200,858 d=23200,858 l=800 w=800 x=42118 y=32211 sky130_fd_pr__pfet_01v8_lvt
+x tsense_analog_0.vg2 tsense_analog_0.f tsense_analog_0.sM4 tsense_analog_0.vdda s=23200,916 d=23200,916 l=800 w=400 x=62312 y=32865 sky130_fd_pr__pfet_01v8_lvt
+x chop tsense_analog_0.chopb VGND VGND s=11600,516 d=11600,516 l=30 w=200 x=20074 y=27981 sky130_fd_pr__nfet_01v8
+x VGND VGND VGND VGND d=46400,1716 l=200 w=800 x=20280 y=28230 sky130_fd_pr__nfet_01v8_lvt
+x tsense_analog_0.m_s tsense_analog_0.m_vint s=19842960,18124 l=4200 w=4200 x=23482 y=10380 sky130_fd_pr__cap_mim_m3_1
+x tsense_analog_0.vn2 VGND s=27612560,21324 l=5000 w=5000 x=29034 y=17300 sky130_fd_pr__cap_mim_m3_1
+x tsense_analog_0.z tsense_analog_0.x VGND VGND s=11600,516 d=11600,516 l=400 w=200 x=47634 y=27794 sky130_fd_pr__nfet_01v8
+x tsense_analog_0.vdda VGND VGND VGND d=87000,3058 l=1600 w=3000 x=32660 y=35324 sky130_fd_pr__nfet_01v8
+x tsense_analog_0.vg tsense_analog_0.dm2 tsense_analog_0.sM2 tsense_analog_0.vdda s=23200,916 d=23200,916 l=800 w=400 x=58408 y=32865 sky130_fd_pr__pfet_01v8_lvt
+x tsense_analog_0.vg tsense_analog_0.m_ti tsense_analog_0.m_sTi0 tsense_analog_0.vdda s=23200,858 d=23200,858 l=800 w=800 x=35876 y=33265 sky130_fd_pr__pfet_01v8_lvt
+x tsense_analog_0.vg2 tsense_analog_0.ictat_o tsense_analog_0.sMoc tsense_analog_0.vdda s=23200,916 d=23200,916 l=800 w=400 x=62312 y=32211 sky130_fd_pr__pfet_01v8_lvt
+x tsense_analog_0.m_vbn tsense_analog_0.m_sTc0 tsense_analog_0.m_tc VGND s=23200,858 d=46400,1716 l=800 w=800 x=24358 y=27194 sky130_fd_pr__nfet_01v8_lvt
+x tsense_analog_0.m_xb tsense_analog_0.m_xb VGND VGND s=46400,1716 d=46400,1716 l=400 w=800 x=33670 y=28230 sky130_fd_pr__nfet_01v8_lvt
+x a_64002_1778# tsense_analog_0.m_snb VGND VGND s=59616,1140 d=59616,1140 l=19968 w=0 x=64002 y=1778 sky130_fd_pr__res_xhigh_po_0p69
+x a_53024_1778# tsense_analog_0.R2_4 tsense_analog_0.R2_3 VGND s=246240,2004 d=246240,2004 l=19568 w=0 x=53024 y=1778 sky130_fd_pr__res_xhigh_po_2p85
+x tsense_analog_0.z tsense_analog_0.x VGND VGND s=11600,516 d=11600,516 l=400 w=200 x=48210 y=27794 sky130_fd_pr__nfet_01v8
+x tsense_analog_0.vdda VGND VGND VGND d=87000,3058 l=1600 w=3000 x=44502 y=38610 sky130_fd_pr__nfet_01v8
+x tsense_analog_0.A1_tail tsense_analog_0.A1_tail tsense_analog_0.A1_tail tsense_analog_0.A1_tail d=116000,4116 l=400 w=2000 x=26256 y=32211 sky130_fd_pr__pfet_01v8_lvt
+x tsense_analog_0.vg tsense_analog_0.e3 tsense_analog_0.sM3 tsense_analog_0.vdda s=23200,916 d=23200,916 l=800 w=400 x=58408 y=32211 sky130_fd_pr__pfet_01v8_lvt
+x tsense_analog_0.m_vbn tsense_analog_0.m_vbn tsense_analog_0.m_sbn VGND s=46400,1716 d=46400,1716 l=800 w=800 x=45506 y=27194 sky130_fd_pr__nfet_01v8_lvt
+x a_61662_1778# tsense_analog_0.sM1 tsense_analog_0.vdda VGND s=59616,1140 d=59616,1140 l=19968 w=0 x=61662 y=1778 sky130_fd_pr__res_xhigh_po_0p69
+x tsense_analog_0.vg tsense_analog_0.m_sTb1 tsense_analog_0.m_tb tsense_analog_0.vdda s=23200,858 d=23200,858 l=800 w=800 x=45668 y=33265 sky130_fd_pr__pfet_01v8_lvt
+x tsense_analog_0.vg tsense_analog_0.m_sTb0 tsense_analog_0.m_tb tsense_analog_0.vdda s=23200,858 d=46400,1716 l=800 w=800 x=43834 y=32211 sky130_fd_pr__pfet_01v8_lvt
+x tsense_analog_0.m_o1 tsense_analog_0.m_o1 tsense_analog_0.vdda tsense_analog_0.vdda s=46400,1716 d=46400,1716 l=200 w=800 x=18550 y=27239 sky130_fd_pr__pfet_01v8_lvt
+x VGND VGND VGND VGND d=46400,1716 l=400 w=800 x=32518 y=27194 sky130_fd_pr__nfet_01v8_lvt
+x tsense_analog_0.m_s tsense_analog_0.m_vint s=19842960,18124 l=4200 w=4200 x=17930 y=14700 sky130_fd_pr__cap_mim_m3_1
+x tsense_analog_0.vdda VGND VGND VGND d=87000,3058 l=1600 w=3000 x=54568 y=35324 sky130_fd_pr__nfet_01v8
+x tsense_analog_0.chopb tsense_analog_0.b tsense_analog_0.A1_g2 VGND s=11600,516 d=11600,516 l=100 w=200 x=35898 y=28830 sky130_fd_pr__nfet_01v8_lvt
+x a_60726_1778# VGND VGND VGND s=59616,1140 l=19968 w=0 x=60726 y=1778 sky130_fd_pr__res_xhigh_po_0p69
+x chop tsense_analog_0.chopb tsense_analog_0.vdda tsense_analog_0.vdda s=23200,916 d=23200,916 l=30 w=400 x=18344 y=27930 sky130_fd_pr__pfet_01v8
+x tsense_analog_0.chopb tsense_analog_0.A1_ng tsense_analog_0.A1_d1 VGND s=11600,516 d=11600,516 l=100 w=200 x=36174 y=27194 sky130_fd_pr__nfet_01v8_lvt
+x a_49516_1778# tsense_analog_0.m_sTc0 VGND VGND s=59616,1140 d=59616,1140 l=2468 w=0 x=49516 y=1778 sky130_fd_pr__res_xhigh_po_0p69
+x tsense_analog_0.vdda VGND VGND VGND d=174000,6116 l=1600 w=3000 x=34436 y=35324 sky130_fd_pr__nfet_01v8
+x tsense_analog_0.vg tsense_analog_0.m_sTi1 tsense_analog_0.m_ti tsense_analog_0.vdda s=23200,858 d=23200,858 l=800 w=800 x=38568 y=32211 sky130_fd_pr__pfet_01v8_lvt
+x a_63768_1778# tsense_analog_0.m_sna VGND VGND s=59616,1140 d=59616,1140 l=19968 w=0 x=63768 y=1778 sky130_fd_pr__res_xhigh_po_0p69
+x tsense_analog_0.chopb tsense_analog_0.dm1 tsense_analog_0.a VGND s=11600,516 d=11600,516 l=100 w=200 x=44954 y=27194 sky130_fd_pr__nfet_01v8_lvt
+x tsense_analog_0.vdda VGND VGND VGND d=87000,3058 l=1600 w=3000 x=19278 y=38610 sky130_fd_pr__nfet_01v8
+x tsense_analog_0.m_s tsense_analog_0.m_vint s=19842960,18124 l=4200 w=4200 x=17930 y=10180 sky130_fd_pr__cap_mim_m3_1
+x tsense_analog_0.vg tsense_analog_0.dm1 tsense_analog_0.sM1 tsense_analog_0.vdda s=23200,916 d=23200,916 l=800 w=400 x=57432 y=32865 sky130_fd_pr__pfet_01v8_lvt
+x tsense_analog_0.vdda VGND VGND VGND d=87000,3058 l=1600 w=3000 x=49476 y=38610 sky130_fd_pr__nfet_01v8
+x tsense_analog_0.vg tsense_analog_0.m_tb tsense_analog_0.m_sTb0 tsense_analog_0.vdda s=46400,1716 d=23200,858 l=800 w=800 x=41260 y=32211 sky130_fd_pr__pfet_01v8_lvt
+x tsense_analog_0.vdda VGND VGND VGND d=87000,3058 l=1600 w=3000 x=44502 y=35324 sky130_fd_pr__nfet_01v8
+x tsense_analog_0.vdda VGND VGND VGND d=87000,3058 l=1600 w=3000 x=29344 y=38610 sky130_fd_pr__nfet_01v8
+x tsense_analog_0.m_vcm tsense_analog_0.m_xb tsense_analog_0.m_tb tsense_analog_0.m_tb s=116000,4116 d=58000,2058 l=200 w=2000 x=24492 y=32211 sky130_fd_pr__pfet_01v8_lvt
+x tsense_analog_0.vg tsense_analog_0.iptat_o tsense_analog_0.sMop tsense_analog_0.vdda s=23200,916 d=23200,916 l=800 w=400 x=57432 y=32211 sky130_fd_pr__pfet_01v8_lvt
+x a_56354_1778# tsense_analog_0.R2_8 tsense_analog_0.R2_7 VGND s=246240,2004 d=246240,2004 l=19568 w=0 x=56354 y=1778 sky130_fd_pr__res_xhigh_po_2p85
+x tsense_analog_0.m_d tsense_analog_0.m_tb tsense_analog_0.m_d tsense_analog_0.m_tb s=58000,2058 d=116000,4116 l=200 w=2000 x=24116 y=32211 sky130_fd_pr__pfet_01v8_lvt
+x tsense_analog_0.m_o1 tsense_analog_0.m_o2 tsense_analog_0.vdda tsense_analog_0.vdda s=46400,1716 d=46400,1716 l=200 w=800 x=18550 y=28293 sky130_fd_pr__pfet_01v8_lvt
+x VGND VGND VGND VGND d=46400,1716 l=400 w=800 x=36726 y=27194 sky130_fd_pr__nfet_01v8_lvt
+x tsense_analog_0.ictat_o tsense_analog_0.m_db tsense_analog_0.m_snb VGND s=23200,916 d=23200,916 l=800 w=400 x=28614 y=27830 sky130_fd_pr__nfet_01v8_lvt
+x VGND VGND VGND VGND d=23200,916 l=800 w=400 x=29590 y=27194 sky130_fd_pr__nfet_01v8_lvt
+x tsense_analog_0.m_vcm tsense_analog_0.m_ti tsense_analog_0.m_xi tsense_analog_0.m_ti s=58000,2058 d=116000,4116 l=200 w=2000 x=18548 y=32211 sky130_fd_pr__pfet_01v8_lvt
+x tsense_analog_0.A2_tail tsense_analog_0.A2_tail tsense_analog_0.A2_tail tsense_analog_0.A2_tail d=116000,4116 l=400 w=2000 x=33088 y=32211 sky130_fd_pr__pfet_01v8_lvt
+x tsense_analog_0.m_vbn tsense_analog_0.m_sTc0 tsense_analog_0.m_tc VGND s=23200,858 d=46400,1716 l=800 w=800 x=24358 y=28230 sky130_fd_pr__nfet_01v8_lvt
+x tsense_analog_0.m_xb tsense_analog_0.m_xb VGND VGND s=46400,1716 d=46400,1716 l=400 w=800 x=34246 y=27194 sky130_fd_pr__nfet_01v8_lvt
+x tsense_analog_0.vdda VGND VGND VGND d=87000,3058 l=1600 w=3000 x=39410 y=38610 sky130_fd_pr__nfet_01v8
+x tsense_analog_0.ictat_o tsense_analog_0.m_db tsense_analog_0.m_snb VGND s=23200,916 d=23200,916 l=800 w=400 x=27638 y=27194 sky130_fd_pr__nfet_01v8_lvt
+x tsense_analog_0.A1_ng tsense_analog_0.A1_d2 VGND VGND s=46400,1716 d=46400,1716 l=400 w=800 x=37302 y=27194 sky130_fd_pr__nfet_01v8_lvt
+x a_62364_1778# tsense_analog_0.sMop tsense_analog_0.vdda VGND s=59616,1140 d=59616,1140 l=19968 w=0 x=62364 y=1778 sky130_fd_pr__res_xhigh_po_0p69
+x a_51692_1778# tsense_analog_0.R2_2 tsense_analog_0.R2_1 VGND s=246240,2004 d=246240,2004 l=19568 w=0 x=51692 y=1778 sky130_fd_pr__res_xhigh_po_2p85
+x chop tsense_analog_0.f tsense_analog_0.A2_g1 VGND s=11600,516 d=11600,516 l=100 w=200 x=40288 y=28830 sky130_fd_pr__nfet_01v8_lvt
+x tsense_analog_0.vdda VGND VGND VGND d=87000,3058 l=1600 w=3000 x=59660 y=38610 sky130_fd_pr__nfet_01v8
+x tsense_analog_0.vdda VGND VGND VGND d=87000,3058 l=1600 w=3000 x=19278 y=35324 sky130_fd_pr__nfet_01v8
+x tsense_analog_0.A1_g1 tsense_analog_0.A1_d1 tsense_analog_0.A1_tail tsense_analog_0.A1_tail s=116000,4116 d=116000,4116 l=400 w=2000 x=26832 y=32211 sky130_fd_pr__pfet_01v8_lvt
+x a_47736_1778# tsense_analog_0.sd2 VGND VGND s=59616,1140 d=59616,1140 l=10368 w=0 x=47736 y=1778 sky130_fd_pr__res_xhigh_po_0p69
+x tsense_analog_0.m_s tsense_analog_0.m_ti tsense_analog_0.m_vint tsense_analog_0.m_ti s=58000,2058 d=116000,4116 l=200 w=2000 x=19816 y=32211 sky130_fd_pr__pfet_01v8_lvt
+x tsense_analog_0.m_vbn tsense_analog_0.m_tc tsense_analog_0.m_sTc0 VGND s=46400,1716 d=23200,858 l=800 w=800 x=21784 y=27194 sky130_fd_pr__nfet_01v8_lvt
+x a_61428_1778# tsense_analog_0.A1_st tsense_analog_0.vdda VGND s=59616,1140 d=59616,1140 l=19968 w=0 x=61428 y=1778 sky130_fd_pr__res_xhigh_po_0p69
+x tsense_analog_0.vdda VGND VGND VGND d=87000,3058 l=1600 w=3000 x=49476 y=35324 sky130_fd_pr__nfet_01v8
+x tsense_analog_0.m_ti tsense_analog_0.m_ti tsense_analog_0.m_ti tsense_analog_0.m_ti d=58000,2058 l=200 w=2000 x=21084 y=32211 sky130_fd_pr__pfet_01v8_lvt
+x tsense_analog_0.vg tsense_analog_0.m_tb tsense_analog_0.m_sTb0 tsense_analog_0.vdda s=23200,858 d=23200,858 l=800 w=800 x=42976 y=33265 sky130_fd_pr__pfet_01v8_lvt
+x tsense_analog_0.vg tsense_analog_0.m_sTb1 tsense_analog_0.m_tb tsense_analog_0.vdda s=23200,858 d=46400,1716 l=800 w=800 x=47384 y=32211 sky130_fd_pr__pfet_01v8_lvt
+x VGND VGND VGND VGND d=46400,1716 l=400 w=800 x=32518 y=28230 sky130_fd_pr__nfet_01v8_lvt
+x tsense_analog_0.A2_g2 tsense_analog_0.A2_d2 tsense_analog_0.A2_tail tsense_analog_0.A2_tail s=116000,4116 d=116000,4116 l=400 w=2000 x=31936 y=32211 sky130_fd_pr__pfet_01v8_lvt
+x tsense_analog_0.vdda VGND VGND VGND d=87000,3058 l=1600 w=3000 x=29344 y=35324 sky130_fd_pr__nfet_01v8
+x VGND VGND VGND VGND d=46400,1716 l=200 w=800 x=21408 y=27194 sky130_fd_pr__nfet_01v8_lvt
+x tsense_analog_0.A1_ng tsense_analog_0.A1_d1 VGND VGND s=46400,1716 d=46400,1716 l=400 w=800 x=37878 y=27194 sky130_fd_pr__nfet_01v8_lvt
+x tsense_analog_0.vdda tsense_analog_0.vdda tsense_analog_0.vdda tsense_analog_0.vdda d=23200,916 l=800 w=400 x=64264 y=32865 sky130_fd_pr__pfet_01v8_lvt
+x bs tsense_analog_0.iptat_o tsense_analog_0.m_d VGND s=11600,516 d=11600,516 l=100 w=200 x=25834 y=27194 sky130_fd_pr__nfet_01v8_lvt
+x a_59684_1778# VGND VGND VGND s=246240,2004 l=19568 w=0 x=59684 y=1778 sky130_fd_pr__res_xhigh_po_2p85
+x tsense_analog_0.m_vcm tsense_analog_0.m_tb tsense_analog_0.m_xb tsense_analog_0.m_tb s=58000,2058 d=116000,4116 l=200 w=2000 x=22848 y=32211 sky130_fd_pr__pfet_01v8_lvt
+x tsense_analog_0.A2_g1 tsense_analog_0.A2_d1 tsense_analog_0.A2_tail tsense_analog_0.A2_tail s=116000,4116 d=116000,4116 l=400 w=2000 x=32512 y=32211 sky130_fd_pr__pfet_01v8_lvt
+x tsense_analog_0.vg tsense_analog_0.m_ti tsense_analog_0.m_sTi0 tsense_analog_0.vdda s=23200,858 d=23200,858 l=800 w=800 x=35876 y=32211 sky130_fd_pr__pfet_01v8_lvt
+x chop tsense_analog_0.dm1 tsense_analog_0.b VGND s=11600,516 d=11600,516 l=100 w=200 x=44954 y=27794 sky130_fd_pr__nfet_01v8_lvt
+x tsense_analog_0.vdda VGND VGND VGND d=174000,6116 l=1600 w=3000 x=42844 y=38610 sky130_fd_pr__nfet_01v8
+x tsense_analog_0.vg tsense_analog_0.m_sTi1 tsense_analog_0.m_ti tsense_analog_0.vdda s=23200,858 d=46400,1716 l=800 w=800 x=40284 y=33265 sky130_fd_pr__pfet_01v8_lvt
+x VGND VGND VGND VGND d=46400,1716 l=400 w=800 x=38454 y=27194 sky130_fd_pr__nfet_01v8_lvt
+x VGND VGND VGND s=462400,2720 l=0 w=0 x=45573 y=5197 sky130_fd_pr__pnp_05v5_W3p40L3p40
+x tsense_analog_0.A1_g2 tsense_analog_0.A1_d2 tsense_analog_0.A1_tail tsense_analog_0.A1_tail s=116000,4116 d=116000,4116 l=400 w=2000 x=27984 y=32211 sky130_fd_pr__pfet_01v8_lvt
+x tsense_analog_0.m_o3 comp VGND VGND s=11600,516 d=11600,516 l=30 w=200 x=19592 y=27981 sky130_fd_pr__nfet_01v8
+x tsense_analog_0.vn2 VGND s=27612560,21324 l=5000 w=5000 x=29034 y=1340 sky130_fd_pr__cap_mim_m3_1
+x tsense_analog_0.vn2 VGND s=27612560,21324 l=5000 w=5000 x=29034 y=11980 sky130_fd_pr__cap_mim_m3_1
+x chop tsense_analog_0.vn2 tsense_analog_0.A2_d1 VGND s=11600,516 d=11600,516 l=100 w=200 x=41116 y=27194 sky130_fd_pr__nfet_01v8_lvt
+x VGND VGND VGND s=462400,2720 l=0 w=0 x=45573 y=1333 sky130_fd_pr__pnp_05v5_W3p40L3p40
+x tsense_analog_0.vdda VGND VGND VGND d=87000,3058 l=1600 w=3000 x=39410 y=35324 sky130_fd_pr__nfet_01v8
+x tsense_analog_0.vdda tsense_analog_0.vdda tsense_analog_0.vdda tsense_analog_0.vdda d=23200,916 l=800 w=400 x=64264 y=32211 sky130_fd_pr__pfet_01v8_lvt
+x VGND VGND VGND VGND d=23200,916 l=800 w=400 x=26662 y=27194 sky130_fd_pr__nfet_01v8_lvt
+x VGND tsense_analog_0.c VGND s=462400,2720 l=0 w=0 x=44285 y=5197 sky130_fd_pr__pnp_05v5_W3p40L3p40
+x tsense_analog_0.vdda VGND VGND VGND d=87000,3058 l=1600 w=3000 x=59660 y=35324 sky130_fd_pr__nfet_01v8
+x tsense_analog_0.vg tsense_analog_0.m_sTb1 tsense_analog_0.m_tb tsense_analog_0.vdda s=23200,858 d=23200,858 l=800 w=800 x=45668 y=32211 sky130_fd_pr__pfet_01v8_lvt
+x tsense_analog_0.m_d VGND s=18100560,17324 l=4000 w=4000 x=18030 y=1340 sky130_fd_pr__cap_mim_m3_1
+x VGND VGND VGND s=462400,2720 l=0 w=0 x=44285 y=1333 sky130_fd_pr__pnp_05v5_W3p40L3p40
+x tsense_analog_0.A1_g1 tsense_analog_0.A1_d1 tsense_analog_0.A1_tail tsense_analog_0.A1_tail s=116000,4116 d=116000,4116 l=400 w=2000 x=28560 y=32211 sky130_fd_pr__pfet_01v8_lvt
+x tsense_analog_0.vdda VGND VGND VGND d=87000,3058 l=1600 w=3000 x=52910 y=38610 sky130_fd_pr__nfet_01v8
+x tsense_analog_0.vg2 tsense_analog_0.vg2 tsense_analog_0.sMd2 tsense_analog_0.vdda s=46400,1716 d=46400,1716 l=800 w=800 x=54008 y=33265 sky130_fd_pr__pfet_01v8_lvt
+x chop tsense_analog_0.ictat_o tsense_analog_0.m_db VGND s=11600,516 d=11600,516 l=100 w=200 x=26110 y=28030 sky130_fd_pr__nfet_01v8_lvt
+x tsense_analog_0.vn1 VGND s=18100560,17324 l=4000 w=4000 x=35386 y=14300 sky130_fd_pr__cap_mim_m3_1
+x VGND VGND VGND VGND d=46400,1716 l=400 w=800 x=36726 y=28230 sky130_fd_pr__nfet_01v8_lvt
+x VGND tsense_analog_0.m_vcm VGND s=462400,2720 l=0 w=0 x=45573 y=3909 sky130_fd_pr__pnp_05v5_W3p40L3p40
+x tsense_analog_0.m_xb tsense_analog_0.m_d VGND VGND s=46400,1716 d=46400,1716 l=400 w=800 x=34246 y=28230 sky130_fd_pr__nfet_01v8_lvt
+x VGND VGND VGND VGND d=46400,1716 l=400 w=800 x=34822 y=27194 sky130_fd_pr__nfet_01v8_lvt
+x a_63066_1778# tsense_analog_0.sMd2 tsense_analog_0.vdda VGND s=59616,1140 d=59616,1140 l=19968 w=0 x=63066 y=1778 sky130_fd_pr__res_xhigh_po_0p69
+x chop tsense_analog_0.e3 tsense_analog_0.A2_g2 VGND s=11600,516 d=11600,516 l=100 w=200 x=40564 y=27194 sky130_fd_pr__nfet_01v8_lvt
+x VGND tsense_analog_0.c VGND s=462400,2720 l=0 w=0 x=44285 y=3909 sky130_fd_pr__pnp_05v5_W3p40L3p40
+x tsense_analog_0.vdda VGND VGND VGND d=87000,3058 l=1600 w=3000 x=41068 y=38610 sky130_fd_pr__nfet_01v8
+x tsense_analog_0.A1_ng tsense_analog_0.A1_d1 VGND VGND s=46400,1716 d=46400,1716 l=400 w=800 x=37302 y=28230 sky130_fd_pr__nfet_01v8_lvt
+x tsense_analog_0.m_s tsense_analog_0.m_vint s=19842960,18124 l=4200 w=4200 x=23482 y=5860 sky130_fd_pr__cap_mim_m3_1
+x VGND VGND VGND VGND d=46400,1716 l=400 w=800 x=41392 y=27194 sky130_fd_pr__nfet_01v8_lvt
+x tsense_analog_0.vdda VGND VGND VGND d=174000,6116 l=1600 w=3000 x=42844 y=35324 sky130_fd_pr__nfet_01v8
+x tsense_analog_0.m_s tsense_analog_0.m_ti tsense_analog_0.m_vint tsense_analog_0.m_ti s=58000,2058 d=116000,4116 l=200 w=2000 x=19182 y=32211 sky130_fd_pr__pfet_01v8_lvt
+x tsense_analog_0.vg tsense_analog_0.m_ti tsense_analog_0.m_sTi1 tsense_analog_0.vdda s=46400,1716 d=23200,858 l=800 w=800 x=37710 y=33265 sky130_fd_pr__pfet_01v8_lvt
+x tsense_analog_0.vdda VGND VGND VGND d=87000,3058 l=1600 w=3000 x=27686 y=38610 sky130_fd_pr__nfet_01v8
+x tsense_analog_0.vg tsense_analog_0.e3 tsense_analog_0.sM3 tsense_analog_0.vdda s=23200,916 d=23200,916 l=800 w=400 x=59384 y=32865 sky130_fd_pr__pfet_01v8_lvt
+x tsense_analog_0.vdda tsense_analog_0.vdda tsense_analog_0.vdda tsense_analog_0.vdda d=23200,916 l=800 w=400 x=61336 y=32865 sky130_fd_pr__pfet_01v8_lvt
+x tsense_analog_0.m_vbn tsense_analog_0.m_tc tsense_analog_0.m_sTc0 VGND s=46400,1716 d=23200,858 l=800 w=800 x=21784 y=28230 sky130_fd_pr__nfet_01v8_lvt
+x VGND VGND VGND VGND d=46400,1716 l=200 w=800 x=21408 y=28230 sky130_fd_pr__nfet_01v8_lvt
+x VGND VGND VGND s=462400,2720 l=0 w=0 x=41709 y=6485 sky130_fd_pr__pnp_05v5_W3p40L3p40
+x tsense_analog_0.vdda VGND VGND VGND d=87000,3058 l=1600 w=3000 x=31002 y=38610 sky130_fd_pr__nfet_01v8
+x tsense_analog_0.m_ti tsense_analog_0.m_ti tsense_analog_0.m_ti tsense_analog_0.m_ti d=116000,4116 l=200 w=2000 x=20826 y=32211 sky130_fd_pr__pfet_01v8_lvt
+x tsense_analog_0.A1_ng tsense_analog_0.A1_d2 VGND VGND s=46400,1716 d=46400,1716 l=400 w=800 x=37878 y=28230 sky130_fd_pr__nfet_01v8_lvt
+x a_55022_1778# tsense_analog_0.b tsense_analog_0.c VGND s=246240,2004 d=246240,2004 l=19568 w=0 x=55022 y=1778 sky130_fd_pr__res_xhigh_po_2p85
+x VGND tsense_analog_0.c VGND s=462400,2720 l=0 w=0 x=41709 y=2621 sky130_fd_pr__pnp_05v5_W3p40L3p40
+x tsense_analog_0.vdda VGND VGND VGND d=174000,6116 l=1600 w=3000 x=51252 y=38610 sky130_fd_pr__nfet_01v8
+x tsense_analog_0.vdda VGND VGND VGND d=87000,3058 l=1600 w=3000 x=52910 y=35324 sky130_fd_pr__nfet_01v8
+x tsense_analog_0.vg tsense_analog_0.dm2 tsense_analog_0.sM2 tsense_analog_0.vdda s=23200,916 d=23200,916 l=800 w=400 x=59384 y=32211 sky130_fd_pr__pfet_01v8_lvt
+x tsense_analog_0.vdda tsense_analog_0.vdda tsense_analog_0.vdda tsense_analog_0.vdda d=23200,916 l=800 w=400 x=61336 y=32211 sky130_fd_pr__pfet_01v8_lvt
+x chop tsense_analog_0.A1_ng tsense_analog_0.A1_d2 VGND s=11600,516 d=11600,516 l=100 w=200 x=36174 y=28830 sky130_fd_pr__nfet_01v8_lvt
+x a_62832_1778# tsense_analog_0.sMoc tsense_analog_0.vdda VGND s=59616,1140 d=59616,1140 l=19968 w=0 x=62832 y=1778 sky130_fd_pr__res_xhigh_po_0p69
+x tsense_analog_0.vdda VGND VGND VGND d=87000,3058 l=1600 w=3000 x=37752 y=38610 sky130_fd_pr__nfet_01v8
+x tsense_analog_0.vg tsense_analog_0.z tsense_analog_0.sMys tsense_analog_0.vdda s=46400,1716 d=46400,1716 l=800 w=800 x=53032 y=33265 sky130_fd_pr__pfet_01v8_lvt
+x VGND VGND VGND VGND d=46400,1716 l=400 w=800 x=30790 y=27194 sky130_fd_pr__nfet_01v8_lvt
+x tsense_analog_0.vdda VGND VGND VGND d=174000,6116 l=1600 w=3000 x=17620 y=38610 sky130_fd_pr__nfet_01v8
+x VGND VGND VGND VGND d=46400,1716 l=400 w=800 x=38454 y=28230 sky130_fd_pr__nfet_01v8_lvt
+x chop tsense_analog_0.dm2 tsense_analog_0.a VGND s=11600,516 d=11600,516 l=100 w=200 x=45230 y=27194 sky130_fd_pr__nfet_01v8_lvt
+x tsense_analog_0.vdda VGND VGND VGND d=87000,3058 l=1600 w=3000 x=41068 y=35324 sky130_fd_pr__nfet_01v8
+x tsense_analog_0.m_d tsense_analog_0.m_tb tsense_analog_0.m_d tsense_analog_0.m_tb s=58000,2058 d=116000,4116 l=200 w=2000 x=23482 y=32211 sky130_fd_pr__pfet_01v8_lvt
+x tsense_analog_0.m_s tsense_analog_0.m_vint s=19842960,18124 l=4200 w=4200 x=23482 y=1340 sky130_fd_pr__cap_mim_m3_1
+x a_65314_1778# VDPWR tsense_analog_0.vdda VGND s=495072,3156 d=495072,3156 l=178 w=0 x=65314 y=1778 sky130_fd_pr__res_xhigh_po_5p73
+x a_50360_1778# VGND VGND VGND s=246240,2004 l=19568 w=0 x=50360 y=1778 sky130_fd_pr__res_xhigh_po_2p85
+x tsense_analog_0.vdda VGND VGND VGND d=87000,3058 l=1600 w=3000 x=27686 y=35324 sky130_fd_pr__nfet_01v8
+x tsense_analog_0.vg tsense_analog_0.m_tb tsense_analog_0.m_sTb0 tsense_analog_0.vdda s=23200,858 d=23200,858 l=800 w=800 x=42976 y=32211 sky130_fd_pr__pfet_01v8_lvt
+x tsense_analog_0.vn2 VGND s=27612560,21324 l=5000 w=5000 x=29034 y=6660 sky130_fd_pr__cap_mim_m3_1
+x tsense_analog_0.vg tsense_analog_0.iptat_o tsense_analog_0.sMop tsense_analog_0.vdda s=23200,916 d=23200,916 l=800 w=400 x=60360 y=32865 sky130_fd_pr__pfet_01v8_lvt
+x tsense_analog_0.vdda VGND VGND VGND d=87000,3058 l=1600 w=3000 x=20936 y=38610 sky130_fd_pr__nfet_01v8
+x tsense_analog_0.m_vcm tsense_analog_0.m_tb tsense_analog_0.m_xb tsense_analog_0.m_tb s=58000,2058 d=116000,4116 l=200 w=2000 x=24750 y=32211 sky130_fd_pr__pfet_01v8_lvt
+x tsense_analog_0.vn1 VGND s=18100560,17324 l=4000 w=4000 x=35386 y=9980 sky130_fd_pr__cap_mim_m3_1
+x tsense_analog_0.m_s tsense_analog_0.m_vint s=19842960,18124 l=4200 w=4200 x=23482 y=19420 sky130_fd_pr__cap_mim_m3_1
+x tsense_analog_0.vn1 tsense_analog_0.vg tsense_analog_0.sd1 VGND s=92800,3316 d=46400,1658 l=400 w=1600 x=39030 y=27312 sky130_fd_pr__nfet_01v8_lvt
+x tsense_analog_0.m_d tsense_analog_0.m_d tsense_analog_0.m_tb tsense_analog_0.m_tb s=116000,4116 d=58000,2058 l=200 w=2000 x=23224 y=32211 sky130_fd_pr__pfet_01v8_lvt
+x tsense_analog_0.m_vint tsense_analog_0.m_o2 tsense_analog_0.m_tc VGND s=46400,1716 d=46400,1716 l=200 w=800 x=20656 y=27194 sky130_fd_pr__nfet_01v8_lvt
+x VGND VGND VGND VGND d=46400,1716 l=400 w=800 x=34822 y=28230 sky130_fd_pr__nfet_01v8_lvt
+x tsense_analog_0.vdda VGND VGND VGND d=87000,3058 l=1600 w=3000 x=31002 y=35324 sky130_fd_pr__nfet_01v8
+x tsense_analog_0.vdda tsense_analog_0.vdda tsense_analog_0.vdda tsense_analog_0.vdda d=23200,916 l=800 w=400 x=56456 y=32865 sky130_fd_pr__pfet_01v8_lvt
+x tsense_analog_0.vn1 VGND s=18100560,17324 l=4000 w=4000 x=35386 y=5660 sky130_fd_pr__cap_mim_m3_1
+x tsense_analog_0.z tsense_analog_0.z VGND VGND s=11600,516 d=11600,516 l=400 w=200 x=46482 y=27194 sky130_fd_pr__nfet_01v8
+x tsense_analog_0.vdda VGND VGND VGND d=87000,3058 l=1600 w=3000 x=37752 y=35324 sky130_fd_pr__nfet_01v8
+x tsense_analog_0.vdda VGND VGND VGND d=174000,6116 l=1600 w=3000 x=51252 y=35324 sky130_fd_pr__nfet_01v8
+x tsense_analog_0.m_ti tsense_analog_0.m_ti tsense_analog_0.m_ti tsense_analog_0.m_ti d=116000,4116 l=200 w=2000 x=17656 y=32211 sky130_fd_pr__pfet_01v8_lvt
+x tsense_analog_0.A1_g2 tsense_analog_0.A1_d2 tsense_analog_0.A1_tail tsense_analog_0.A1_tail s=116000,4116 d=116000,4116 l=400 w=2000 x=27408 y=32211 sky130_fd_pr__pfet_01v8_lvt
+x tsense_analog_0.vg tsense_analog_0.m_sTi1 tsense_analog_0.m_ti tsense_analog_0.vdda s=23200,858 d=46400,1716 l=800 w=800 x=40284 y=32211 sky130_fd_pr__pfet_01v8_lvt
+x tsense_analog_0.vg tsense_analog_0.dm1 tsense_analog_0.sM1 tsense_analog_0.vdda s=23200,916 d=23200,916 l=800 w=400 x=60360 y=32211 sky130_fd_pr__pfet_01v8_lvt
+x tsense_analog_0.vn1 VGND s=18100560,17324 l=4000 w=4000 x=35386 y=1340 sky130_fd_pr__cap_mim_m3_1
+x tsense_analog_0.m_s tsense_analog_0.m_vint s=19842960,18124 l=4200 w=4200 x=17930 y=5660 sky130_fd_pr__cap_mim_m3_1
+x tsense_analog_0.vn1 tsense_analog_0.sd1 tsense_analog_0.vg VGND s=46400,1658 d=92800,3316 l=400 w=1600 x=39488 y=27312 sky130_fd_pr__nfet_01v8_lvt
+x tsense_analog_0.vdda VGND VGND VGND d=87000,3058 l=1600 w=3000 x=36094 y=38610 sky130_fd_pr__nfet_01v8
+x tsense_analog_0.chopb tsense_analog_0.a tsense_analog_0.A1_g1 VGND s=11600,516 d=11600,516 l=100 w=200 x=35622 y=27194 sky130_fd_pr__nfet_01v8_lvt
+x a_58352_1778# tsense_analog_0.R2_10 tsense_analog_0.R2_11 VGND s=246240,2004 d=246240,2004 l=19568 w=0 x=58352 y=1778 sky130_fd_pr__res_xhigh_po_2p85
+x VGND VGND VGND VGND d=46400,1716 l=400 w=800 x=41392 y=28230 sky130_fd_pr__nfet_01v8_lvt
+x tsense_analog_0.vdda VGND VGND VGND d=174000,6116 l=1600 w=3000 x=17620 y=35324 sky130_fd_pr__nfet_01v8
+x tsense_analog_0.vdda tsense_analog_0.vdda tsense_analog_0.vdda tsense_analog_0.vdda d=23200,916 l=800 w=400 x=56456 y=32211 sky130_fd_pr__pfet_01v8_lvt
+x a_64470_1778# tsense_analog_0.m_sMbp0 tsense_analog_0.vdda VGND s=59616,1140 d=59616,1140 l=19968 w=0 x=64470 y=1778 sky130_fd_pr__res_xhigh_po_0p69
+x a_52358_1778# tsense_analog_0.R2_2 tsense_analog_0.R2_3 VGND s=246240,2004 d=246240,2004 l=19568 w=0 x=52358 y=1778 sky130_fd_pr__res_xhigh_po_2p85
+x tsense_analog_0.x tsense_analog_0.vg VGND VGND s=4872,284 d=4872,284 l=200 w=84 x=48886 y=27910 sky130_fd_pr__nfet_01v8
+x tsense_analog_0.m_vbn tsense_analog_0.m_tc tsense_analog_0.m_sTc0 VGND s=23200,858 d=23200,858 l=800 w=800 x=23500 y=27194 sky130_fd_pr__nfet_01v8_lvt
+x VGND VGND VGND VGND d=23200,916 l=800 w=400 x=29590 y=27830 sky130_fd_pr__nfet_01v8_lvt
+x tsense_analog_0.m_s tsense_analog_0.m_vint tsense_analog_0.m_ti tsense_analog_0.m_ti s=116000,4116 d=58000,2058 l=200 w=2000 x=18924 y=32211 sky130_fd_pr__pfet_01v8_lvt
+x bs tsense_analog_0.m_bsb VGND VGND s=11600,516 d=11600,516 l=30 w=200 x=19386 y=27981 sky130_fd_pr__nfet_01v8
+x chop tsense_analog_0.vn1 tsense_analog_0.A1_d1 VGND s=11600,516 d=11600,516 l=100 w=200 x=36450 y=27194 sky130_fd_pr__nfet_01v8_lvt
+x tsense_analog_0.m_vcm tsense_analog_0.m_xi tsense_analog_0.m_ti tsense_analog_0.m_ti s=116000,4116 d=58000,2058 l=200 w=2000 x=20192 y=32211 sky130_fd_pr__pfet_01v8_lvt
+x tsense_analog_0.ictat_o tsense_analog_0.m_da tsense_analog_0.m_sna VGND s=23200,916 d=23200,916 l=800 w=400 x=27638 y=27830 sky130_fd_pr__nfet_01v8_lvt
+x a_63534_1778# tsense_analog_0.m_sMcm0 tsense_analog_0.vdda VGND s=59616,1140 d=59616,1140 l=19968 w=0 x=63534 y=1778 sky130_fd_pr__res_xhigh_po_0p69
+x tsense_analog_0.vdda VGND VGND VGND d=87000,3058 l=1600 w=3000 x=46160 y=38610 sky130_fd_pr__nfet_01v8
+x tsense_analog_0.vg tsense_analog_0.A1_tail tsense_analog_0.A1_st tsense_analog_0.vdda s=46400,1716 d=46400,1716 l=800 w=800 x=54008 y=32211 sky130_fd_pr__pfet_01v8_lvt
+x a_53690_1778# tsense_analog_0.R2_4 tsense_analog_0.R2_5 VGND s=246240,2004 d=246240,2004 l=19568 w=0 x=53690 y=1778 sky130_fd_pr__res_xhigh_po_2p85
+x tsense_analog_0.vg tsense_analog_0.m_tb tsense_analog_0.m_sTb1 tsense_analog_0.vdda s=46400,1716 d=23200,858 l=800 w=800 x=44810 y=33265 sky130_fd_pr__pfet_01v8_lvt
+x tsense_analog_0.m_o2 tsense_analog_0.m_o3 VGND VGND s=11600,516 d=11600,516 l=100 w=200 x=19798 y=28012 sky130_fd_pr__nfet_01v8
+x tsense_analog_0.vdda VGND VGND VGND d=87000,3058 l=1600 w=3000 x=20936 y=35324 sky130_fd_pr__nfet_01v8
+x tsense_analog_0.m_tb tsense_analog_0.m_tb tsense_analog_0.m_tb tsense_analog_0.m_tb d=116000,4116 l=200 w=2000 x=21956 y=32211 sky130_fd_pr__pfet_01v8_lvt
+x tsense_analog_0.vg tsense_analog_0.m_ti tsense_analog_0.m_sTi1 tsense_analog_0.vdda s=23200,858 d=23200,858 l=800 w=800 x=39426 y=33265 sky130_fd_pr__pfet_01v8_lvt
+x VGND VGND VGND VGND d=46400,1716 l=400 w=800 x=30790 y=28230 sky130_fd_pr__nfet_01v8_lvt
+x tsense_analog_0.m_s tsense_analog_0.m_vint s=19842960,18124 l=4200 w=4200 x=17930 y=19220 sky130_fd_pr__cap_mim_m3_1
+x tsense_analog_0.chopb tsense_analog_0.ictat_o tsense_analog_0.m_da VGND s=11600,516 d=11600,516 l=100 w=200 x=26110 y=27194 sky130_fd_pr__nfet_01v8_lvt
+x tsense_analog_0.chopb tsense_analog_0.dm2 tsense_analog_0.b VGND s=11600,516 d=11600,516 l=100 w=200 x=45230 y=27794 sky130_fd_pr__nfet_01v8_lvt
+x tsense_analog_0.vg tsense_analog_0.m_ti tsense_analog_0.m_sTi1 tsense_analog_0.vdda s=46400,1716 d=23200,858 l=800 w=800 x=37710 y=32211 sky130_fd_pr__pfet_01v8_lvt
+x tsense_analog_0.chopb tsense_analog_0.vn2 tsense_analog_0.A2_d2 VGND s=11600,516 d=11600,516 l=100 w=200 x=41116 y=28830 sky130_fd_pr__nfet_01v8_lvt
+x tsense_analog_0.vdda VGND VGND VGND d=87000,3058 l=1600 w=3000 x=36094 y=35324 sky130_fd_pr__nfet_01v8
+x tsense_analog_0.A1_tail tsense_analog_0.A1_tail tsense_analog_0.A1_tail tsense_analog_0.A1_tail d=116000,4116 l=400 w=2000 x=29136 y=32211 sky130_fd_pr__pfet_01v8_lvt
+C w_714_2271# uio_oe[7] 2.8
+C tsense_analog_0.m_ti tsense_analog_0.m_tb 13.9
+C tsense_analog_0.m_ti tsense_analog_0.A1_tail 2.5
+C tsense_analog_0.m_ti tsense_analog_0.A2_tail 6.5
+C tsense_analog_0.m_ti tsense_analog_0.vdda 8.9
+C tsense_analog_0.m_ti tsense_analog_0.m_vcm 9.8
+C tsense_analog_0.m_ti tsense_analog_0.m_s 5.9
+C tsense_analog_0.m_ti tsense_analog_0.m_xi 8.5
+C tsense_analog_0.m_ti tsense_analog_0.m_vint 5.0
+C tsense_analog_0.m_ti tsense_analog_0.vg 11.3
+C tsense_analog_0.m_tb tsense_analog_0.A1_tail 3.1
+C tsense_analog_0.m_tb tsense_analog_0.A2_tail 9.6
+C tsense_analog_0.m_tb tsense_analog_0.vdda 5.5
+C tsense_analog_0.m_tb tsense_analog_0.m_vcm 21.4
+C tsense_analog_0.m_tb tsense_analog_0.m_d 11.6
+C tsense_analog_0.m_tb tsense_analog_0.m_xb 8.4
+C tsense_analog_0.m_tb tsense_analog_0.A1_g1 4.8
+C tsense_analog_0.m_tb tsense_analog_0.vg 10.3
+C tsense_analog_0.m_tb tsense_analog_0.m_sTb0 2.0
+C tsense_analog_0.m_tb tsense_analog_0.m_sTb1 2.0
+C tsense_analog_0.m_tb tsense_analog_0.m_vbn 2.9
+C tsense_analog_0.m_tb tsense_analog_0.e3 4.1
+C tsense_analog_0.A1_tail tsense_analog_0.A2_tail 2.8
+C tsense_analog_0.A1_tail tsense_analog_0.vdda 10.9
+C tsense_analog_0.A1_tail tsense_analog_0.m_vcm 14.4
+C tsense_analog_0.A1_tail tsense_analog_0.A1_g1 4.7
+C tsense_analog_0.A1_tail tsense_analog_0.A1_g2 4.7
+C tsense_analog_0.A1_tail tsense_analog_0.A1_d1 5.2
+C tsense_analog_0.A1_tail tsense_analog_0.A1_d2 5.0
+C tsense_analog_0.A2_tail tsense_analog_0.vdda 2.2
+C tsense_analog_0.A2_tail tsense_analog_0.A2_g1 4.7
+C tsense_analog_0.A2_tail tsense_analog_0.A2_g2 5.0
+C tsense_analog_0.A2_tail tsense_analog_0.A2_d1 5.1
+C tsense_analog_0.A2_tail tsense_analog_0.A2_d2 4.9
+C tsense_analog_0.A2_tail tsense_analog_0.vg 2.0
+C tsense_analog_0.vdda tsense_analog_0.m_s 3.2
+C tsense_analog_0.vdda tsense_analog_0.vg 88.6
+C tsense_analog_0.vdda tsense_analog_0.m_sTi0 3.8
+C tsense_analog_0.vdda tsense_analog_0.m_sTi1 2.7
+C tsense_analog_0.vdda tsense_analog_0.m_sTb0 2.3
+C tsense_analog_0.vdda tsense_analog_0.m_sTb1 3.3
+C tsense_analog_0.vdda tsense_analog_0.vg2 9.8
+C tsense_analog_0.vdda tsense_analog_0.z 3.9
+C tsense_analog_0.vdda tsense_analog_0.m_vbn 14.7
+C tsense_analog_0.vdda tsense_analog_0.m_sMcm0 2.5
+C tsense_analog_0.vdda tsense_analog_0.sMop 3.0
+C tsense_analog_0.vdda tsense_analog_0.f 2.5
+C tsense_analog_0.vdda tsense_analog_0.ictat_o 3.9
+C tsense_analog_0.vdda tsense_analog_0.m_o1 5.5
+C tsense_analog_0.vdda tsense_analog_0.m_o3 2.3
+C tsense_analog_0.vdda tsense_analog_0.chopb 14.6
+C tsense_analog_0.vdda tsense_analog_0.m_tc 2.8
+C tsense_analog_0.vdda tsense_analog_0.b 5.4
+C tsense_analog_0.vdda comp 2.0
+C tsense_analog_0.m_vcm tsense_analog_0.m_s 2.2
+C tsense_analog_0.m_vcm tsense_analog_0.m_xi 2.3
+C tsense_analog_0.m_vcm tsense_analog_0.m_vint 8.4
+C tsense_analog_0.m_vcm tsense_analog_0.m_d 5.1
+C tsense_analog_0.m_vcm tsense_analog_0.m_xb 2.6
+C tsense_analog_0.m_vcm tsense_analog_0.vg 2.1
+C tsense_analog_0.m_vcm tsense_analog_0.m_sTc0 12.0
+C tsense_analog_0.m_vcm tsense_analog_0.m_snb 3.5
+C tsense_analog_0.m_s tsense_analog_0.m_vint 397.9
+C tsense_analog_0.m_s tsense_analog_0.m_d 4.3
+C tsense_analog_0.m_xi tsense_analog_0.m_vint 12.8
+C tsense_analog_0.m_vint tsense_analog_0.m_d 4.7
+C tsense_analog_0.m_vint tsense_analog_0.m_xb 4.8
+C tsense_analog_0.m_vint tsense_analog_0.vn2 3.9
+C tsense_analog_0.m_d tsense_analog_0.m_xb 11.9
+C tsense_analog_0.m_d tsense_analog_0.m_vbn 2.9
+C tsense_analog_0.m_d tsense_analog_0.iptat_o 4.3
+C tsense_analog_0.m_d tsense_analog_0.ictat_o 6.7
+C tsense_analog_0.A1_g1 tsense_analog_0.A1_g2 2.5
+C tsense_analog_0.A1_g1 tsense_analog_0.m_vbn 4.9
+C tsense_analog_0.A1_g2 tsense_analog_0.A1_d2 3.0
+C tsense_analog_0.A1_g2 tsense_analog_0.m_vbn 4.8
+C tsense_analog_0.A1_g2 tsense_analog_0.ictat_o 3.7
+C tsense_analog_0.A1_d1 tsense_analog_0.A1_d2 6.4
+C tsense_analog_0.A1_d1 tsense_analog_0.ictat_o 5.5
+C tsense_analog_0.A1_d2 tsense_analog_0.A2_d1 3.6
+C tsense_analog_0.A2_g1 tsense_analog_0.A2_g2 7.2
+C tsense_analog_0.A2_g1 tsense_analog_0.m_sTi1 2.8
+C tsense_analog_0.A2_g1 tsense_analog_0.ictat_o 5.1
+C tsense_analog_0.A2_g2 tsense_analog_0.e3 2.6
+C tsense_analog_0.A2_d1 tsense_analog_0.A2_d2 7.8
+C tsense_analog_0.A2_d2 tsense_analog_0.vg 4.1
+C tsense_analog_0.vg tsense_analog_0.m_sTi0 4.9
+C tsense_analog_0.vg tsense_analog_0.m_sTi1 3.7
+C tsense_analog_0.vg tsense_analog_0.m_sTb0 6.1
+C tsense_analog_0.vg tsense_analog_0.m_sTb1 4.6
+C tsense_analog_0.vg tsense_analog_0.z 2.8
+C tsense_analog_0.vg tsense_analog_0.sMys 3.4
+C tsense_analog_0.vg tsense_analog_0.m_vbn 3.0
+C tsense_analog_0.vg tsense_analog_0.x 3.5
+C tsense_analog_0.vg tsense_analog_0.e3 7.1
+C tsense_analog_0.vg tsense_analog_0.iptat_o 3.7
+C tsense_analog_0.vg tsense_analog_0.ictat_o 6.2
+C tsense_analog_0.m_sTi0 tsense_analog_0.m_sTi1 8.6
+C tsense_analog_0.m_sTi1 tsense_analog_0.m_sTb0 4.5
+C tsense_analog_0.m_sTb0 tsense_analog_0.m_sTb1 5.4
+C tsense_analog_0.m_sTb0 tsense_analog_0.b 2.4
+C tsense_analog_0.m_sTb1 tsense_analog_0.m_sTc0 4.6
+C tsense_analog_0.vg2 tsense_analog_0.sMd2 2.8
+C tsense_analog_0.vg2 tsense_analog_0.m_sMbp0 4.1
+C tsense_analog_0.vg2 tsense_analog_0.dm1 6.6
+C tsense_analog_0.vg2 tsense_analog_0.ictat_o 5.5
+C tsense_analog_0.A2_st tsense_analog_0.m_sMcm0 4.3
+C tsense_analog_0.A2_st tsense_analog_0.e3 4.0
+C tsense_analog_0.A2_st tsense_analog_0.f 5.5
+C tsense_analog_0.A2_st tsense_analog_0.sMoc 4.6
+C tsense_analog_0.z tsense_analog_0.x 3.9
+C tsense_analog_0.sMys tsense_analog_0.A1_st 4.3
+C tsense_analog_0.sMys tsense_analog_0.sMop 4.4
+C tsense_analog_0.sMys tsense_analog_0.f 4.1
+C tsense_analog_0.sMd2 tsense_analog_0.sM4 4.1
+C tsense_analog_0.sMd2 tsense_analog_0.ictat_o 4.2
+C tsense_analog_0.m_vbn tsense_analog_0.e3 7.4
+C tsense_analog_0.m_vbn tsense_analog_0.iptat_o 10.4
+C tsense_analog_0.m_vbn tsense_analog_0.ictat_o 5.8
+C tsense_analog_0.m_vbn tsense_analog_0.m_tc 5.9
+C tsense_analog_0.m_vbn tsense_analog_0.m_sTc0 5.2
+C tsense_analog_0.m_vbn tsense_analog_0.vn1 2.2
+C tsense_analog_0.m_vbn tsense_analog_0.vn2 2.2
+C tsense_analog_0.sMd1 tsense_analog_0.A1_st 3.2
+C tsense_analog_0.sMd1 tsense_analog_0.sM1 3.3
+C tsense_analog_0.A1_st tsense_analog_0.m_sMcm0 3.1
+C tsense_analog_0.dm1 tsense_analog_0.dm2 7.5
+C tsense_analog_0.dm1 tsense_analog_0.iptat_o 9.1
+C tsense_analog_0.dm1 tsense_analog_0.f 8.0
+C tsense_analog_0.sM1 tsense_analog_0.sMop 4.2
+C tsense_analog_0.dm2 tsense_analog_0.ictat_o 4.0
+C tsense_analog_0.dm2 tsense_analog_0.m_sna 6.7
+C tsense_analog_0.sM2 tsense_analog_0.sM3 5.7
+C tsense_analog_0.sM4 tsense_analog_0.sMoc 5.7
+C tsense_analog_0.m_o2 chop 2.6
+C tsense_analog_0.m_bsb chop 4.2
+C tsense_analog_0.chopb tsense_analog_0.b 5.0
+C tsense_analog_0.chopb chop 10.1
+C tsense_analog_0.m_sTc0 tsense_analog_0.m_sna 2.2
+C tsense_analog_0.m_sTc0 tsense_analog_0.vn2 6.5
+C tsense_analog_0.m_sna tsense_analog_0.m_snb 4.3
+C tsense_analog_0.m_sna tsense_analog_0.vn2 6.2
+C tsense_analog_0.m_snb tsense_analog_0.m_sbn 2.2
+C tsense_analog_0.a tsense_analog_0.sd1 2.3
+C tsense_analog_0.a tsense_analog_0.c 12.1
+C tsense_analog_0.sd1 tsense_analog_0.sd2 2.2
+C bs chop 6.0
+C clk rst_n 10.5
+C rst_n ui_in[0] 10.1
+C ui_in[0] ui_in[1] 9.7
+C ui_in[1] ui_in[2] 9.3
+C ui_in[2] ui_in[3] 8.9
+C ui_in[3] ui_in[4] 8.5
+C ui_in[4] ui_in[5] 8.0
+C ui_in[5] ui_in[6] 7.6
+C ui_in[6] ui_in[7] 7.2
+C ui_in[7] uo_out[0] 4.6
+C uo_out[0] uo_out[1] 4.4
+C uo_out[1] uo_out[2] 4.0
+C uo_out[2] uo_out[3] 3.6
+= VGND tsense_digital_0.VGND
+= VGND tsense_analog_0.XRflt.B
+= VGND tsense_analog_0.XRlong.R2_17
+= VGND tsense_analog_0.XRlong.R1_17
+= VGND tsense_analog_0.XRlong.R2_15
+= VGND tsense_analog_0.XRlong.R2_14
+= VGND tsense_analog_0.XRlong.R2_13
+= VGND tsense_analog_0.XRlong.R2_0
+= VGND tsense_analog_0.XRlong.R1_0
+= VGND tsense_analog_0.XRlong.B
+= VGND tsense_analog_0.XRchain.R2_14
+= VGND tsense_analog_0.XRchain.R1_14
+= VGND tsense_analog_0.XRchain.R1_13
+= VGND tsense_analog_0.XRchain.R2_0
+= VGND tsense_analog_0.XRchain.R1_0
+= VGND tsense_analog_0.XRchain.B
+= VGND tsense_analog_0.XCdec0_9.S3
+= VGND tsense_analog_0.XCdec0_9.D2
+= VGND tsense_analog_0.XCdec0_9.S1
+= VGND tsense_analog_0.XCdec0_9.D0
+= VGND tsense_analog_0.XCdec0_11.S2
+= VGND tsense_analog_0.XCdec0_11.D2
+= VGND tsense_analog_0.XCdec0_11.S1
+= VGND tsense_analog_0.XCdec0_11.D0
+= VGND tsense_analog_0.XCdec0_8.S3
+= VGND tsense_analog_0.XCdec0_8.D2
+= VGND tsense_analog_0.XCdec0_8.S1
+= VGND tsense_analog_0.XCdec0_8.D0
+= VGND tsense_analog_0.XCdec0_10.S2
+= VGND tsense_analog_0.XCdec0_10.D2
+= VGND tsense_analog_0.XCdec0_10.S1
+= VGND tsense_analog_0.XCdec0_10.D0
+= VGND tsense_analog_0.XMx.G
+= VGND tsense_analog_0.XMsu.S
+= VGND tsense_analog_0.XMx2_7.S
+= VGND tsense_analog_0.XCdec0_7.S4
+= VGND tsense_analog_0.XCdec0_7.D4
+= VGND tsense_analog_0.XCdec0_7.S3
+= VGND tsense_analog_0.XCdec0_7.D2
+= VGND tsense_analog_0.XCdec0_7.S1
+= VGND tsense_analog_0.XCdec0_7.D0
+= VGND tsense_analog_0.XCdec0_6.S4
+= VGND tsense_analog_0.XCdec0_6.D4
+= VGND tsense_analog_0.XCdec0_6.S3
+= VGND tsense_analog_0.XCdec0_6.D2
+= VGND tsense_analog_0.XCdec0_6.S1
+= VGND tsense_analog_0.XCdec0_6.D0
+= VGND tsense_analog_0.XMx2_6.S
+= VGND tsense_analog_0.XMx2_4.S
+= VGND tsense_analog_0.XMx2_2.S
+= VGND tsense_analog_0.XMx2_0.S
+= VGND tsense_analog_0.XDUM39.G
+= VGND tsense_analog_0.XDUM39.S
+= VGND tsense_analog_0.XDUM39.D
+= VGND tsense_analog_0.XA2_Mn2_h0.S
+= VGND tsense_analog_0.XA2_Mn1_h0.S
+= VGND tsense_analog_0.XDUM37.G
+= VGND tsense_analog_0.XDUM37.S
+= VGND tsense_analog_0.XDUM37.D
+= VGND tsense_analog_0.XDUM35.G
+= VGND tsense_analog_0.XDUM35.S
+= VGND tsense_analog_0.XDUM35.D
+= VGND tsense_analog_0.XMx2_5.S
+= VGND tsense_analog_0.XMx2_3.S
+= VGND tsense_analog_0.XMx2_1.S
+= VGND tsense_analog_0.XMnd.S
+= VGND tsense_analog_0.XDUM38.G
+= VGND tsense_analog_0.XDUM38.S
+= VGND tsense_analog_0.XDUM38.D
+= VGND tsense_analog_0.XA2_Mn1_h1.S
+= VGND tsense_analog_0.XA2_Mn2_h1.S
+= VGND tsense_analog_0.XDUM36.G
+= VGND tsense_analog_0.XDUM36.S
+= VGND tsense_analog_0.XDUM36.D
+= VGND tsense_analog_0.XDUM34.G
+= VGND tsense_analog_0.XDUM34.S
+= VGND tsense_analog_0.XDUM34.D
+= VGND tsense_analog_0.XRd2.R2
+= VGND tsense_analog_0.XRd2.B
+= VGND tsense_analog_0.XRshort.R2_6
+= VGND tsense_analog_0.XRshort.R1_6
+= VGND tsense_analog_0.XRshort.R2_5
+= VGND tsense_analog_0.XRshort.R2_0
+= VGND tsense_analog_0.XRshort.R1_0
+= VGND tsense_analog_0.XRshort.B
+= VGND tsense_analog_0.XRd1.R2
+= VGND tsense_analog_0.XRd1.B
+= VGND tsense_analog_0.XDUM15.Base
+= VGND tsense_analog_0.XDUM15.Collector
+= VGND tsense_analog_0.XDUM15.Emitter
+= VGND tsense_analog_0.XDUM14.Base
+= VGND tsense_analog_0.XDUM14.Collector
+= VGND tsense_analog_0.XDUM14.Emitter
+= VGND tsense_analog_0.XDUM10.Base
+= VGND tsense_analog_0.XDUM10.Collector
+= VGND tsense_analog_0.XDUM10.Emitter
+= VGND tsense_analog_0.XQ2h.Base
+= VGND tsense_analog_0.XQ2h.Collector
+= VGND tsense_analog_0.Xm_Q4.Base
+= VGND tsense_analog_0.Xm_Q4.Collector
+= VGND tsense_analog_0.XQ2e.Base
+= VGND tsense_analog_0.XQ2e.Collector
+= VGND tsense_analog_0.XDUM8.Base
+= VGND tsense_analog_0.XDUM8.Collector
+= VGND tsense_analog_0.XDUM8.Emitter
+= VGND tsense_analog_0.XQ2c.Base
+= VGND tsense_analog_0.XQ2c.Collector
+= VGND tsense_analog_0.XDUM6.Base
+= VGND tsense_analog_0.XDUM6.Collector
+= VGND tsense_analog_0.XDUM6.Emitter
+= VGND tsense_analog_0.XDUM5.Base
+= VGND tsense_analog_0.XDUM5.Collector
+= VGND tsense_analog_0.XDUM5.Emitter
+= VGND tsense_analog_0.XDUM4.Base
+= VGND tsense_analog_0.XDUM4.Collector
+= VGND tsense_analog_0.XDUM4.Emitter
+= VGND tsense_analog_0.XQ2b.Base
+= VGND tsense_analog_0.XQ2b.Collector
+= VGND tsense_analog_0.XQ1.Base
+= VGND tsense_analog_0.XQ1.Collector
+= VGND tsense_analog_0.XQ2g.Base
+= VGND tsense_analog_0.XQ2g.Collector
+= VGND tsense_analog_0.XDUM13.Base
+= VGND tsense_analog_0.XDUM13.Collector
+= VGND tsense_analog_0.XDUM13.Emitter
+= VGND tsense_analog_0.XDUM12.Base
+= VGND tsense_analog_0.XDUM12.Collector
+= VGND tsense_analog_0.XDUM12.Emitter
+= VGND tsense_analog_0.XDUM11.Base
+= VGND tsense_analog_0.XDUM11.Collector
+= VGND tsense_analog_0.XDUM11.Emitter
+= VGND tsense_analog_0.XQ2f.Base
+= VGND tsense_analog_0.XQ2f.Collector
+= VGND tsense_analog_0.XDUM9.Base
+= VGND tsense_analog_0.XDUM9.Collector
+= VGND tsense_analog_0.XDUM9.Emitter
+= VGND tsense_analog_0.XQ2d.Base
+= VGND tsense_analog_0.XQ2d.Collector
+= VGND tsense_analog_0.XQ3.Base
+= VGND tsense_analog_0.XQ3.Collector
+= VGND tsense_analog_0.XQ2a.Base
+= VGND tsense_analog_0.XQ2a.Collector
+= VGND tsense_analog_0.XDUM7.Base
+= VGND tsense_analog_0.XDUM7.Collector
+= VGND tsense_analog_0.XDUM7.Emitter
+= VGND tsense_analog_0.XDUM3.Base
+= VGND tsense_analog_0.XDUM3.Collector
+= VGND tsense_analog_0.XDUM3.Emitter
+= VGND tsense_analog_0.XDUM2.Base
+= VGND tsense_analog_0.XDUM2.Collector
+= VGND tsense_analog_0.XDUM2.Emitter
+= VGND tsense_analog_0.XCdec0_5.S4
+= VGND tsense_analog_0.XCdec0_5.D4
+= VGND tsense_analog_0.XCdec0_5.S3
+= VGND tsense_analog_0.XCdec0_5.D2
+= VGND tsense_analog_0.XCdec0_5.S1
+= VGND tsense_analog_0.XCdec0_5.D0
+= VGND tsense_analog_0.XCdec0_4.S4
+= VGND tsense_analog_0.XCdec0_4.D4
+= VGND tsense_analog_0.XCdec0_4.S3
+= VGND tsense_analog_0.XCdec0_4.D2
+= VGND tsense_analog_0.XCdec0_4.S1
+= VGND tsense_analog_0.XCdec0_4.D0
+= VGND tsense_analog_0.XA1_Mn2_h0.S
+= VGND tsense_analog_0.XDUM33.G
+= VGND tsense_analog_0.XDUM33.S
+= VGND tsense_analog_0.XDUM33.D
+= VGND tsense_analog_0.XA1_Mn1_h0.S
+= VGND tsense_analog_0.Xm_Mn2b_h0.S
+= VGND tsense_analog_0.XDUM31.G
+= VGND tsense_analog_0.XDUM31.S
+= VGND tsense_analog_0.XDUM31.D
+= VGND tsense_analog_0.XDUM29.G
+= VGND tsense_analog_0.XDUM29.S
+= VGND tsense_analog_0.XDUM29.D
+= VGND tsense_analog_0.Xm_Mn1b_h0.S
+= VGND tsense_analog_0.Xm_Mn2i_h0.S
+= VGND tsense_analog_0.XDUM27.G
+= VGND tsense_analog_0.XDUM27.S
+= VGND tsense_analog_0.XDUM27.D
+= VGND tsense_analog_0.XDUM25.G
+= VGND tsense_analog_0.XDUM25.S
+= VGND tsense_analog_0.XDUM25.D
+= VGND tsense_analog_0.Xm_Mn1i_h0.S
+= VGND tsense_analog_0.XA1_Mn1_h1.S
+= VGND tsense_analog_0.XDUM32.G
+= VGND tsense_analog_0.XDUM32.S
+= VGND tsense_analog_0.XDUM32.D
+= VGND tsense_analog_0.XA1_Mn2_h1.S
+= VGND tsense_analog_0.Xm_Mn1b_h1.S
+= VGND tsense_analog_0.XDUM30.G
+= VGND tsense_analog_0.XDUM30.S
+= VGND tsense_analog_0.XDUM30.D
+= VGND tsense_analog_0.XDUM28.G
+= VGND tsense_analog_0.XDUM28.S
+= VGND tsense_analog_0.XDUM28.D
+= VGND tsense_analog_0.Xm_Mn2b_h1.S
+= VGND tsense_analog_0.Xm_Mn1i_h1.S
+= VGND tsense_analog_0.XDUM26.G
+= VGND tsense_analog_0.XDUM26.S
+= VGND tsense_analog_0.XDUM26.D
+= VGND tsense_analog_0.XDUM24.G
+= VGND tsense_analog_0.XDUM24.S
+= VGND tsense_analog_0.XDUM24.D
+= VGND tsense_analog_0.Xm_Mn2i_h1.S
+= VGND tsense_analog_0.XDUM22.G
+= VGND tsense_analog_0.XDUM22.S
+= VGND tsense_analog_0.XDUM22.D
+= VGND tsense_analog_0.XDUM23.G
+= VGND tsense_analog_0.XDUM23.S
+= VGND tsense_analog_0.XDUM23.D
+= VGND tsense_analog_0.XCc23.C2
+= VGND tsense_analog_0.XCc13.C2
+= VGND tsense_analog_0.XCc22.C2
+= VGND tsense_analog_0.XCc12.C2
+= VGND tsense_analog_0.XCc21.C2
+= VGND tsense_analog_0.XCc11.C2
+= VGND tsense_analog_0.XCc10.C2
+= VGND tsense_analog_0.XCc20.C2
+= VGND tsense_analog_0.XCdec0_3.S4
+= VGND tsense_analog_0.XCdec0_3.D4
+= VGND tsense_analog_0.XCdec0_3.S3
+= VGND tsense_analog_0.XCdec0_3.D2
+= VGND tsense_analog_0.XCdec0_3.S1
+= VGND tsense_analog_0.XCdec0_3.D0
+= VGND tsense_analog_0.XCdec0_1.S4
+= VGND tsense_analog_0.XCdec0_1.D4
+= VGND tsense_analog_0.XCdec0_1.S3
+= VGND tsense_analog_0.XCdec0_1.D2
+= VGND tsense_analog_0.XCdec0_1.S1
+= VGND tsense_analog_0.XCdec0_1.D0
+= VGND tsense_analog_0.XCdec0_0.S4
+= VGND tsense_analog_0.XCdec0_0.D4
+= VGND tsense_analog_0.XCdec0_0.S3
+= VGND tsense_analog_0.XCdec0_0.D2
+= VGND tsense_analog_0.XCdec0_0.S1
+= VGND tsense_analog_0.XCdec0_0.D0
+= VGND tsense_analog_0.XCdec0_2.S4
+= VGND tsense_analog_0.XCdec0_2.D4
+= VGND tsense_analog_0.XCdec0_2.S3
+= VGND tsense_analog_0.XCdec0_2.D2
+= VGND tsense_analog_0.XCdec0_2.S1
+= VGND tsense_analog_0.XCdec0_2.D0
+= VGND tsense_analog_0.XDUM19.G
+= VGND tsense_analog_0.XDUM19.S
+= VGND tsense_analog_0.XDUM19.D
+= VGND tsense_analog_0.XDUM17.G
+= VGND tsense_analog_0.XDUM17.S
+= VGND tsense_analog_0.XDUM17.D
+= VGND tsense_analog_0.XMcbn.S
+= VGND tsense_analog_0.Xm_Mi2n.S
+= VGND tsense_analog_0.Xm_Mi1n.S
+= VGND tsense_analog_0.Xm_Mbi.S
+= VGND tsense_analog_0.XDUM20.G
+= VGND tsense_analog_0.XDUM20.S
+= VGND tsense_analog_0.XDUM20.D
+= VGND tsense_analog_0.XDUM21.G
+= VGND tsense_analog_0.XDUM21.S
+= VGND tsense_analog_0.XDUM21.D
+= VGND tsense_analog_0.XDUM18.G
+= VGND tsense_analog_0.XDUM18.S
+= VGND tsense_analog_0.XDUM18.D
+= VGND tsense_analog_0.XDUM16.G
+= VGND tsense_analog_0.XDUM16.S
+= VGND tsense_analog_0.XDUM16.D
+= VGND tsense_analog_0.Xm_Cd.C2
+= VGND tsense_analog_0.vss
+C uio_oe[7]0 21.6
+R uio_oe[7] 17
+= uio_oe[7] VDPWR_uq0
+= uio_oe[7] uio_oe[6]
+= uio_oe[7] uio_oe[5]
+= uio_oe[7] uio_oe[4]
+= uio_oe[7] uio_oe[3]
+= uio_oe[7] uio_oe[2]
+= uio_oe[7] uio_oe[1]
+= uio_oe[7] uio_oe[0]
+= uio_oe[7] tsense_digital_0.VDPWR
+= uo_out[4] tsense_digital_0.seg[4]
+= uo_out[5] tsense_digital_0.seg[5]
+= uo_out[6] tsense_digital_0.seg[6]
+= uo_out[7] tsense_digital_0.seg[7]
+= uio_out[0] tsense_digital_0.uio[0]
+= uio_out[1] tsense_digital_0.uio[1]
+= uio_out[2] tsense_digital_0.uio[2]
+= uio_out[3] tsense_digital_0.uio[3]
+= uio_out[4] tsense_digital_0.uio[4]
+= uio_out[5] tsense_digital_0.uio[5]
+= uio_out[6] tsense_digital_0.uio[6]
+= uio_out[7] tsense_digital_0.uio[7]
+= uo_out[3] tsense_digital_0.seg[3]
+= uo_out[2] tsense_digital_0.seg[2]
+= uo_out[1] tsense_digital_0.seg[1]
+= uo_out[0] tsense_digital_0.seg[0]
+C ui_in[7]0 2.1
+R ui_in[7] 14
+= ui_in[7] tsense_digital_0.ui_in[7]
+R ui_in[6] 15
+= ui_in[6] tsense_digital_0.ui_in[6]
+R ui_in[5] 16
+= ui_in[5] tsense_digital_0.ui_in[5]
+R ui_in[4] 17
+= ui_in[4] tsense_digital_0.ui_in[4]
+R ui_in[3] 18
+= ui_in[3] tsense_digital_0.ui_in[3]
+R ui_in[2] 18
+= ui_in[2] tsense_digital_0.ui_in[2]
+R ui_in[1] 19
+= ui_in[1] tsense_digital_0.ui_in[1]
+R ui_in[0] 20
+= ui_in[0] tsense_digital_0.ui_in[0]
+R rst_n 21
+= rst_n tsense_digital_0.rst_n
+C clk0 6.1
+R clk 22
+= clk tsense_digital_0.clk
+C VDPWR0 25.0
+R VDPWR 159
+= VDPWR tsense_analog_0.XRflt.R1
+= VDPWR tsense_analog_0.vdd
+C comp0 4.1
+R comp 2046
+= comp tsense_analog_0.comp
+= comp tsense_digital_0.comp
+= comp tsense_analog_0.Xm_Mi2n.D
+= comp tsense_analog_0.Xm_Mi2p.D
+C chop0 33.6
+R chop 6175
+= chop tsense_analog_0.chop
+= chop tsense_digital_0.chop
+= chop tsense_analog_0.XSd2.G
+= chop tsense_analog_0.XA2_Sob1.G
+= chop tsense_analog_0.XA2_Sib1.G
+= chop tsense_analog_0.XSd3.G
+= chop tsense_analog_0.XA2_Sob2.G
+= chop tsense_analog_0.XA2_Sib2.G
+= chop tsense_analog_0.XA1_Sib1.G
+= chop tsense_analog_0.XA1_Sob1.G
+= chop tsense_analog_0.XA1_Sib2.G
+= chop tsense_analog_0.XA1_Sob2.G
+= chop tsense_analog_0.Xm_Sn3.G
+= chop tsense_analog_0.XMcbn.G
+= chop tsense_analog_0.XMcbp.G
+= chop tsense_analog_0.Xm_Sn4.G
+C bs0 5.4
+R bs 1981
+= bs tsense_analog_0.bs
+= bs tsense_digital_0.bs
+= bs tsense_analog_0.Xm_Sc1.G
+= bs tsense_analog_0.Xm_Mbi.G
+= bs tsense_analog_0.Xm_Mbp.G
+= bs tsense_analog_0.Xm_Sp2.G
+R a_65314_1778# 12876
+R a_64704_1778# 289391
+R a_64470_1778# 289391
+R a_64236_1778# 289391
+R a_64002_1778# 289391
+R a_63768_1778# 289391
+R a_63534_1778# 289391
+R a_63300_1778# 289391
+R a_63066_1778# 289391
+R a_62832_1778# 289391
+R a_62598_1778# 289391
+R a_62364_1778# 289391
+R a_62130_1778# 289391
+R a_61896_1778# 289391
+R a_61662_1778# 289391
+R a_61428_1778# 289391
+R a_61194_1778# 289391
+R a_60960_1778# 289391
+R a_60726_1778# 289391
+R a_59684_1778# 68660
+R a_59018_1778# 68660
+C tsense_analog_0.R2_110 2.5
+R tsense_analog_0.R2_11 188
+= tsense_analog_0.R2_11 tsense_analog_0.XRchain.R2_13
+= tsense_analog_0.R2_11 tsense_analog_0.XRchain.R2_12
+R a_58352_1778# 68660
+R a_57686_1778# 68660
+C tsense_analog_0.R2_100 3.0
+R tsense_analog_0.R2_10 195
+= tsense_analog_0.R2_10 tsense_analog_0.XRchain.R1_12
+= tsense_analog_0.R2_10 tsense_analog_0.XRchain.R1_11
+C tsense_analog_0.R2_90 2.2
+R tsense_analog_0.R2_9 188
+= tsense_analog_0.R2_9 tsense_analog_0.XRchain.R2_11
+= tsense_analog_0.R2_9 tsense_analog_0.XRchain.R2_10
+R a_57020_1778# 68660
+R a_56354_1778# 68660
+C tsense_analog_0.R2_80 2.6
+R tsense_analog_0.R2_8 195
+= tsense_analog_0.R2_8 tsense_analog_0.XRchain.R1_10
+= tsense_analog_0.R2_8 tsense_analog_0.XRchain.R1_9
+C tsense_analog_0.R2_70 2.2
+R tsense_analog_0.R2_7 188
+= tsense_analog_0.R2_7 tsense_analog_0.XRchain.R2_9
+= tsense_analog_0.R2_7 tsense_analog_0.XRchain.R2_8
+R a_55688_1778# 68660
+R a_55022_1778# 68660
+R a_54356_1778# 68660
+C tsense_analog_0.R2_60 2.9
+R tsense_analog_0.R2_6 196
+= tsense_analog_0.R2_6 tsense_analog_0.XRchain.R1_8
+= tsense_analog_0.R2_6 tsense_analog_0.XRchain.R1_6
+C tsense_analog_0.R2_50 2.2
+R tsense_analog_0.R2_5 188
+= tsense_analog_0.R2_5 tsense_analog_0.XRchain.R2_6
+= tsense_analog_0.R2_5 tsense_analog_0.XRchain.R2_5
+R a_53690_1778# 68660
+R a_53024_1778# 68660
+C tsense_analog_0.R2_40 2.6
+R tsense_analog_0.R2_4 195
+= tsense_analog_0.R2_4 tsense_analog_0.XRchain.R1_5
+= tsense_analog_0.R2_4 tsense_analog_0.XRchain.R1_4
+C tsense_analog_0.R2_30 2.2
+R tsense_analog_0.R2_3 188
+= tsense_analog_0.R2_3 tsense_analog_0.XRchain.R2_4
+= tsense_analog_0.R2_3 tsense_analog_0.XRchain.R2_3
+R a_52358_1778# 68660
+R a_51692_1778# 68660
+C tsense_analog_0.R2_20 2.6
+R tsense_analog_0.R2_2 195
+= tsense_analog_0.R2_2 tsense_analog_0.XRchain.R1_3
+= tsense_analog_0.R2_2 tsense_analog_0.XRchain.R1_2
+C tsense_analog_0.R2_10 2.5
+R tsense_analog_0.R2_1 188
+= tsense_analog_0.R2_1 tsense_analog_0.XRchain.R2_2
+= tsense_analog_0.R2_1 tsense_analog_0.XRchain.R2_1
+R a_51026_1778# 68660
+R a_50360_1778# 68660
+R a_49750_1778# 35768
+R a_49516_1778# 35768
+R a_49282_1778# 35768
+R a_49048_1778# 35768
+R a_48814_1778# 35768
+R a_48580_1778# 35768
+R a_48346_1778# 35768
+R a_47736_1778# 150261
+R a_47126_1778# 2435
+C tsense_analog_0.c0 88.8
+R tsense_analog_0.c 6555
+= tsense_analog_0.c tsense_analog_0.XRchain.R2_7
+= tsense_analog_0.c tsense_analog_0.XQ2h.Emitter
+= tsense_analog_0.c tsense_analog_0.XQ2e.Emitter
+= tsense_analog_0.c tsense_analog_0.XQ2c.Emitter
+= tsense_analog_0.c tsense_analog_0.XQ2b.Emitter
+= tsense_analog_0.c tsense_analog_0.XQ2g.Emitter
+= tsense_analog_0.c tsense_analog_0.XQ2f.Emitter
+= tsense_analog_0.c tsense_analog_0.XQ2d.Emitter
+= tsense_analog_0.c tsense_analog_0.XQ2a.Emitter
+C tsense_analog_0.m_sbn0 8.6
+R tsense_analog_0.m_sbn 2020
+= tsense_analog_0.m_sbn tsense_analog_0.XRlong.R1_15
+= tsense_analog_0.m_sbn tsense_analog_0.Xm_Mbn.S
+C tsense_analog_0.sd20 6.0
+R tsense_analog_0.sd2 3903
+= tsense_analog_0.sd2 tsense_analog_0.XMdrv2.S1
+= tsense_analog_0.sd2 tsense_analog_0.XRd2.R1
+C tsense_analog_0.vn20 259.5
+R tsense_analog_0.vn2 2635
+= tsense_analog_0.vn2 tsense_analog_0.XA2_Soa2.D
+= tsense_analog_0.vn2 tsense_analog_0.XMdrv2.G1
+= tsense_analog_0.vn2 tsense_analog_0.XMdrv2.G0
+= tsense_analog_0.vn2 tsense_analog_0.XA2_Sob2.D
+= tsense_analog_0.vn2 tsense_analog_0.XCc23.C1
+= tsense_analog_0.vn2 tsense_analog_0.XCc22.C1
+= tsense_analog_0.vn2 tsense_analog_0.XCc21.C1
+= tsense_analog_0.vn2 tsense_analog_0.XCc20.C1
+C tsense_analog_0.A2_ng0 5.5
+R tsense_analog_0.A2_ng 3586
+= tsense_analog_0.A2_ng tsense_analog_0.XA2_Mn2_h0.G
+= tsense_analog_0.A2_ng tsense_analog_0.XA2_Mn1_h0.G
+= tsense_analog_0.A2_ng tsense_analog_0.XA2_Sob1.D
+= tsense_analog_0.A2_ng tsense_analog_0.XA2_Mn1_h1.G
+= tsense_analog_0.A2_ng tsense_analog_0.XA2_Mn2_h1.G
+= tsense_analog_0.A2_ng tsense_analog_0.XA2_Soa1.D
+C tsense_analog_0.sd10 10.1
+R tsense_analog_0.sd1 3933
+= tsense_analog_0.sd1 tsense_analog_0.XMdrv1.S1
+= tsense_analog_0.sd1 tsense_analog_0.XRd1.R1
+C tsense_analog_0.a0 17.9
+R tsense_analog_0.a 2903
+= tsense_analog_0.a tsense_analog_0.XSd3.S
+= tsense_analog_0.a tsense_analog_0.XSd0.S
+= tsense_analog_0.a tsense_analog_0.XQ1.Emitter
+= tsense_analog_0.a tsense_analog_0.XA1_Sia1.D
+= tsense_analog_0.a tsense_analog_0.XA1_Sib2.D
+C tsense_analog_0.vn10 174.1
+R tsense_analog_0.vn1 2629
+= tsense_analog_0.vn1 tsense_analog_0.XMdrv1.G1
+= tsense_analog_0.vn1 tsense_analog_0.XMdrv1.G0
+= tsense_analog_0.vn1 tsense_analog_0.XA1_Soa2.D
+= tsense_analog_0.vn1 tsense_analog_0.XA1_Sob2.D
+= tsense_analog_0.vn1 tsense_analog_0.XCc13.C1
+= tsense_analog_0.vn1 tsense_analog_0.XCc12.C1
+= tsense_analog_0.vn1 tsense_analog_0.XCc11.C1
+= tsense_analog_0.vn1 tsense_analog_0.XCc10.C1
+C tsense_analog_0.b0 6.8
+R tsense_analog_0.b 2734
+= tsense_analog_0.b tsense_analog_0.XRchain.R1_7
+= tsense_analog_0.b tsense_analog_0.XSd1.S
+= tsense_analog_0.b tsense_analog_0.XSd2.S
+= tsense_analog_0.b tsense_analog_0.XA1_Sib1.D
+= tsense_analog_0.b tsense_analog_0.XA1_Sia2.D
+C tsense_analog_0.A1_ng0 5.8
+R tsense_analog_0.A1_ng 3586
+= tsense_analog_0.A1_ng tsense_analog_0.XA1_Mn2_h0.G
+= tsense_analog_0.A1_ng tsense_analog_0.XA1_Mn1_h0.G
+= tsense_analog_0.A1_ng tsense_analog_0.XA1_Sob1.D
+= tsense_analog_0.A1_ng tsense_analog_0.XA1_Mn1_h1.G
+= tsense_analog_0.A1_ng tsense_analog_0.XA1_Mn2_h1.G
+= tsense_analog_0.A1_ng tsense_analog_0.XA1_Soa1.D
+C tsense_analog_0.m_snb0 9.0
+R tsense_analog_0.m_snb 2298
+= tsense_analog_0.m_snb tsense_analog_0.XRlong.R1_14
+= tsense_analog_0.m_snb tsense_analog_0.Xm_Mnb_h0.S
+= tsense_analog_0.m_snb tsense_analog_0.Xm_Mnb_h1.S
+C tsense_analog_0.m_sna0 10.6
+R tsense_analog_0.m_sna 2298
+= tsense_analog_0.m_sna tsense_analog_0.XRlong.R1_13
+= tsense_analog_0.m_sna tsense_analog_0.Xm_Mna_h1.S
+= tsense_analog_0.m_sna tsense_analog_0.Xm_Mna_h0.S
+C tsense_analog_0.m_da0 3.7
+R tsense_analog_0.m_da 3860
+= tsense_analog_0.m_da tsense_analog_0.Xm_Mna_h1.D
+= tsense_analog_0.m_da tsense_analog_0.Xm_Mna_h0.D
+= tsense_analog_0.m_da tsense_analog_0.Xm_Sn1.S
+= tsense_analog_0.m_da tsense_analog_0.Xm_Sn4.S
+C tsense_analog_0.m_db0 3.0
+R tsense_analog_0.m_db 3856
+= tsense_analog_0.m_db tsense_analog_0.Xm_Mnb_h0.D
+= tsense_analog_0.m_db tsense_analog_0.Xm_Sn3.S
+= tsense_analog_0.m_db tsense_analog_0.Xm_Sn2.S
+= tsense_analog_0.m_db tsense_analog_0.Xm_Mnb_h1.D
+R tsense_analog_0.m_nn 2926
+= tsense_analog_0.m_nn tsense_analog_0.Xm_Sc2.D
+= tsense_analog_0.m_nn tsense_analog_0.Xm_Sc1.D
+= tsense_analog_0.m_nn tsense_analog_0.Xm_Sn2.D
+= tsense_analog_0.m_nn tsense_analog_0.Xm_Sn4.D
+C tsense_analog_0.m_sTc00 11.2
+R tsense_analog_0.m_sTc0 8574
+= tsense_analog_0.m_sTc0 tsense_analog_0.XRshort.R1_5
+= tsense_analog_0.m_sTc0 tsense_analog_0.Xm_Tc0_h1.S3
+= tsense_analog_0.m_sTc0 tsense_analog_0.Xm_Tc0_h1.S1
+= tsense_analog_0.m_sTc0 tsense_analog_0.Xm_Tc0_h0.S3
+= tsense_analog_0.m_sTc0 tsense_analog_0.Xm_Tc0_h0.S1
+C tsense_analog_0.m_tc0 5.2
+R tsense_analog_0.m_tc 22123
+= tsense_analog_0.m_tc tsense_analog_0.Xm_Tc0_h1.D2
+= tsense_analog_0.m_tc tsense_analog_0.Xm_Tc0_h1.D0
+= tsense_analog_0.m_tc tsense_analog_0.Xm_Mc2_h0.S
+= tsense_analog_0.m_tc tsense_analog_0.Xm_Mc1_h0.S
+= tsense_analog_0.m_tc tsense_analog_0.Xm_Tc0_h0.D2
+= tsense_analog_0.m_tc tsense_analog_0.Xm_Tc0_h0.D0
+= tsense_analog_0.m_tc tsense_analog_0.Xm_Mc2_h1.S
+= tsense_analog_0.m_tc tsense_analog_0.Xm_Mc1_h1.S
+C tsense_analog_0.chopb0 15.6
+R tsense_analog_0.chopb 7106
+= tsense_analog_0.chopb tsense_analog_0.XSd1.G
+= tsense_analog_0.chopb tsense_analog_0.XA2_Soa2.G
+= tsense_analog_0.chopb tsense_analog_0.XA2_Sia2.G
+= tsense_analog_0.chopb tsense_analog_0.XSd0.G
+= tsense_analog_0.chopb tsense_analog_0.XA2_Soa1.G
+= tsense_analog_0.chopb tsense_analog_0.XA2_Sia1.G
+= tsense_analog_0.chopb tsense_analog_0.XA1_Sia2.G
+= tsense_analog_0.chopb tsense_analog_0.XA1_Soa2.G
+= tsense_analog_0.chopb tsense_analog_0.XA1_Sia1.G
+= tsense_analog_0.chopb tsense_analog_0.XA1_Soa1.G
+= tsense_analog_0.chopb tsense_analog_0.Xm_Sn2.G
+= tsense_analog_0.chopb tsense_analog_0.XMcbn.D
+= tsense_analog_0.chopb tsense_analog_0.XMcbp.D
+= tsense_analog_0.chopb tsense_analog_0.Xm_Sn1.G
+C tsense_analog_0.m_bsb0 4.2
+R tsense_analog_0.m_bsb 2802
+= tsense_analog_0.m_bsb tsense_analog_0.Xm_Sc2.G
+= tsense_analog_0.m_bsb tsense_analog_0.Xm_Mbi.D
+= tsense_analog_0.m_bsb tsense_analog_0.Xm_Mbp.D
+= tsense_analog_0.m_bsb tsense_analog_0.Xm_Sp1.G
+C tsense_analog_0.m_o30 2.6
+R tsense_analog_0.m_o3 3578
+= tsense_analog_0.m_o3 tsense_analog_0.Xm_Mi2n.G
+= tsense_analog_0.m_o3 tsense_analog_0.Xm_Mi1n.D
+= tsense_analog_0.m_o3 tsense_analog_0.Xm_Mi2p.G
+= tsense_analog_0.m_o3 tsense_analog_0.Xm_Mi1p.D
+C tsense_analog_0.m_o20 3.2
+R tsense_analog_0.m_o2 8115
+= tsense_analog_0.m_o2 tsense_analog_0.Xm_Mc2_h0.D
+= tsense_analog_0.m_o2 tsense_analog_0.Xm_Mi1n.G
+= tsense_analog_0.m_o2 tsense_analog_0.Xm_Mc4.D
+= tsense_analog_0.m_o2 tsense_analog_0.Xm_Mi1p.G
+= tsense_analog_0.m_o2 tsense_analog_0.Xm_Mc2_h1.D
+C tsense_analog_0.m_o10 2.1
+R tsense_analog_0.m_o1 8267
+= tsense_analog_0.m_o1 tsense_analog_0.Xm_Mc1_h0.D
+= tsense_analog_0.m_o1 tsense_analog_0.Xm_Mc4.G
+= tsense_analog_0.m_o1 tsense_analog_0.Xm_Mc3.G
+= tsense_analog_0.m_o1 tsense_analog_0.Xm_Mc3.D
+= tsense_analog_0.m_o1 tsense_analog_0.Xm_Mc1_h1.D
+R tsense_analog_0.sMoc 3506
+= tsense_analog_0.sMoc tsense_analog_0.XMoc_h0.S
+= tsense_analog_0.sMoc tsense_analog_0.XMoc_h1.S
+= tsense_analog_0.sMoc tsense_analog_0.XRlong.R1_9
+C tsense_analog_0.ictat_o0 14.8
+R tsense_analog_0.ictat_o 8240
+= tsense_analog_0.ictat_o tsense_analog_0.XMoc_h0.D
+= tsense_analog_0.ictat_o tsense_analog_0.XMoc_h1.D
+= tsense_analog_0.ictat_o tsense_analog_0.Xm_Mna_h1.G
+= tsense_analog_0.ictat_o tsense_analog_0.Xm_Mnb_h0.G
+= tsense_analog_0.ictat_o tsense_analog_0.Xm_Sn3.D
+= tsense_analog_0.ictat_o tsense_analog_0.Xm_Mnb_h1.G
+= tsense_analog_0.ictat_o tsense_analog_0.Xm_Mna_h0.G
+= tsense_analog_0.ictat_o tsense_analog_0.Xm_Sn1.D
+R tsense_analog_0.sM4 3506
+= tsense_analog_0.sM4 tsense_analog_0.XM4_h1.S
+= tsense_analog_0.sM4 tsense_analog_0.XM4_h0.S
+= tsense_analog_0.sM4 tsense_analog_0.XRlong.R1_8
+C tsense_analog_0.f0 20.0
+R tsense_analog_0.f 4579
+= tsense_analog_0.f tsense_analog_0.XM4_h1.D
+= tsense_analog_0.f tsense_analog_0.XM4_h0.D
+= tsense_analog_0.f tsense_analog_0.XRchain.R1_1
+= tsense_analog_0.f tsense_analog_0.XA2_Sia2.D
+= tsense_analog_0.f tsense_analog_0.XA2_Sib1.D
+R tsense_analog_0.sMop 3507
+= tsense_analog_0.sMop tsense_analog_0.XMop_h0.S
+= tsense_analog_0.sMop tsense_analog_0.XRlong.R1_7
+= tsense_analog_0.sMop tsense_analog_0.XMop_h1.S
+C tsense_analog_0.iptat_o0 5.1
+R tsense_analog_0.iptat_o 4860
+= tsense_analog_0.iptat_o tsense_analog_0.XMop_h0.D
+= tsense_analog_0.iptat_o tsense_analog_0.XMop_h1.D
+= tsense_analog_0.iptat_o tsense_analog_0.Xm_Sp1.D
+= tsense_analog_0.iptat_o tsense_analog_0.Xm_Sp2.D
+R tsense_analog_0.sM3 3508
+= tsense_analog_0.sM3 tsense_analog_0.XM3_h0.S
+= tsense_analog_0.sM3 tsense_analog_0.XRlong.R1_6
+= tsense_analog_0.sM3 tsense_analog_0.XM3_h1.S
+C tsense_analog_0.e30 36.6
+R tsense_analog_0.e3 2964
+= tsense_analog_0.e3 tsense_analog_0.XM3_h0.D
+= tsense_analog_0.e3 tsense_analog_0.XM3_h1.D
+= tsense_analog_0.e3 tsense_analog_0.XA2_Sib2.D
+= tsense_analog_0.e3 tsense_analog_0.XA2_Sia1.D
+= tsense_analog_0.e3 tsense_analog_0.XQ3.Emitter
+C tsense_analog_0.sM20 3.1
+R tsense_analog_0.sM2 3505
+= tsense_analog_0.sM2 tsense_analog_0.XM2_h1.S
+= tsense_analog_0.sM2 tsense_analog_0.XRlong.R1_5
+= tsense_analog_0.sM2 tsense_analog_0.XM2_h0.S
+C tsense_analog_0.dm20 7.7
+R tsense_analog_0.dm2 4869
+= tsense_analog_0.dm2 tsense_analog_0.XM2_h1.D
+= tsense_analog_0.dm2 tsense_analog_0.XM2_h0.D
+= tsense_analog_0.dm2 tsense_analog_0.XSd1.D
+= tsense_analog_0.dm2 tsense_analog_0.XSd3.D
+R tsense_analog_0.sM1 3507
+= tsense_analog_0.sM1 tsense_analog_0.XM1_h1.S
+= tsense_analog_0.sM1 tsense_analog_0.XRlong.R1_4
+= tsense_analog_0.sM1 tsense_analog_0.XM1_h0.S
+C tsense_analog_0.dm10 3.4
+R tsense_analog_0.dm1 4866
+= tsense_analog_0.dm1 tsense_analog_0.XM1_h1.D
+= tsense_analog_0.dm1 tsense_analog_0.XM1_h0.D
+= tsense_analog_0.dm1 tsense_analog_0.XSd2.D
+= tsense_analog_0.dm1 tsense_analog_0.XSd0.D
+R tsense_analog_0.m_sMcm0 3053
+= tsense_analog_0.m_sMcm0 tsense_analog_0.XRlong.R1_12
+= tsense_analog_0.m_sMcm0 tsense_analog_0.Xm_Mcm0.S
+R tsense_analog_0.A1_st 3054
+= tsense_analog_0.A1_st tsense_analog_0.XRlong.R1_3
+= tsense_analog_0.A1_st tsense_analog_0.XA1_Mt.S
+C tsense_analog_0.sMd10 2.3
+R tsense_analog_0.sMd1 3054
+= tsense_analog_0.sMd1 tsense_analog_0.XRlong.R1_1
+= tsense_analog_0.sMd1 tsense_analog_0.XMd1.S
+C tsense_analog_0.x0 14.9
+R tsense_analog_0.x 6780
+= tsense_analog_0.x tsense_analog_0.XMx.D
+= tsense_analog_0.x tsense_analog_0.XMsu.G
+= tsense_analog_0.x tsense_analog_0.XMx2_7.D
+= tsense_analog_0.x tsense_analog_0.XMx2_6.D
+= tsense_analog_0.x tsense_analog_0.XMx2_4.D
+= tsense_analog_0.x tsense_analog_0.XMx2_2.D
+= tsense_analog_0.x tsense_analog_0.XMx2_0.D
+= tsense_analog_0.x tsense_analog_0.XMx2_5.D
+= tsense_analog_0.x tsense_analog_0.XMx2_3.D
+= tsense_analog_0.x tsense_analog_0.XMx2_1.D
+C tsense_analog_0.m_sMbp00 3.6
+R tsense_analog_0.m_sMbp0 3054
+= tsense_analog_0.m_sMbp0 tsense_analog_0.XRlong.R1_16
+= tsense_analog_0.m_sMbp0 tsense_analog_0.Xm_Mbp0.S
+C tsense_analog_0.m_vbn0 20.6
+R tsense_analog_0.m_vbn 12670
+= tsense_analog_0.m_vbn tsense_analog_0.Xm_Mbp0.D
+= tsense_analog_0.m_vbn tsense_analog_0.Xm_Mbn.G
+= tsense_analog_0.m_vbn tsense_analog_0.Xm_Mbn.D
+= tsense_analog_0.m_vbn tsense_analog_0.Xm_Tc0_h1.G3
+= tsense_analog_0.m_vbn tsense_analog_0.Xm_Tc0_h1.G2
+= tsense_analog_0.m_vbn tsense_analog_0.Xm_Tc0_h1.G1
+= tsense_analog_0.m_vbn tsense_analog_0.Xm_Tc0_h1.G0
+= tsense_analog_0.m_vbn tsense_analog_0.Xm_Tc0_h0.G3
+= tsense_analog_0.m_vbn tsense_analog_0.Xm_Tc0_h0.G2
+= tsense_analog_0.m_vbn tsense_analog_0.Xm_Tc0_h0.G1
+= tsense_analog_0.m_vbn tsense_analog_0.Xm_Tc0_h0.G0
+R tsense_analog_0.sMd2 3054
+= tsense_analog_0.sMd2 tsense_analog_0.XRlong.R1_10
+= tsense_analog_0.sMd2 tsense_analog_0.XMd2.S
+R tsense_analog_0.sMys 3056
+= tsense_analog_0.sMys tsense_analog_0.XRlong.R1_2
+= tsense_analog_0.sMys tsense_analog_0.XMys.S
+C tsense_analog_0.z0 11.3
+R tsense_analog_0.z 8427
+= tsense_analog_0.z tsense_analog_0.XMys.D
+= tsense_analog_0.z tsense_analog_0.XMx2_7.G
+= tsense_analog_0.z tsense_analog_0.XMx2_6.G
+= tsense_analog_0.z tsense_analog_0.XMx2_4.G
+= tsense_analog_0.z tsense_analog_0.XMx2_2.G
+= tsense_analog_0.z tsense_analog_0.XMx2_0.G
+= tsense_analog_0.z tsense_analog_0.XMx2_5.G
+= tsense_analog_0.z tsense_analog_0.XMx2_3.G
+= tsense_analog_0.z tsense_analog_0.XMx2_1.G
+= tsense_analog_0.z tsense_analog_0.XMnd.G
+= tsense_analog_0.z tsense_analog_0.XMnd.D
+R tsense_analog_0.A2_st 3058
+= tsense_analog_0.A2_st tsense_analog_0.XRlong.R1_11
+= tsense_analog_0.A2_st tsense_analog_0.XA2_Mt.S
+C tsense_analog_0.vg20 7.1
+R tsense_analog_0.vg2 15365
+= tsense_analog_0.vg2 tsense_analog_0.XMoc_h0.G
+= tsense_analog_0.vg2 tsense_analog_0.XM4_h1.G
+= tsense_analog_0.vg2 tsense_analog_0.XM4_h0.G
+= tsense_analog_0.vg2 tsense_analog_0.XMoc_h1.G
+= tsense_analog_0.vg2 tsense_analog_0.XMd2.G
+= tsense_analog_0.vg2 tsense_analog_0.XMd2.D
+= tsense_analog_0.vg2 tsense_analog_0.XMdrv2.D0
+C tsense_analog_0.m_sTb10 4.9
+R tsense_analog_0.m_sTb1 13287
+= tsense_analog_0.m_sTb1 tsense_analog_0.Xm_Tb1_h0.S3
+= tsense_analog_0.m_sTb1 tsense_analog_0.Xm_Tb1_h0.S1
+= tsense_analog_0.m_sTb1 tsense_analog_0.Xm_Tb1_h1.S3
+= tsense_analog_0.m_sTb1 tsense_analog_0.Xm_Tb1_h1.S1
+= tsense_analog_0.m_sTb1 tsense_analog_0.XRshort.R1_4
+C tsense_analog_0.m_sTb00 5.0
+R tsense_analog_0.m_sTb0 13289
+= tsense_analog_0.m_sTb0 tsense_analog_0.Xm_Tb0_h0.S3
+= tsense_analog_0.m_sTb0 tsense_analog_0.Xm_Tb0_h0.S1
+= tsense_analog_0.m_sTb0 tsense_analog_0.Xm_Tb0_h1.S3
+= tsense_analog_0.m_sTb0 tsense_analog_0.Xm_Tb0_h1.S1
+= tsense_analog_0.m_sTb0 tsense_analog_0.XRshort.R1_3
+C tsense_analog_0.m_sTi10 4.2
+R tsense_analog_0.m_sTi1 13287
+= tsense_analog_0.m_sTi1 tsense_analog_0.XRshort.R1_2
+= tsense_analog_0.m_sTi1 tsense_analog_0.Xm_Ti1_h1.S3
+= tsense_analog_0.m_sTi1 tsense_analog_0.Xm_Ti1_h1.S1
+= tsense_analog_0.m_sTi1 tsense_analog_0.Xm_Ti1_h0.S3
+= tsense_analog_0.m_sTi1 tsense_analog_0.Xm_Ti1_h0.S1
+C tsense_analog_0.m_sTi00 15.2
+R tsense_analog_0.m_sTi0 13293
+= tsense_analog_0.m_sTi0 tsense_analog_0.XRshort.R1_1
+= tsense_analog_0.m_sTi0 tsense_analog_0.Xm_Ti0_h1.S3
+= tsense_analog_0.m_sTi0 tsense_analog_0.Xm_Ti0_h1.S1
+= tsense_analog_0.m_sTi0 tsense_analog_0.Xm_Ti0_h0.S3
+= tsense_analog_0.m_sTi0 tsense_analog_0.Xm_Ti0_h0.S1
+C tsense_analog_0.vg0 16.9
+R tsense_analog_0.vg 51529
+= tsense_analog_0.vg tsense_analog_0.XMop_h0.G
+= tsense_analog_0.vg tsense_analog_0.XM1_h1.G
+= tsense_analog_0.vg tsense_analog_0.XM3_h0.G
+= tsense_analog_0.vg tsense_analog_0.XM2_h1.G
+= tsense_analog_0.vg tsense_analog_0.Xm_Mbp0.G
+= tsense_analog_0.vg tsense_analog_0.XMys.G
+= tsense_analog_0.vg tsense_analog_0.XA2_Mt.G
+= tsense_analog_0.vg tsense_analog_0.XM2_h0.G
+= tsense_analog_0.vg tsense_analog_0.XM3_h1.G
+= tsense_analog_0.vg tsense_analog_0.XM1_h0.G
+= tsense_analog_0.vg tsense_analog_0.XMop_h1.G
+= tsense_analog_0.vg tsense_analog_0.Xm_Mcm0.G
+= tsense_analog_0.vg tsense_analog_0.XA1_Mt.G
+= tsense_analog_0.vg tsense_analog_0.XMd1.G
+= tsense_analog_0.vg tsense_analog_0.XMd1.D
+= tsense_analog_0.vg tsense_analog_0.XMsu.D
+= tsense_analog_0.vg tsense_analog_0.Xm_Tb0_h0.G3
+= tsense_analog_0.vg tsense_analog_0.Xm_Tb0_h0.G2
+= tsense_analog_0.vg tsense_analog_0.Xm_Tb0_h0.G1
+= tsense_analog_0.vg tsense_analog_0.Xm_Tb0_h0.G0
+= tsense_analog_0.vg tsense_analog_0.Xm_Tb0_h1.G3
+= tsense_analog_0.vg tsense_analog_0.Xm_Tb0_h1.G2
+= tsense_analog_0.vg tsense_analog_0.Xm_Tb0_h1.G1
+= tsense_analog_0.vg tsense_analog_0.Xm_Tb0_h1.G0
+= tsense_analog_0.vg tsense_analog_0.Xm_Tb1_h0.G3
+= tsense_analog_0.vg tsense_analog_0.Xm_Tb1_h0.G2
+= tsense_analog_0.vg tsense_analog_0.Xm_Tb1_h0.G1
+= tsense_analog_0.vg tsense_analog_0.Xm_Tb1_h0.G0
+= tsense_analog_0.vg tsense_analog_0.Xm_Tb1_h1.G3
+= tsense_analog_0.vg tsense_analog_0.Xm_Tb1_h1.G2
+= tsense_analog_0.vg tsense_analog_0.Xm_Tb1_h1.G1
+= tsense_analog_0.vg tsense_analog_0.Xm_Tb1_h1.G0
+= tsense_analog_0.vg tsense_analog_0.XMdrv1.D0
+= tsense_analog_0.vg tsense_analog_0.Xm_Ti1_h1.G3
+= tsense_analog_0.vg tsense_analog_0.Xm_Ti1_h1.G2
+= tsense_analog_0.vg tsense_analog_0.Xm_Ti1_h1.G1
+= tsense_analog_0.vg tsense_analog_0.Xm_Ti1_h1.G0
+= tsense_analog_0.vg tsense_analog_0.Xm_Ti1_h0.G3
+= tsense_analog_0.vg tsense_analog_0.Xm_Ti1_h0.G2
+= tsense_analog_0.vg tsense_analog_0.Xm_Ti1_h0.G1
+= tsense_analog_0.vg tsense_analog_0.Xm_Ti1_h0.G0
+= tsense_analog_0.vg tsense_analog_0.Xm_Ti0_h1.G3
+= tsense_analog_0.vg tsense_analog_0.Xm_Ti0_h1.G2
+= tsense_analog_0.vg tsense_analog_0.Xm_Ti0_h1.G1
+= tsense_analog_0.vg tsense_analog_0.Xm_Ti0_h1.G0
+= tsense_analog_0.vg tsense_analog_0.Xm_Ti0_h0.G3
+= tsense_analog_0.vg tsense_analog_0.Xm_Ti0_h0.G2
+= tsense_analog_0.vg tsense_analog_0.Xm_Ti0_h0.G1
+= tsense_analog_0.vg tsense_analog_0.Xm_Ti0_h0.G0
+C tsense_analog_0.A2_d20 5.9
+R tsense_analog_0.A2_d2 21363
+= tsense_analog_0.A2_d2 tsense_analog_0.XA2_Mn2_h0.D
+= tsense_analog_0.A2_d2 tsense_analog_0.XA2_Soa2.S
+= tsense_analog_0.A2_d2 tsense_analog_0.XA2_Sob1.S
+= tsense_analog_0.A2_d2 tsense_analog_0.XA2_Mn2_h1.D
+= tsense_analog_0.A2_d2 tsense_analog_0.XA2_Mp2_h1.D
+= tsense_analog_0.A2_d2 tsense_analog_0.XA2_Mp2_h0.D
+C tsense_analog_0.A2_d10 5.7
+R tsense_analog_0.A2_d1 21356
+= tsense_analog_0.A2_d1 tsense_analog_0.XA2_Mn1_h0.D
+= tsense_analog_0.A2_d1 tsense_analog_0.XA2_Mn1_h1.D
+= tsense_analog_0.A2_d1 tsense_analog_0.XA2_Sob2.S
+= tsense_analog_0.A2_d1 tsense_analog_0.XA2_Soa1.S
+= tsense_analog_0.A2_d1 tsense_analog_0.XA2_Mp1_h1.D
+= tsense_analog_0.A2_d1 tsense_analog_0.XA2_Mp1_h0.D
+R tsense_analog_0.A2_g2 2682
+= tsense_analog_0.A2_g2 tsense_analog_0.XA2_Sia2.S
+= tsense_analog_0.A2_g2 tsense_analog_0.XA2_Sib2.S
+= tsense_analog_0.A2_g2 tsense_analog_0.XA2_Mp2_h1.G
+= tsense_analog_0.A2_g2 tsense_analog_0.XA2_Mp2_h0.G
+R tsense_analog_0.A2_g1 2682
+= tsense_analog_0.A2_g1 tsense_analog_0.XA2_Sib1.S
+= tsense_analog_0.A2_g1 tsense_analog_0.XA2_Sia1.S
+= tsense_analog_0.A2_g1 tsense_analog_0.XA2_Mp1_h1.G
+= tsense_analog_0.A2_g1 tsense_analog_0.XA2_Mp1_h0.G
+C tsense_analog_0.A1_d20 5.6
+R tsense_analog_0.A1_d2 21362
+= tsense_analog_0.A1_d2 tsense_analog_0.XA1_Mp2_h1.D
+= tsense_analog_0.A1_d2 tsense_analog_0.XA1_Mn2_h0.D
+= tsense_analog_0.A1_d2 tsense_analog_0.XA1_Sob1.S
+= tsense_analog_0.A1_d2 tsense_analog_0.XA1_Soa2.S
+= tsense_analog_0.A1_d2 tsense_analog_0.XA1_Mn2_h1.D
+= tsense_analog_0.A1_d2 tsense_analog_0.XA1_Mp2_h0.D
+C tsense_analog_0.A1_d10 4.7
+R tsense_analog_0.A1_d1 21356
+= tsense_analog_0.A1_d1 tsense_analog_0.XA1_Mp1_h1.D
+= tsense_analog_0.A1_d1 tsense_analog_0.XA1_Mn1_h0.D
+= tsense_analog_0.A1_d1 tsense_analog_0.XA1_Mn1_h1.D
+= tsense_analog_0.A1_d1 tsense_analog_0.XA1_Soa1.S
+= tsense_analog_0.A1_d1 tsense_analog_0.XA1_Sob2.S
+= tsense_analog_0.A1_d1 tsense_analog_0.XA1_Mp1_h0.D
+R tsense_analog_0.A1_g2 2680
+= tsense_analog_0.A1_g2 tsense_analog_0.XA1_Mp2_h1.G
+= tsense_analog_0.A1_g2 tsense_analog_0.XA1_Sia2.S
+= tsense_analog_0.A1_g2 tsense_analog_0.XA1_Sib2.S
+= tsense_analog_0.A1_g2 tsense_analog_0.XA1_Mp2_h0.G
+R tsense_analog_0.A1_g1 2679
+= tsense_analog_0.A1_g1 tsense_analog_0.XA1_Mp1_h1.G
+= tsense_analog_0.A1_g1 tsense_analog_0.XA1_Sib1.S
+= tsense_analog_0.A1_g1 tsense_analog_0.XA1_Sia1.S
+= tsense_analog_0.A1_g1 tsense_analog_0.XA1_Mp1_h0.G
+C tsense_analog_0.m_xb0 10.6
+R tsense_analog_0.m_xb 38041
+= tsense_analog_0.m_xb tsense_analog_0.Xm_Mn2b_h0.G
+= tsense_analog_0.m_xb tsense_analog_0.Xm_Mn1b_h0.G
+= tsense_analog_0.m_xb tsense_analog_0.Xm_Mn1b_h0.D
+= tsense_analog_0.m_xb tsense_analog_0.Xm_Mn1b_h1.G
+= tsense_analog_0.m_xb tsense_analog_0.Xm_Mn1b_h1.D
+= tsense_analog_0.m_xb tsense_analog_0.Xm_Mn2b_h1.G
+= tsense_analog_0.m_xb tsense_analog_0.Xm_Mp1b_h1.D0
+= tsense_analog_0.m_xb tsense_analog_0.Xm_Mp1b_h0.D0
+C tsense_analog_0.m_d0 54.0
+R tsense_analog_0.m_d 40600
+= tsense_analog_0.m_d tsense_analog_0.Xm_Mn2b_h0.D
+= tsense_analog_0.m_d tsense_analog_0.Xm_Mn2b_h1.D
+= tsense_analog_0.m_d tsense_analog_0.Xm_Mp2b_h0.G1
+= tsense_analog_0.m_d tsense_analog_0.Xm_Mp2b_h0.G0
+= tsense_analog_0.m_d tsense_analog_0.Xm_Mp2b_h0.D0
+= tsense_analog_0.m_d tsense_analog_0.Xm_Mp2b_h1.G1
+= tsense_analog_0.m_d tsense_analog_0.Xm_Mp2b_h1.G0
+= tsense_analog_0.m_d tsense_analog_0.Xm_Mp2b_h1.D0
+= tsense_analog_0.m_d tsense_analog_0.Xm_Sc2.S
+= tsense_analog_0.m_d tsense_analog_0.Xm_Sp2.S
+= tsense_analog_0.m_d tsense_analog_0.Xm_Cd.C1
+C tsense_analog_0.m_vint0 97.2
+R tsense_analog_0.m_vint 36880
+= tsense_analog_0.m_vint tsense_analog_0.Xm_Mn2i_h0.D
+= tsense_analog_0.m_vint tsense_analog_0.Xm_Mn2i_h1.D
+= tsense_analog_0.m_vint tsense_analog_0.Xm_Mp2i_h0.D0
+= tsense_analog_0.m_vint tsense_analog_0.Xm_Mp2i_h1.D0
+= tsense_analog_0.m_vint tsense_analog_0.Xm_Mc2_h0.G
+= tsense_analog_0.m_vint tsense_analog_0.Xm_Mc2_h1.G
+= tsense_analog_0.m_vint tsense_analog_0.Xm_Cint4.C2
+= tsense_analog_0.m_vint tsense_analog_0.Xm_Cint8.C2
+= tsense_analog_0.m_vint tsense_analog_0.Xm_Cint3.C2
+= tsense_analog_0.m_vint tsense_analog_0.Xm_Cint7.C2
+= tsense_analog_0.m_vint tsense_analog_0.Xm_Cint2.C2
+= tsense_analog_0.m_vint tsense_analog_0.Xm_Cint6.C2
+= tsense_analog_0.m_vint tsense_analog_0.Xm_Cint1.C2
+= tsense_analog_0.m_vint tsense_analog_0.Xm_Cint5.C2
+= tsense_analog_0.m_vint tsense_analog_0.Xm_Cint0.C2
+C tsense_analog_0.m_xi0 17.2
+R tsense_analog_0.m_xi 38044
+= tsense_analog_0.m_xi tsense_analog_0.Xm_Mn2i_h0.G
+= tsense_analog_0.m_xi tsense_analog_0.Xm_Mn1i_h0.G
+= tsense_analog_0.m_xi tsense_analog_0.Xm_Mn1i_h0.D
+= tsense_analog_0.m_xi tsense_analog_0.Xm_Mn1i_h1.G
+= tsense_analog_0.m_xi tsense_analog_0.Xm_Mn1i_h1.D
+= tsense_analog_0.m_xi tsense_analog_0.Xm_Mn2i_h1.G
+= tsense_analog_0.m_xi tsense_analog_0.Xm_Mp1i_h0.D0
+= tsense_analog_0.m_xi tsense_analog_0.Xm_Mp1i_h1.D0
+C tsense_analog_0.m_s0 25.9
+R tsense_analog_0.m_s 4677
+= tsense_analog_0.m_s tsense_analog_0.Xm_Mp2i_h0.G1
+= tsense_analog_0.m_s tsense_analog_0.Xm_Mp2i_h0.G0
+= tsense_analog_0.m_s tsense_analog_0.Xm_Mp2i_h1.G1
+= tsense_analog_0.m_s tsense_analog_0.Xm_Mp2i_h1.G0
+= tsense_analog_0.m_s tsense_analog_0.Xm_Sc1.S
+= tsense_analog_0.m_s tsense_analog_0.Xm_Sp1.S
+= tsense_analog_0.m_s tsense_analog_0.Xm_Cint4.C1
+= tsense_analog_0.m_s tsense_analog_0.Xm_Cint8.C1
+= tsense_analog_0.m_s tsense_analog_0.Xm_Cint3.C1
+= tsense_analog_0.m_s tsense_analog_0.Xm_Cint7.C1
+= tsense_analog_0.m_s tsense_analog_0.Xm_Cint2.C1
+= tsense_analog_0.m_s tsense_analog_0.Xm_Cint6.C1
+= tsense_analog_0.m_s tsense_analog_0.Xm_Cint1.C1
+= tsense_analog_0.m_s tsense_analog_0.Xm_Cint5.C1
+= tsense_analog_0.m_s tsense_analog_0.Xm_Cint0.C1
+C tsense_analog_0.m_vcm0 29.4
+R tsense_analog_0.m_vcm 8140
+= tsense_analog_0.m_vcm tsense_analog_0.Xm_Mcm0.D
+= tsense_analog_0.m_vcm tsense_analog_0.Xm_Q4.Emitter
+= tsense_analog_0.m_vcm tsense_analog_0.Xm_Mp1b_h1.G1
+= tsense_analog_0.m_vcm tsense_analog_0.Xm_Mp1b_h1.G0
+= tsense_analog_0.m_vcm tsense_analog_0.Xm_Mp1i_h0.G1
+= tsense_analog_0.m_vcm tsense_analog_0.Xm_Mp1i_h0.G0
+= tsense_analog_0.m_vcm tsense_analog_0.Xm_Mp1i_h1.G1
+= tsense_analog_0.m_vcm tsense_analog_0.Xm_Mp1i_h1.G0
+= tsense_analog_0.m_vcm tsense_analog_0.Xm_Mp1b_h0.G1
+= tsense_analog_0.m_vcm tsense_analog_0.Xm_Mp1b_h0.G0
+= tsense_analog_0.m_vcm tsense_analog_0.Xm_Mc1_h0.G
+= tsense_analog_0.m_vcm tsense_analog_0.Xm_Mc1_h1.G
+C tsense_analog_0.vdda0 680.0
+R tsense_analog_0.vdda 442883
+= tsense_analog_0.vdda tsense_analog_0.XDUM53.G
+= tsense_analog_0.vdda tsense_analog_0.XDUM53.S
+= tsense_analog_0.vdda tsense_analog_0.XDUM53.D
+= tsense_analog_0.vdda tsense_analog_0.XDUM52.G
+= tsense_analog_0.vdda tsense_analog_0.XDUM52.S
+= tsense_analog_0.vdda tsense_analog_0.XDUM52.D
+= tsense_analog_0.vdda tsense_analog_0.XRflt.R2
+= tsense_analog_0.vdda tsense_analog_0.XDUM51.G
+= tsense_analog_0.vdda tsense_analog_0.XDUM51.S
+= tsense_analog_0.vdda tsense_analog_0.XDUM51.D
+= tsense_analog_0.vdda tsense_analog_0.XDUM50.G
+= tsense_analog_0.vdda tsense_analog_0.XDUM50.S
+= tsense_analog_0.vdda tsense_analog_0.XDUM50.D
+= tsense_analog_0.vdda tsense_analog_0.XRlong.R2_16
+= tsense_analog_0.vdda tsense_analog_0.XRlong.R2_12
+= tsense_analog_0.vdda tsense_analog_0.XRlong.R2_11
+= tsense_analog_0.vdda tsense_analog_0.XRlong.R2_10
+= tsense_analog_0.vdda tsense_analog_0.XRlong.R2_9
+= tsense_analog_0.vdda tsense_analog_0.XRlong.R2_8
+= tsense_analog_0.vdda tsense_analog_0.XRlong.R2_7
+= tsense_analog_0.vdda tsense_analog_0.XRlong.R2_6
+= tsense_analog_0.vdda tsense_analog_0.XRlong.R2_5
+= tsense_analog_0.vdda tsense_analog_0.XRlong.R2_4
+= tsense_analog_0.vdda tsense_analog_0.XRlong.R2_3
+= tsense_analog_0.vdda tsense_analog_0.XRlong.R2_2
+= tsense_analog_0.vdda tsense_analog_0.XRlong.R2_1
+= tsense_analog_0.vdda tsense_analog_0.XCdec0_9.G3
+= tsense_analog_0.vdda tsense_analog_0.XCdec0_9.G2
+= tsense_analog_0.vdda tsense_analog_0.XCdec0_9.G1
+= tsense_analog_0.vdda tsense_analog_0.XCdec0_9.G0
+= tsense_analog_0.vdda tsense_analog_0.XCdec0_11.G2
+= tsense_analog_0.vdda tsense_analog_0.XCdec0_11.G1
+= tsense_analog_0.vdda tsense_analog_0.XCdec0_11.G0
+= tsense_analog_0.vdda tsense_analog_0.XCdec0_8.G3
+= tsense_analog_0.vdda tsense_analog_0.XCdec0_8.G2
+= tsense_analog_0.vdda tsense_analog_0.XCdec0_8.G1
+= tsense_analog_0.vdda tsense_analog_0.XCdec0_8.G0
+= tsense_analog_0.vdda tsense_analog_0.XCdec0_10.G2
+= tsense_analog_0.vdda tsense_analog_0.XCdec0_10.G1
+= tsense_analog_0.vdda tsense_analog_0.XCdec0_10.G0
+= tsense_analog_0.vdda tsense_analog_0.XDUM49.G
+= tsense_analog_0.vdda tsense_analog_0.XDUM49.S
+= tsense_analog_0.vdda tsense_analog_0.XDUM49.D
+= tsense_analog_0.vdda tsense_analog_0.XDUM48.G
+= tsense_analog_0.vdda tsense_analog_0.XDUM48.S
+= tsense_analog_0.vdda tsense_analog_0.XDUM48.D
+= tsense_analog_0.vdda tsense_analog_0.XMx.S
+= tsense_analog_0.vdda tsense_analog_0.XCdec0_7.G4
+= tsense_analog_0.vdda tsense_analog_0.XCdec0_7.G3
+= tsense_analog_0.vdda tsense_analog_0.XCdec0_7.G2
+= tsense_analog_0.vdda tsense_analog_0.XCdec0_7.G1
+= tsense_analog_0.vdda tsense_analog_0.XCdec0_7.G0
+= tsense_analog_0.vdda tsense_analog_0.XCdec0_6.G4
+= tsense_analog_0.vdda tsense_analog_0.XCdec0_6.G3
+= tsense_analog_0.vdda tsense_analog_0.XCdec0_6.G2
+= tsense_analog_0.vdda tsense_analog_0.XCdec0_6.G1
+= tsense_analog_0.vdda tsense_analog_0.XCdec0_6.G0
+= tsense_analog_0.vdda tsense_analog_0.XRshort.R2_4
+= tsense_analog_0.vdda tsense_analog_0.XRshort.R2_3
+= tsense_analog_0.vdda tsense_analog_0.XRshort.R2_2
+= tsense_analog_0.vdda tsense_analog_0.XRshort.R2_1
+= tsense_analog_0.vdda tsense_analog_0.XCdec0_5.G4
+= tsense_analog_0.vdda tsense_analog_0.XCdec0_5.G3
+= tsense_analog_0.vdda tsense_analog_0.XCdec0_5.G2
+= tsense_analog_0.vdda tsense_analog_0.XCdec0_5.G1
+= tsense_analog_0.vdda tsense_analog_0.XCdec0_5.G0
+= tsense_analog_0.vdda tsense_analog_0.XCdec0_4.G4
+= tsense_analog_0.vdda tsense_analog_0.XCdec0_4.G3
+= tsense_analog_0.vdda tsense_analog_0.XCdec0_4.G2
+= tsense_analog_0.vdda tsense_analog_0.XCdec0_4.G1
+= tsense_analog_0.vdda tsense_analog_0.XCdec0_4.G0
+= tsense_analog_0.vdda tsense_analog_0.XCdec0_3.G4
+= tsense_analog_0.vdda tsense_analog_0.XCdec0_3.G3
+= tsense_analog_0.vdda tsense_analog_0.XCdec0_3.G2
+= tsense_analog_0.vdda tsense_analog_0.XCdec0_3.G1
+= tsense_analog_0.vdda tsense_analog_0.XCdec0_3.G0
+= tsense_analog_0.vdda tsense_analog_0.XCdec0_1.G4
+= tsense_analog_0.vdda tsense_analog_0.XCdec0_1.G3
+= tsense_analog_0.vdda tsense_analog_0.XCdec0_1.G2
+= tsense_analog_0.vdda tsense_analog_0.XCdec0_1.G1
+= tsense_analog_0.vdda tsense_analog_0.XCdec0_1.G0
+= tsense_analog_0.vdda tsense_analog_0.XCdec0_0.G4
+= tsense_analog_0.vdda tsense_analog_0.XCdec0_0.G3
+= tsense_analog_0.vdda tsense_analog_0.XCdec0_0.G2
+= tsense_analog_0.vdda tsense_analog_0.XCdec0_0.G1
+= tsense_analog_0.vdda tsense_analog_0.XCdec0_0.G0
+= tsense_analog_0.vdda tsense_analog_0.XCdec0_2.G4
+= tsense_analog_0.vdda tsense_analog_0.XCdec0_2.G3
+= tsense_analog_0.vdda tsense_analog_0.XCdec0_2.G2
+= tsense_analog_0.vdda tsense_analog_0.XCdec0_2.G1
+= tsense_analog_0.vdda tsense_analog_0.XCdec0_2.G0
+= tsense_analog_0.vdda tsense_analog_0.Xm_Mc4.S
+= tsense_analog_0.vdda tsense_analog_0.XMcbp.S
+= tsense_analog_0.vdda tsense_analog_0.Xm_Mi2p.S
+= tsense_analog_0.vdda tsense_analog_0.Xm_Mbp.S
+= tsense_analog_0.vdda tsense_analog_0.Xm_Mi1p.S
+= tsense_analog_0.vdda tsense_analog_0.Xm_Mc3.S
+C tsense_analog_0.A2_tail0 24.5
+R tsense_analog_0.A2_tail 115546
+= tsense_analog_0.A2_tail tsense_analog_0.XA2_Mt.D
+= tsense_analog_0.A2_tail tsense_analog_0.XDUM47.G
+= tsense_analog_0.A2_tail tsense_analog_0.XDUM47.S
+= tsense_analog_0.A2_tail tsense_analog_0.XDUM47.D
+= tsense_analog_0.A2_tail tsense_analog_0.XA2_Mp1_h1.S
+= tsense_analog_0.A2_tail tsense_analog_0.XA2_Mp2_h1.S
+= tsense_analog_0.A2_tail tsense_analog_0.XA2_Mp2_h0.S
+= tsense_analog_0.A2_tail tsense_analog_0.XA2_Mp1_h0.S
+= tsense_analog_0.A2_tail tsense_analog_0.XDUM46.G
+= tsense_analog_0.A2_tail tsense_analog_0.XDUM46.S
+= tsense_analog_0.A2_tail tsense_analog_0.XDUM46.D
+C tsense_analog_0.A1_tail0 24.1
+R tsense_analog_0.A1_tail 115553
+= tsense_analog_0.A1_tail tsense_analog_0.XA1_Mt.D
+= tsense_analog_0.A1_tail tsense_analog_0.XDUM45.G
+= tsense_analog_0.A1_tail tsense_analog_0.XDUM45.S
+= tsense_analog_0.A1_tail tsense_analog_0.XDUM45.D
+= tsense_analog_0.A1_tail tsense_analog_0.XA1_Mp1_h1.S
+= tsense_analog_0.A1_tail tsense_analog_0.XA1_Mp2_h1.S
+= tsense_analog_0.A1_tail tsense_analog_0.XDUM44.G
+= tsense_analog_0.A1_tail tsense_analog_0.XDUM44.S
+= tsense_analog_0.A1_tail tsense_analog_0.XDUM44.D
+= tsense_analog_0.A1_tail tsense_analog_0.XA1_Mp1_h0.S
+= tsense_analog_0.A1_tail tsense_analog_0.XA1_Mp2_h0.S
+C tsense_analog_0.m_tb0 25.6
+R tsense_analog_0.m_tb 174314
+= tsense_analog_0.m_tb tsense_analog_0.Xm_Tb0_h0.D2
+= tsense_analog_0.m_tb tsense_analog_0.Xm_Tb0_h0.D0
+= tsense_analog_0.m_tb tsense_analog_0.Xm_Tb0_h1.D2
+= tsense_analog_0.m_tb tsense_analog_0.Xm_Tb0_h1.D0
+= tsense_analog_0.m_tb tsense_analog_0.Xm_Tb1_h0.D2
+= tsense_analog_0.m_tb tsense_analog_0.Xm_Tb1_h0.D0
+= tsense_analog_0.m_tb tsense_analog_0.Xm_Tb1_h1.D2
+= tsense_analog_0.m_tb tsense_analog_0.Xm_Tb1_h1.D0
+= tsense_analog_0.m_tb tsense_analog_0.Xm_Mp2b_h0.S1
+= tsense_analog_0.m_tb tsense_analog_0.Xm_Mp2b_h1.S1
+= tsense_analog_0.m_tb tsense_analog_0.Xm_Mp1b_h1.S1
+= tsense_analog_0.m_tb tsense_analog_0.XDUM43.G1
+= tsense_analog_0.m_tb tsense_analog_0.XDUM43.S1
+= tsense_analog_0.m_tb tsense_analog_0.XDUM43.G0
+= tsense_analog_0.m_tb tsense_analog_0.XDUM43.D0
+= tsense_analog_0.m_tb tsense_analog_0.XDUM42.G1
+= tsense_analog_0.m_tb tsense_analog_0.XDUM42.S1
+= tsense_analog_0.m_tb tsense_analog_0.XDUM42.G0
+= tsense_analog_0.m_tb tsense_analog_0.XDUM42.D0
+= tsense_analog_0.m_tb tsense_analog_0.Xm_Mp1b_h0.S1
+C tsense_analog_0.m_ti0 29.2
+R tsense_analog_0.m_ti 174318
+= tsense_analog_0.m_ti tsense_analog_0.Xm_Ti1_h1.D2
+= tsense_analog_0.m_ti tsense_analog_0.Xm_Ti1_h1.D0
+= tsense_analog_0.m_ti tsense_analog_0.Xm_Ti1_h0.D2
+= tsense_analog_0.m_ti tsense_analog_0.Xm_Ti1_h0.D0
+= tsense_analog_0.m_ti tsense_analog_0.Xm_Ti0_h1.D2
+= tsense_analog_0.m_ti tsense_analog_0.Xm_Ti0_h1.D0
+= tsense_analog_0.m_ti tsense_analog_0.Xm_Ti0_h0.D2
+= tsense_analog_0.m_ti tsense_analog_0.Xm_Ti0_h0.D0
+= tsense_analog_0.m_ti tsense_analog_0.XDUM40.G1
+= tsense_analog_0.m_ti tsense_analog_0.XDUM40.S1
+= tsense_analog_0.m_ti tsense_analog_0.XDUM40.G0
+= tsense_analog_0.m_ti tsense_analog_0.XDUM40.D0
+= tsense_analog_0.m_ti tsense_analog_0.Xm_Mp1i_h0.S1
+= tsense_analog_0.m_ti tsense_analog_0.Xm_Mp2i_h0.S1
+= tsense_analog_0.m_ti tsense_analog_0.Xm_Mp2i_h1.S1
+= tsense_analog_0.m_ti tsense_analog_0.Xm_Mp1i_h1.S1
+= tsense_analog_0.m_ti tsense_analog_0.XDUM41.G1
+= tsense_analog_0.m_ti tsense_analog_0.XDUM41.S1
+= tsense_analog_0.m_ti tsense_analog_0.XDUM41.G0
+= tsense_analog_0.m_ti tsense_analog_0.XDUM41.D0
+C w_714_2271#0 1826.5
+R w_714_2271# 2338

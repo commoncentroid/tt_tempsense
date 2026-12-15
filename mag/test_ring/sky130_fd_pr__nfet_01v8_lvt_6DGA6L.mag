@@ -1,0 +1,79 @@
+magic
+tech sky130A
+magscale 1 2
+timestamp 1797183523
+<< checkpaint >>
+rect -1310 1364 1310 1448
+rect -1356 1360 1356 1364
+rect -1368 -1360 1368 1360
+rect -1356 -1364 1356 -1360
+rect -1310 -1448 1310 -1364
+<< nmoslvt >>
+rect -50 -100 50 100
+<< ndiff >>
+rect -108 88 -50 100
+rect -108 -88 -96 88
+rect -62 -88 -50 88
+rect -108 -100 -50 -88
+rect 50 88 108 100
+rect 50 -88 62 88
+rect 96 -88 108 88
+rect 50 -100 108 -88
+<< ndiffc >>
+rect -96 -88 -62 88
+rect 62 -88 96 88
+<< poly >>
+rect -50 172 50 188
+rect -50 138 -34 172
+rect 34 138 50 172
+rect -50 100 50 138
+rect -50 -138 50 -100
+rect -50 -172 -34 -138
+rect 34 -172 50 -138
+rect -50 -188 50 -172
+<< polycont >>
+rect -34 138 34 172
+rect -34 -172 34 -138
+<< locali >>
+rect -50 138 -34 172
+rect 34 138 50 172
+rect -96 88 -62 104
+rect -96 -104 -62 -88
+rect 62 88 96 104
+rect 62 -104 96 -88
+rect -50 -172 -34 -138
+rect 34 -172 50 -138
+<< viali >>
+rect -34 138 34 172
+rect -96 -88 -62 88
+rect 62 -88 96 88
+rect -34 -172 34 -138
+<< metal1 >>
+rect -46 172 46 178
+rect -46 138 -34 172
+rect 34 138 46 172
+rect -46 132 46 138
+rect -102 88 -56 100
+rect -102 -88 -96 88
+rect -62 -88 -56 88
+rect -102 -100 -56 -88
+rect 56 88 102 100
+rect 56 -88 62 88
+rect 96 -88 102 88
+rect 56 -100 102 -88
+rect -46 -138 46 -132
+rect -46 -172 -34 -138
+rect 34 -172 46 -138
+rect -46 -178 46 -172
+<< labels >>
+rlabel ndiffc -79 0 -79 0 0 D
+port 1 nsew
+rlabel ndiffc 79 0 79 0 0 S
+port 2 nsew
+rlabel polycont 0 155 0 155 0 G
+port 3 nsew
+<< properties >>
+string gencell sky130_fd_pr__nfet_01v8_lvt
+string library sky130
+string parameters w 1 l 0.5 m 1 nf 1 diffcov 100 polycov 100 guard 0 glc 1 grc 1 gtc 1 gbc 1 tbcov 100 rlcov 100 topc 1 botc 1 poverlap 0 doverlap 1 lmin 0.15 wmin 0.42 class mosfet compatible {sky130_fd_pr__nfet_01v8 sky130_fd_pr__nfet_01v8_lvt  sky130_fd_bs_flash__special_sonosfet_star  sky130_fd_pr__nfet_g5v0d10v5 sky130_fd_pr__nfet_05v0_nvt  sky130_fd_pr__nfet_03v3_nvt} full_metal 1 conn_gates 0 viasrc 100 viadrn 100 viagate 100 viagb 0 viagr 0 viagl 0 viagt 0 doports 1
+<< end >>

@@ -1,0 +1,7 @@
+ideal supply                           a  25.376  b  25.272  mean  25.324  shift +0.000  a-b +0.104  supply ripple    0.0 mV pp  avg 1.8000 V  gnd peak   0.0 mV  vint 0.58..0.80
+realistic, no filter                   a  24.476  b  24.683  mean  24.579  shift -0.745  a-b -0.207  supply ripple  480.2 mV pp  avg 1.7933 V  gnd peak 238.8 mV  vint 0.58..0.80
+vdd filter 200 ohm + 100 pF            a  25.348  b  25.234  mean  25.291  shift -0.033  a-b +0.115  supply ripple   34.8 mV pp  avg 1.7858 V  gnd peak 206.2 mV  vint 0.58..0.80
+vdd filter 400 ohm + 50 pF             a  25.339  b  25.225  mean  25.282  shift -0.042  a-b +0.114  supply ripple   38.0 mV pp  avg 1.7780 V  gnd peak 222.6 mV  vint 0.58..0.80
+vdd filter 1k + 20 pF                  a  25.300  b  25.135  mean  25.218  shift -0.106  a-b +0.165  supply ripple   63.4 mV pp  avg 1.7547 V  gnd peak 233.5 mV  vint 0.58..0.80
+x3, vdd filter 400 ohm + 50 pF         a  25.265  b  25.021  mean  25.143  shift -0.181  a-b +0.244  supply ripple   71.0 mV pp  avg 1.7719 V  gnd peak 423.7 mV  vint 0.58..0.80
+x3, 50 ohm shared, vdd filter 400 ohm + 50 pF a  24.896  b  24.586  mean  24.741  shift -0.583  a-b +0.309  supply ripple  135.5 mV pp  avg 1.7543 V  gnd peak 555.1 mV  vint 0.58..0.80

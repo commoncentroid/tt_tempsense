@@ -1,0 +1,198 @@
+magic
+tech sky130A
+magscale 1 2
+timestamp 1797183721
+<< checkpaint >>
+rect -3041 -1760 3041 1760
+<< nwell >>
+rect -1781 -500 1781 500
+<< pmoslvt >>
+rect -1687 -400 -887 400
+rect -829 -400 -29 400
+rect 29 -400 829 400
+rect 887 -400 1687 400
+<< pdiff >>
+rect -1745 388 -1687 400
+rect -1745 -388 -1733 388
+rect -1699 -388 -1687 388
+rect -1745 -400 -1687 -388
+rect -887 388 -829 400
+rect -887 -388 -875 388
+rect -841 -388 -829 388
+rect -887 -400 -829 -388
+rect -29 388 29 400
+rect -29 -388 -17 388
+rect 17 -388 29 388
+rect -29 -400 29 -388
+rect 829 388 887 400
+rect 829 -388 841 388
+rect 875 -388 887 388
+rect 829 -400 887 -388
+rect 1687 388 1745 400
+rect 1687 -388 1699 388
+rect 1733 -388 1745 388
+rect 1687 -400 1745 -388
+<< pdiffc >>
+rect -1733 -388 -1699 388
+rect -875 -388 -841 388
+rect -17 -388 17 388
+rect 841 -388 875 388
+rect 1699 -388 1733 388
+<< poly >>
+rect -1687 481 -887 497
+rect -1687 447 -1671 481
+rect -903 447 -887 481
+rect -1687 400 -887 447
+rect -829 481 -29 497
+rect -829 447 -813 481
+rect -45 447 -29 481
+rect -829 400 -29 447
+rect 29 481 829 497
+rect 29 447 45 481
+rect 813 447 829 481
+rect 29 400 829 447
+rect 887 481 1687 497
+rect 887 447 903 481
+rect 1671 447 1687 481
+rect 887 400 1687 447
+rect -1687 -447 -887 -400
+rect -1687 -481 -1671 -447
+rect -903 -481 -887 -447
+rect -1687 -497 -887 -481
+rect -829 -447 -29 -400
+rect -829 -481 -813 -447
+rect -45 -481 -29 -447
+rect -829 -497 -29 -481
+rect 29 -447 829 -400
+rect 29 -481 45 -447
+rect 813 -481 829 -447
+rect 29 -497 829 -481
+rect 887 -447 1687 -400
+rect 887 -481 903 -447
+rect 1671 -481 1687 -447
+rect 887 -497 1687 -481
+<< polycont >>
+rect -1671 447 -903 481
+rect -813 447 -45 481
+rect 45 447 813 481
+rect 903 447 1671 481
+rect -1671 -481 -903 -447
+rect -813 -481 -45 -447
+rect 45 -481 813 -447
+rect 903 -481 1671 -447
+<< locali >>
+rect -1687 447 -1671 481
+rect -903 447 -887 481
+rect -829 447 -813 481
+rect -45 447 -29 481
+rect 29 447 45 481
+rect 813 447 829 481
+rect 887 447 903 481
+rect 1671 447 1687 481
+rect -1733 388 -1699 404
+rect -1733 -404 -1699 -388
+rect -875 388 -841 404
+rect -875 -404 -841 -388
+rect -17 388 17 404
+rect -17 -404 17 -388
+rect 841 388 875 404
+rect 841 -404 875 -388
+rect 1699 388 1733 404
+rect 1699 -404 1733 -388
+rect -1687 -481 -1671 -447
+rect -903 -481 -887 -447
+rect -829 -481 -813 -447
+rect -45 -481 -29 -447
+rect 29 -481 45 -447
+rect 813 -481 829 -447
+rect 887 -481 903 -447
+rect 1671 -481 1687 -447
+<< viali >>
+rect -1671 447 -903 481
+rect -813 447 -45 481
+rect 45 447 813 481
+rect 903 447 1671 481
+rect -1733 -388 -1699 388
+rect -875 -388 -841 388
+rect -17 -388 17 388
+rect 841 -388 875 388
+rect 1699 -388 1733 388
+rect -1671 -481 -903 -447
+rect -813 -481 -45 -447
+rect 45 -481 813 -447
+rect 903 -481 1671 -447
+<< metal1 >>
+rect -1683 481 -891 487
+rect -1683 447 -1671 481
+rect -903 447 -891 481
+rect -1683 441 -891 447
+rect -825 481 -33 487
+rect -825 447 -813 481
+rect -45 447 -33 481
+rect -825 441 -33 447
+rect 33 481 825 487
+rect 33 447 45 481
+rect 813 447 825 481
+rect 33 441 825 447
+rect 891 481 1683 487
+rect 891 447 903 481
+rect 1671 447 1683 481
+rect 891 441 1683 447
+rect -1739 388 -1693 400
+rect -1739 -388 -1733 388
+rect -1699 -388 -1693 388
+rect -1739 -400 -1693 -388
+rect -881 388 -835 400
+rect -881 -388 -875 388
+rect -841 -388 -835 388
+rect -881 -400 -835 -388
+rect -23 388 23 400
+rect -23 -388 -17 388
+rect 17 -388 23 388
+rect -23 -400 23 -388
+rect 835 388 881 400
+rect 835 -388 841 388
+rect 875 -388 881 388
+rect 835 -400 881 -388
+rect 1693 388 1739 400
+rect 1693 -388 1699 388
+rect 1733 -388 1739 388
+rect 1693 -400 1739 -388
+rect -1683 -447 -891 -441
+rect -1683 -481 -1671 -447
+rect -903 -481 -891 -447
+rect -1683 -487 -891 -481
+rect -825 -447 -33 -441
+rect -825 -481 -813 -447
+rect -45 -481 -33 -447
+rect -825 -487 -33 -481
+rect 33 -447 825 -441
+rect 33 -481 45 -447
+rect 813 -481 825 -447
+rect 33 -487 825 -481
+rect 891 -447 1683 -441
+rect 891 -481 903 -447
+rect 1671 -481 1683 -447
+rect 891 -487 1683 -481
+<< labels >>
+rlabel pdiffc -1716 0 -1716 0 0 D0
+port 1 nsew
+rlabel polycont -1287 464 -1287 464 0 G0
+port 2 nsew
+rlabel pdiffc -858 0 -858 0 0 S1
+port 3 nsew
+rlabel polycont -429 464 -429 464 0 G1
+port 4 nsew
+rlabel pdiffc 0 0 0 0 0 D2
+port 5 nsew
+rlabel polycont 429 464 429 464 0 G2
+port 6 nsew
+rlabel pdiffc 858 0 858 0 0 S3
+port 7 nsew
+rlabel polycont 1287 464 1287 464 0 G3
+port 8 nsew
+<< properties >>
+string gencell sky130_fd_pr__pfet_01v8_lvt
+string library sky130
+string parameters w 4 l 4 m 1 nf 4 diffcov 100 polycov 100 guard 0 glc 1 grc 1 gtc 1 gbc 1 tbcov 100 rlcov 100 topc 1 botc 1 poverlap 0 doverlap 1 lmin 0.35 wmin 0.42 class mosfet compatible {sky130_fd_pr__pfet_01v8  sky130_fd_pr__pfet_01v8_lvt sky130_fd_pr__pfet_01v8_hvt  sky130_fd_pr__pfet_g5v0d10v5} full_metal 1 conn_gates 0 viasrc 100 viadrn 100 viagate 100 viagb 0 viagr 0 viagl 0 viagt 0 doports 1
+<< end >>

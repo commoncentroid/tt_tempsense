@@ -1,0 +1,77 @@
+magic
+tech sky130A
+magscale 1 2
+timestamp 1797183523
+<< checkpaint >>
+rect -1754 -1560 1754 1560
+<< nwell >>
+rect -494 -300 494 300
+<< pmoslvt >>
+rect -400 -200 400 200
+<< pdiff >>
+rect -458 188 -400 200
+rect -458 -188 -446 188
+rect -412 -188 -400 188
+rect -458 -200 -400 -188
+rect 400 188 458 200
+rect 400 -188 412 188
+rect 446 -188 458 188
+rect 400 -200 458 -188
+<< pdiffc >>
+rect -446 -188 -412 188
+rect 412 -188 446 188
+<< poly >>
+rect -400 281 400 297
+rect -400 247 -384 281
+rect 384 247 400 281
+rect -400 200 400 247
+rect -400 -247 400 -200
+rect -400 -281 -384 -247
+rect 384 -281 400 -247
+rect -400 -297 400 -281
+<< polycont >>
+rect -384 247 384 281
+rect -384 -281 384 -247
+<< locali >>
+rect -400 247 -384 281
+rect 384 247 400 281
+rect -446 188 -412 204
+rect -446 -204 -412 -188
+rect 412 188 446 204
+rect 412 -204 446 -188
+rect -400 -281 -384 -247
+rect 384 -281 400 -247
+<< viali >>
+rect -384 247 384 281
+rect -446 -188 -412 188
+rect 412 -188 446 188
+rect -384 -281 384 -247
+<< metal1 >>
+rect -396 281 396 287
+rect -396 247 -384 281
+rect 384 247 396 281
+rect -396 241 396 247
+rect -452 188 -406 200
+rect -452 -188 -446 188
+rect -412 -188 -406 188
+rect -452 -200 -406 -188
+rect 406 188 452 200
+rect 406 -188 412 188
+rect 446 -188 452 188
+rect 406 -200 452 -188
+rect -396 -247 396 -241
+rect -396 -281 -384 -247
+rect 384 -281 396 -247
+rect -396 -287 396 -281
+<< labels >>
+rlabel pdiffc -429 0 -429 0 0 D
+port 1 nsew
+rlabel pdiffc 429 0 429 0 0 S
+port 2 nsew
+rlabel polycont 0 264 0 264 0 G
+port 3 nsew
+<< properties >>
+string gencell sky130_fd_pr__pfet_01v8_lvt
+string library sky130
+string parameters w 2 l 4 m 1 nf 1 diffcov 100 polycov 100 guard 0 glc 1 grc 1 gtc 1 gbc 1 tbcov 100 rlcov 100 topc 1 botc 1 poverlap 0 doverlap 1 lmin 0.35 wmin 0.42 class mosfet compatible {sky130_fd_pr__pfet_01v8  sky130_fd_pr__pfet_01v8_lvt sky130_fd_pr__pfet_01v8_hvt  sky130_fd_pr__pfet_g5v0d10v5} full_metal 1 conn_gates 0 viasrc 100 viadrn 100 viagate 100 viagb 0 viagr 0 viagl 0 viagt 0 doports 1
+<< end >>

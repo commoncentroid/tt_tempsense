@@ -9,3 +9,26 @@ test/sim_build
 test/__pycache__/
 test/results.xml
 test/gate_level_netlist.v
+
+# local tools, downloads and regenerable build output
+.venv-ll/
+__pycache__/
+precheck/download/
+precheck/venv/
+precheck/run/
+enclosure/download/
+digital/runs/
+digital/run.log
+test/sim.vvp
+test/gl/*.vcd
+mag/**/*.ext
+*.log
+*.vvp
+
+# generated files that embed the absolute path of the checkout
+sim/dbg/
+mag/tile/_run.tcl
+mag/tile/lvs.tcl
+test/gl/tb_sdf_*.v
+digital/final/json_h/
+xschem/netlist/

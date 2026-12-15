@@ -1,0 +1,35 @@
+* NGSPICE file created from test_decap.ext - technology: sky130A
+
+.subckt sky130_fd_pr__res_xhigh_po_2p85_4TNCZK B R1 R2
+X0 R1 R2 B sky130_fd_pr__res_xhigh_po_2p85 l=0.5
+.ends
+
+.subckt sky130_fd_pr__res_xhigh_po_2p85_KB8862 B R1 R2
+X0 R1 R2 B sky130_fd_pr__res_xhigh_po_2p85 l=0.6
+.ends
+
+.subckt sky130_fd_pr__res_xhigh_po_5p73_XDJ663 B R1 R2
+X0 R1 R2 B sky130_fd_pr__res_xhigh_po_5p73 l=1.05
+.ends
+
+.subckt sky130_fd_pr__nfet_01v8_HPM23X D0 G0 S1 G1 D2 S2 G2 VSUBS
+X0 S2 G2 D2 VSUBS sky130_fd_pr__nfet_01v8 ad=4.35 pd=30.58 as=2.175 ps=15.29 w=15 l=8
+X1 S1 G0 D0 VSUBS sky130_fd_pr__nfet_01v8 ad=2.175 pd=15.29 as=4.35 ps=30.58 w=15 l=8
+X2 D2 G1 S1 VSUBS sky130_fd_pr__nfet_01v8 ad=2.175 pd=15.29 as=2.175 ps=15.29 w=15 l=8
+.ends
+
+.subckt sky130_fd_pr__nfet_01v8_K8F32L D0 G0 S1 G1 a_1629_n1500# VSUBS
+X0 S1 G0 D0 VSUBS sky130_fd_pr__nfet_01v8 ad=2.175 pd=15.29 as=4.35 ps=30.58 w=15 l=8
+X1 a_1629_n1500# G1 S1 VSUBS sky130_fd_pr__nfet_01v8 ad=4.35 pd=30.58 as=2.175 ps=15.29 w=15 l=8
+.ends
+
+.subckt test_decap vdd vdda vss
+XXR0 vss vdd vdda sky130_fd_pr__res_xhigh_po_2p85_4TNCZK
+XXR1 vss vdd vdda sky130_fd_pr__res_xhigh_po_2p85_KB8862
+XXR2 vss vdd vdda sky130_fd_pr__res_xhigh_po_5p73_XDJ663
+XXC0 vss vdda vss vdda vss vss vdda vss sky130_fd_pr__nfet_01v8_HPM23X
+XXC1 vss vdda vss vdda vss vss vdda vss sky130_fd_pr__nfet_01v8_HPM23X
+XXC2 vss vdda vss vdda vss vss sky130_fd_pr__nfet_01v8_K8F32L
+XXC3 vss vdda vss vdda vss vss sky130_fd_pr__nfet_01v8_K8F32L
+.ends
+

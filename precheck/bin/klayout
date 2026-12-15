@@ -1,0 +1,4 @@
+#!/bin/sh
+# klayout for the precheck: runs the copy inside the LibreLane container with the same paths mounted.
+P=$(cd "$(dirname "$0")/.." && pwd)
+exec /opt/homebrew/bin/docker run --rm -v "$P":"$P" -v /opt/pdk/share/pdk:/opt/pdk/share/pdk:ro -w "$PWD" ghcr.io/librelane/librelane:3.0.17 klayout "$@"

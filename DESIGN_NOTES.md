@@ -1,0 +1,371 @@
+# Design notes — bandgap temperature sensor (target: Tiny Tapeout TTSKY27a, sky130A)
+
+## Architecture
+| Block | File | Status |
+|---|---|---|
+| PTAT core (1:8 PNP, chopped OTA1, DEM mirror, current-sensing start-up) | sim/tsense_fe.lib (from scripts/gen_fe.py) | transistor level; corners + Monte Carlo done |
+| VBE-to-current (chopped OTA2, M4, R2) | sim/tsense_fe.lib | transistor level; corners + Monte Carlo done |
+| Chopper / DEM switches (20 low-Vt NMOS 1/0.5, driven by chop / chopb) | sim/tsense_fe.lib (`tsense_fe`) | transistor level; static phases in corners + Monte Carlo, live toggling checked on 6 chips |
+| Sigma-delta integrator, comparator, current steering | — | behavioral model only (scripts/sd_model.py) |
+| Decimator, °C conversion, BCD, 7-seg sequencer, chop clock | src/tsense_digital.v | RTL + testbench pass; ~833 sky130_fd_sc_hd cells, 8100 µm² |
+| Top-level analog layout (2x2 tile) | — | not started |
+
+Figures: results/arch_system.png, results/arch_frontend.png, results/pvt_summary.png.
+
+## Front-end sizes (scripts/gen_fe.py SIZES)
+- R1 = 4, R2 = 48 units of xhigh_po_2p85, 24.5 µm long.
+- Every VG / VG2 mirror device and both OTA tails: pfet_01v8_lvt 4/4 with a 290 kΩ source resistor
+  (xhigh_po_0p69, 100 µm; ≈0.24 V drop). Low-Vt is needed for headroom with the degeneration.
+- OTA: lvt PMOS pair 20/2 in its own well, lvt NMOS load 8/2; drives an lvt NMOS (16/2) that pulls a PMOS diode.
+  OTA2 tail is half current (L×2); Mdrv2 has 150 kΩ source degeneration.
+- Compensation: Cc1 = 40×40 µm MIM (≈3.2 pF) at vn1, Cc2 = 50×50 µm (≈5 pF) at vn2.
+
+## Results (current design, real chopper switches)
+- Nominal (tt, 1.8 V): I_PTAT 0.60…1.03 µA, I_CTAT 0.93…0.57 µA over −40…125 °C.
+  T10 = (count·6588 >> 16) − 2984; peak error 0.30 °C. Real vs ideal switches: 0.005 °C shift.
+- Live chopping (scripts/chop_dynamic.py; chop toggling every 409.6 µs, 1 ns edges, nominal + 5 mismatch seeds,
+  −40/27/125 °C): time-averaged reading differs from the static two-phase average by ≤ 0.010 °C.
+- Loop stability (scripts/loopgain.py, 5 corners × 1.62/1.8/1.98 V × −40/27/125 °C, all 45 points per loop solved):
+  PTAT loop phase margin ≥ 64.8°, VBE-to-current loop ≥ 55.6° (results/loopgain_switched.txt).
+- Corners (9 corners × 3 supplies, chopped, one-point trim at 25 °C): median worst error 0.59 °C, max 1.83 °C
+  (sf, 1.62 V, −40 °C; identical with ideal switches, so it is an amplifier headroom limit, not the switches).
+  Two 1.62 V slow-corner runs settle slowly at −40/−25 °C (>0.1 % drift between 80 and 100 µs).
+- Monte Carlo (200 chips, tt_mm, 1.8 V), worst error per chip over −40…125 °C after trim:
+  | | spread at 25 °C before trim | median | 90th pct | max |
+  |---|---|---|---|---|
+  | chopped | σ 2.2 °C | 0.72 °C | 1.20 °C | 2.26 °C |
+  | not chopped | σ 10.9 °C | 2.7 °C | 6.6 °C | 22.3 °C |
+  Chopping is required. Trim used: −5…+6 °C (available ±16 °C in 0.5 °C steps).
+  (Mismatch draws differ from the ideal-switch run, so compare statistics, not individual chips.)
+
+## Simulation notes
+- One power-up transient per temperature (DC sweeps give non-physical solutions); gear, 50 ns step, reltol 1e-4.
+  AC loop-gain decks take their operating point from a power-up transient (wrnodev → .nodeset).
+  Looser settings put ~0.5 % of power-ups on an impossible state (VG at −1 V); run_pvt.py flags any rail below ground.
+- Monte Carlo seed must be `.options seed=N` in the deck.
+
+## Known risks / to do
+1. chopb must be generated (inverter) and the chop/chopb skew is not modelled; the sigma-delta must spend equal
+   time in both phases. Cold, 1.62 V, slow-NMOS corner is the accuracy limit (1.8 °C).
+2. Sigma-delta at transistor level: integrator OTA, clocked comparator, current-steering switches.
+3. Slow settling at 1.62 V, slow corner, below −25 °C; check start-up time there once the modulator exists.
+4. No layout yet: resistor and PNP matching assume common-centroid layout; parasitics not extracted.
+5. Digital macro must be hardened (LibreLane; needs Docker or GitHub Actions) and placed inside the analog layout.
+6. 7-segment mapping uo_out[0..7] = a..g, dp is assumed from the demo board convention; confirm.
+7. Top module name needs the GitHub username.
+
+## Sigma-delta modulator (scripts/gen_sd.py -> sim/tsense_sdm.lib, schematic results/sch_sdm.png)
+First-order, continuous-time, charge balancing. bs=0: I_PTAT into summing node S; bs=1: I_CTAT pulled out of S
+through a 1:1 degenerated NMOS mirror whose devices are exchanged by chop. Idle current goes to dummy node D,
+held at vcm by a unity-gain buffer. Ones-density mu = I_PTAT/(I_PTAT+I_CTAT). vcm = VBE of a 4th PNP.
+Integrator and buffer: 5-T PMOS-input OTA (pair 40/1, load 8/2, tail 2 x 8 x I_PTAT ~ 13 uA); Cint MIM 63x63 (~8 pF),
+Cd MIM 20x20. Comparator: NMOS pair 8/1, PMOS mirror 4/1, ~6 uA tail, two inverters. Sample rate clk/8 = 1.25 MHz
+(RTL DIV_LOG=3, 2-flop synchroniser); conversion 2^16 samples = 52 ms.
+
+Full-chain results (front end + modulator, both chop phases averaged, 1024-sample windows, scripts/sweep_sdm.py):
+- Nominal, 12 temperatures: +-0.33 C with K1=6578, K0=2986 (results/sdm_fit.json; now in src/tsense_digital.v).
+- Modulator's own error: +0.33 C at -40 to +0.69 C at 125 C, spread <0.1 C over corners and mismatch; absorbed by the fit.
+- Corners (5 x 1.62/1.98 V x -40/25/125 C): max 1.54 C (sf, 1.62 V, -40 C: the front-end headroom limit), median 0.60 C.
+- Mismatch, 24 chips, 1.8 V: 2.1 C sigma before trim; after one-point trim at 25 C median 0.83, max 1.58 C;
+  trim range -5.0..+3.5 C. Single chop phase modulator error is -2.4..+3.4 C (NMOS mirror mismatch), so chop is required.
+- vint stays within 0.33..0.95 V; S ripple <= 34 mV, D ripple <= 29 mV.
+Not covered: noise, a real flip-flop sampling comp (ideal sampler, 210 ns early), full 65536-sample conversion,
+chopb generation/skew, layout parasitics.
+
+## Layout (scripts/layout/, output in mag/)
+Scripted flow, all batch: `python3 -I scripts/layout/lay_analog.py` regenerates mag/analog/tsense_analog.mag, runs magic
+DRC (full deck), extracts, and runs netgen LVS against mag/analog/ref.spice (flattened from the two simulated .lib files
+plus a chop -> chopb inverter). `lay.py` holds the generator: PDK device cells from magic's generators, rows of devices,
+metal2 stubs -> metal3 tracks in channels (left-edge packed) -> metal4 trunks. `lay_sdm.py` / `test_ota.py` are smaller checks.
+Status: tsense_analog (front end + modulator, 155 devices) is 190 x 214 um, magic DRC 0, LVS "match uniquely".
+Netlist changes made for layout (sims before this used the old values):
+- MIM caps split into units <= 30 um (generator limit): Cint 9 x 21x21, Cc1 4 x 20x20, Cc2 4 x 25x25.
+- R1/R2 now 1 and 12 units of 98 um x 2.85 um (were 4 and 48 units of 24.5 um), one 13-stripe array, R1 in the middle.
+- Inverter devices widened to >= 1 um so they can be contacted; wide FETs drawn with 2 or 4 fingers.
+- 290 k and 36 k resistors drawn as shared-ring arrays (1.17 um pitch); single 0.69 um resistors need an RPM mask hint.
+Not done: Tiny Tapeout tile frame/pins/power straps, digital macro (yosys estimate 8,500 um2 of cells, 166 flops),
+top-level wiring, parasitic extraction + re-simulation, matching-driven placement (no dummies, no common centroid),
+wide power routing, antenna/density checks, klayout DRC decks used by the TT precheck.
+Post-layout check (scripts/run_pex.py, C-only extraction, tt 1.8 V, 512-sample windows, results/pex_vs_sch.txt):
+schematic reads -40.34 / 25.06 / 124.77 C; extracted layout reads -39.27 / 26.37 / 125.65 C (mean of both chop phases),
+i.e. a +0.9..+1.3 C shift, mostly constant, and the two chop phases now differ by 0.4-0.6 C. Cause not yet identified
+(candidates: bs/bsb coupling into the summing node, the real chopb inverter). Loop still healthy (vint 0.35..0.94 V, S ripple <= 29 mV).
+
+### Matching-driven placement (added after the first pass; supersedes the size/status above)
+tsense_analog is now 235 x 209 um, 155 devices + 36 dummies, magic DRC 0, LVS match (dummies are in mag/analog/ref.spice).
+- PNPs: 5x5 abutted array. Q1 centre, the eight Q2 around it, Q3 and Q4 mid-left/mid-right of the outer ring, 14 dummies (all terminals to vss).
+- R1/R2: one 15-stripe array: dummy, R2 x6, R1, R2 x6, dummy. Series links alternate top/bottom between neighbours.
+- 290 k and 36 k degeneration arrays: dummy stripe at each end; M1 M2 M3 Mop, M4 Moc and Mna Mnb resistors are neighbours.
+- PMOS mirrors: M1 M2 M3 Mop as halves in D A B C D' D' C B A D order; M4 Moc as A B B A; dummies (to vdd) at both ends.
+- Front-end OTA input pairs and NMOS loads, the integrator input pair and the I_CTAT sink mirror: halves in A B B A between dummies
+  (input-pair dummies sit on the tail net because the pair is in its own well).
+Not common-centroid: the degeneration resistors themselves (single stripes), buffer/comparator pairs, capacitors (no ratio needed).
+Each transistor still has its own guard ring, so "common centroid" here is centroid placement of separate cells, not an interdigitated shared-diffusion array.
+
+## Tile template (def/tt_analog_2x2.def, from TinyTapeout/tt-support-tools tech/sky130A/def/analog)
+Die 334.88 x 225.76 um. All digital pins are met4, on the top edge, x = 30.8 .. 146.7 um (uio_oe, uio_out, uo_out,
+uio_in, ui_in, rst_n, clk, ena from left to right). ua[7:0] on the bottom edge (unused). Power: user-drawn vertical
+met4 stripes VDPWR/VGND from y = 5 to 220.76 um, >= 1.2 um wide (def/magic_init_project.tcl shows the recipe).
+Floorplan implication: analog block is 235 x 209, so the digital macro gets a ~95 um wide column on the left
+(about 20,000 um2 for 8,500 um2 of cells); the 19 input pins at x = 97..147 sit above the analog block and need
+routing room over its top-left corner (the short switch row should move to the right to free it).
+Post-layout check of the matched layout (results/pex_vs_sch.txt, tt 1.8 V, 512-sample windows, mean of both chop phases):
+-39.06 / 26.07 / 125.36 C vs schematic -40.34 / 25.06 / 124.77 C, i.e. +1.28 / +1.01 / +0.59 C; chop phases differ by 0.6-0.9 C.
+Cause still not identified. (An earlier failed run was a deck bug: extracted port order changed; now read from the netlist.)
+
+### Post-layout shift: cause and fix (scripts/pex_bisect.py, results/pex_bisect*.txt)
+The ~1 C post-layout shift was coupling of 2-3.4 fF from full-swing nets onto current-setting nodes: comparator output o2 ->
+sink-mirror gate line ictat_o (-0.72 C when removed), inverter output o3 -> vg rail (-0.31 C), o2 -> vn2 (-0.10 C),
+bs -> ictat_o (+0.61 C, opposite sign), bsb -> sink-mirror source sna (the whole chop-phase difference). Pure loading had no effect.
+Sensitivity is about 0.2-0.3 C per fF: each edge injects C x 1.8 V, the mirror copies it, and a sample is only ~1.15 pC.
+0.35 C of the shift is not wiring (remains with every parasitic C removed: split devices, dummies, junction areas, chopb inverter).
+Fix (router + placement, no circuit change): Block(noisy=[bs, m_bsb, comp, m_o2, m_o3, chop, chopb]) puts those tracks at the
+outer edge of each channel half behind the supply tracks (or one empty pitch), keeps their trunks 4 um from signal trunks;
+comparator and inverters moved to the far end of the NMOS row; switches folded into the three FET rows.
+Current layout: 246.6 x 207.6 um, DRC 0, LVS match; highest routing in the leftmost 60 um is at 205.7 um.
+  pex T= -40  reading a  -39.84  b  -39.85  mean  -39.84  err +0.16  vint 0.72..0.93  s_pp 2
+  pex T=  25  reading a   25.45  b   25.34  mean   25.40  err +0.40  vint 0.57..0.80  s_pp 2
+  pex T= 125  reading a  124.78  b  124.76  mean  124.77  err -0.23  vint 0.35..0.59  s_pp 2
+
+### Digital macro hardening (digital/, LibreLane 3.0.17 in Docker via colima)
+`digital/harden.sh` runs the flow (needs `colima start`); config in digital/config.yaml, results copied to digital/final (GDS, LEF, netlists, metrics).
+Macro tsense_digital 84 x 206 um, routing met1-met3, vertical met4 power stripes VDPWR/VGND. 803 logic cells (166 flops), logic 10,350 um2.
+It only fits with port-input buffering and cell padding off and a 50 ps hold margin (82 x 200 and 82 x 204 failed detailed placement).
+Result: routing DRC 0, magic DRC 0, klayout DRC 0, LVS 0 errors, antenna 0; setup slack 71 ns, hold slack 0.055 ns (worst corner).
+Open: 140 max-slew violations at ss/100C/1.6V only (fanout buffers, 0.94 ns vs 0.75 ns limit; none at tt or ff), 1 max-fanout on the clock root (16 vs 10).
+North pins are evenly spaced in tile order, NOT yet at the tile pins' x positions; uio_oe is not driven by the macro (tie at tile level).
+Lint: 8 width warnings in tsense_digital.v (benign truncation/extension).
+
+### Tile assembly (scripts/layout/tile_plan.py, lay_tile.py -> gds/, lef/)
+Floorplan (um): digital macro 84 x 206 at (1, 6); analog block 246.6 x 209 at (87.3, 3). `tile_plan.py` is the single source for
+positions and writes the macro's pin template digital/pins.def (FP_DEF_TEMPLATE); `lay_tile.py` reads the TT template DEF,
+places both blocks, draws the wiring, runs DRC, writes GDS/LEF and runs whole-tile LVS. Rebuild order:
+lay_analog.py -> tile_plan.py -> digital/harden.sh (copy runs/<last>/final to digital/final) -> lay_tile.py.
+- 12 tile pins sit directly above their macro pins (via stack); 14 use met2 up / met3 track / met4 down in the 12.7 um above the macro.
+- bs, chop, comp: macro east pins at the y of the analog block's left-edge met3 stubs, joined straight across the gap.
+- uio_oe[7:0] strapped in met3 to the macro's VDPWR stripe (all uio are outputs). uio_in, ena, ua are unconnected.
+- Power: met4 stripes y = 5..220.76: VDPWR x 19.28-20.88 and 194.35-195.55, VGND x 22.58-24.18 and 185.95-187.15.
+  The analog stripes are the analog block's own vdd/vss trunks (1.2 um, full height). The two VDPWR stripes meet only in the TT grid.
+- Macro routes on met1-met4 (met4 needed after the pins were clustered at the top right).
+Checks: magic DRC(full) 0 on the tile; netgen LVS "Circuits match uniquely" for the whole tile (macro powered netlist + sky130_fd_sc_hd
+spice + analog ref.spice; VDPWR_uq0 renamed to VDPWR in the extracted netlist; property note on sky130_fd_sc_hd__diode_2 only).
+Not done: TT precheck (klayout decks, pin/boundary checks), docs/info.md, GitHub username in the top module name, tile-level PEX.
+  tile-version analog block: pex T= -40  reading a  -39.60  b  -39.71  mean  -39.65  err +0.35  vint 0.72..0.93  s_pp 2
+  tile-version analog block: pex T=  25  reading a   26.01  b   25.75  mean   25.88  err +0.88  vint 0.57..0.80  s_pp 2
+  tile-version analog block: pex T= 125  reading a  124.98  b  124.98  mean  124.98  err -0.02  vint 0.35..0.59  s_pp 2
+
+### Analog compaction and re-route (shared guard rings)
+User direction: one guard ring around each matched array, devices inside not individually ringed, as compact as possible.
+- lay.py `Ring`: FET cells generated with guard=0, placed in columns of one device or two stacked devices (bottom: all stubs
+  down, top: all stubs up) inside one tap ring / one well. Stacked nf=1 devices need |D.x| >= 60 (no l=0.15) and the bottom one a
+  bottom gate contact (l >= 0.4). 14 rings in two rows; row B (mostly NMOS) and row A (PMOS).
+- Matching: mirrors M1/M2/M3/Mop and M4/Moc, all amplifier loads, comparator pair, sink mirror Mna/Mnb = halves cross-coupled in two
+  rows with dummy columns at both ends (cc2; the two PMOS mirror groups share the dummy column between them); input pairs = A B B A
+  in one row between dummies (cc1); each chopper's four switches a 2 x 2 block. No dummy rows above/below (every unit faces the ring
+  on one side). Not dummied: tails Ti/Tb/Tc0, bias mirrors Md1 Mys A1_Mt Md2 Mcm0 Mbp0 A2_Mt, capacitors.
+- Placement left to right: modulator | front-end amplifiers | mirrors, tails, bias; passive row reordered to match
+  (Cint | Cc | PNP | R short | R chain | R long).
+- Router: a net on both sides of a channel shares one track in a middle zone (stub-collision check, else two tracks + trunk);
+  quiet one-sided nets run over the transistor rows (limit per net = the rings it connects to); trunk-less nets use metal1
+  under the metal3 tracks; one supply shield track per half next to the full-swing rows; one-channel nets get no trunk.
+Result: tsense_analog 239.0 x 172.8 um (was 246.6 x 209.0), 155 devices + 58 dummies, DRC(full) 0, LVS unique match.
+No full-swing -> vg/vg2 coupling above 0.6 fF (was 2.4 fF bs-vg); remaining 1.0-1.4 fF are bs/chop to their own switch nodes.
+Tile rebuilt (macro re-hardened for the new edge-pin heights): DRC 0, whole-tile LVS match. Free tile area ~17,000 um2 (22 %),
+of which ~11,000 um2 is one L-shaped piece above the analog block.
+
+### RC extraction of the analog block (lay.pex_rc; run_pex.py kinds=fcx,rcx)
+Flatten -> extract -> ext2sim -> `extresist all` -> ext2spice with `extresist on` (mag/analog/tsense_analog.rcx.spice); the same
+flat cell without extresist gives tsense_analog.fcx.spice for a like-for-like C-only comparison. Run the steps from a script file
+(the one-shot chained call stalled). Magic extracted R on 47 of 126 nets (39 written): supplies, vg/vg2, PNP emitter nets,
+iptat_o/ictat_o, m_s/m_d/m_vint, bs/chop lines; short local nets are skipped by magic. 9,085 R (8,011 on vss = p-well/substrate sheet
+resistance, not a real substrate model; warnings about dummy-resistor terminals on vss), 1,722 C.
+Readings, tt 1.8 V, M=512, mean of both chop phases (schematic -40.34 / 25.06 / 124.77):
+  hierarchical C only  -39.85 / 25.37 / 124.69      flat C only  -39.85 / 25.37 / 124.74      flat R+C  -39.87 / 25.34 / 124.67
+  phase a-b, R+C: +0.17 / +0.10 / +0.17 (C only: +0.12 / +0.03 / +0.03)
+=> wiring resistance moves the reading by 0.02-0.07 C. Not covered: R on the skipped nets, tile-level wiring, corners, mismatch.
+
+### Serial readout, OLED display and case (2026-12-13)
+- uio changed: the signed whole-degree byte is gone. uio[4] = serial reading (4 bytes 8N1, clk/1024 = 9765.6 baud, byte 0 has bit 7
+  set; payload {T[21:0], trim[5:0]}, T in 0.1/256 degC incl. the +0.05 degC display rounding), uio[0] = valid, others 0.
+  Bit timing is taken from the conversion counter (no baud divider). uio_oe still all 1 (strap unchanged).
+  RTL test (test/run_tb.py, now with a serial receiver): 15 cases PASS. Macro re-hardened: 1146 cells / 12,703 um2 (was 1189 / 13,059),
+  route/magic/klayout DRC 0, LVS 0, antenna 0, setup 71.35 ns, hold 0.057 ns, 170 slow-corner slew violations (was 156).
+  Tile rebuilt: DRC(full) 0, whole-tile LVS unique match.
+- Demo board (TinyTapeout/tt-demo-pcb @ bbf3dd1, RP2350): socket J12 carries five spare MCU pins ADC1..ADC5 (U6 pins 52-56) plus
+  3V3/GND -> the display goes there, no chip pins needed. uio[4] = GPIO29 = UART0 RX per the README table.
+  Assumed, not verified: ADCn = GPIO(40+n); the Tiny Tapeout MicroPython SDK calls used in the script.
+- firmware/tempsense_oled.py: MicroPython, SSD1309 over SPI on J12, 40-pixel digits + lo/hi + mu/trim lines. Not run on hardware;
+  firmware/host_test.py checks the frame decoder against the chip's packing and renders screen_preview.png.
+- enclosure/: parametric FreeCAD case (base, lid, strap), 90.8 x 90.8 x 37.6 mm, for the Waveshare 2.42" OLED (61.5 x 39.5 board).
+  See enclosure/README.md for assumptions. Not printed.
+
+### Hold margin and reset synchroniser (2026-12-13)
+- The reported 0.057 ns hold slack (ff, -40 C, 1.95 V) was after 0.25 ns clock uncertainty and 5 % derate; worst paths are toggle
+  flip-flops feeding themselves. Cause of the small number: hold-repair target set to 0.05 ns to make the macro fit.
+- Reset synchroniser added in tsense_digital.v (rst_s[1:0], async assert, release two clock edges after rst_n); all other
+  flip-flops reset from rst_s[1]. RTL tests PASS.
+- Hold-repair target: 0.15 / 0.12 / 0.10 ns do not fit (215 / 173 / 145 hold buffers, DPL-0036); 0.08 ns fits (94 buffers).
+  Macro: 1194 cells / 13,221 um2; hold slack 0.089 (ff) / 0.286 (tt) / 0.841 (ss) ns, setup 71.37 ns, 0 violations, route/magic/
+  klayout DRC 0, LVS 0, antenna 0, 205 slow-corner slew violations. Tile rebuilt: DRC(full) 0, LVS unique match.
+
+### Supply noise from the digital block (scripts/run_supply.py, results/supply_noise_run1..3.txt) - OPEN, no fix in the layout yet
+Model (run_sdm.SUPPLY): RC-extracted analog block, 25 C, tt; each rail = shared R (grid + power switch, assumed 20 ohm) + block stripe
+(8 ohm); digital block = capacitor (25 pF) drawing charge pulses (<1 ns) at each clock edge / each sample / extra when bs = 1.
+Static IR drop: +0.02 C. Macro IR drop (OpenROAD): 0.07 mV.
+Components alone: clock-edge 12 pC -0.59 C; per-sample 30 pC -0.29 C; bit-dependent 30 pC -0.07 C (fast spikes get rectified;
+bitstream correlation is not the main mechanism).
+Realistic split 12/10/10 pC: -0.75 C, a-b -0.21, 480 mV pp at the block (pessimistic: nothing but the macro's own C behind 20 ohm).
+Fixes on that case: 50 pF decap alone -0.26 C; filter in the 1.8 V rail only (ground stays direct, it is the substrate):
+200 ohm + 100 pF -0.03 C; 400 ohm + 50 pF -0.04 C (x3 noise: -0.18 C; x3 and 50 ohm shared: -0.58 C); 1 k + 20 pF -0.11 C.
+Unknowns: Tiny Tapeout grid/power-switch resistance, real digital current shape, ground-path sharing. Only 25 C simulated.
+
+### Supply filter built into the analog block (2026-12-13)
+- All analog circuits run from vdda = vdd through XRflt (res_xhigh_po_5p73, l = 1.05, ~400 ohm; 2p85 l=0.5 fails poly.1a) and
+  54 decap groups (nfet_01v8, 15 x 8 um fingers, 6480 um2 gate, ~51 pF at 7.9 fF/um2) in one ring on a new top row.
+  Ring(midtap=True): tap bar between the two stacked devices (latch-up rule LU.2, taps within 15 um). External vdd reaches only
+  the resistor and has its own stripe; vdda and vss keep full-height stripes. Schematic libs in sim/ do not contain the filter;
+  mag/analog/ref.spice (LVS reference) does.
+- Block 245.8 x 207.4 um (was 239.0 x 172.8), 168 devices + 58 dummies, DRC(full) 0, LVS unique match.
+- RC-extracted readings (tt, 1.8 V): -39.95 / 25.30 / 124.60 (schematic -40.34 / 25.06 / 124.77), phase a-b 0.05-0.06 C.
+- Supply noise with the filter in the layout (results/supply_noise_run4_filter.txt; ripple column there is at the external pin):
+  R only -0.002 C; realistic 12/10/10 pC, 20 ohm shared -0.005 C (was -0.745 without filter); x3 -0.055 C; x3 + 50 ohm -0.241 C.
+- Macro re-hardened for the moved edge pins: DRC/LVS/antenna 0, setup 71.44 ns, hold 0.089 ns, 213 slow-corner slew violations.
+  Tile rebuilt: DRC(full) 0, whole-tile LVS unique match. Margins: 1.8 um at the right tile edge, block top at y = 210.4.
+- harden.sh needs docker really up: check with `docker info`, not by grepping `colima status` ("not running" matches "running").
+
+### Corners, mismatch and start-up on the extracted block with filter (2026-12-13)
+scripts/run_layout_checks.py (corners | mc N | startup; kind=rcx or fcx). Untrimmed, nominal schematic fit. Results in
+results/layout_corners.txt, layout_mc.txt, layout_startup.txt (+ .json).
+- Corners (rcx, 5 corners x 1.62/1.98 V x -40/25/125, M=512): worst |error| 1.16 C (sf 1.62 V -40 C; schematic 1.54),
+  ss 1.62 V -40 C -0.76 (schematic -1.20), median 0.33 C, phase a-b <= 0.14 C, vint 0.35..0.94 V. The layout reads ~0.4 C
+  higher than schematic at -40 C in all corners, which hides part of the cold low-supply error; supply sensitivity remains.
+- Mismatch (fcx = C only, tt_mm, 16 seeds, M=512): sigma 2.11 / 2.11 / 1.99 C at -40/25/125 (schematic, 24 seeds: 2.23 / 2.10 /
+  1.94); after a one-point trim at 25 C the residual sigma is 0.27 / 0.35 C at -40 / 125 (schematic 0.46 / 0.55). Worst 4.67 C.
+  Unchopped phase difference is large (up to +-38 C), so the result relies on equal time in both chop phases.
+- Start-up (rcx, 7 corner/T cases, 5 us and 1 ms supply ramps, M=256): bias rails settle within 100 us of the supply in all
+  cases (slowest: ss/sf 1.62 V -40 C), no stuck states. Not covered: ramps slower than 1 ms, non-monotonic supply.
+
+### Gate-level simulation and Tiny Tapeout precheck (2026-12-13)
+- test/tb_gl.v + test/run_gl.py: hardened netlist (digital/final/nl) beside the RTL, real display timing (DISP_SHIFT 22,
+  ~5.5 s of chip time per case), all outputs compared on every clock. 8 cases (5 temperatures, trim +6/-32, whole degrees):
+  0 mismatches, 0 unknowns over 14-22 M clocks each; display, serial frames and trim decode correctly (results/gate_level.txt).
+  SDF-annotated runs (iverilog -gspecify -ginterconnect; no timing checks, 33 of ~2500 interconnects not annotated): see below.
+- Precheck: precheck/run_precheck.sh (tool cloned to precheck/download/tt-support-tools, commit a329b99; python deps in
+  precheck/venv; klayout via precheck/bin/klayout = the copy in the LibreLane container, so docker must be up).
+  First run failed 3 of 19 checks; all fixed, now 19/19 pass:
+  1. KLayout FEOL/hvtp (121 of 123): magic regenerated the standard cells' implants when writing the tile GDS. lay_tile now
+     writes the GDS in a second magic session with the macro loaded `gds readonly`, so its cells are copied byte for byte.
+  2. KLayout FEOL urpm width (2): the two single 0.69 um xhigh resistors had MASKHINTS_RPM (86/20, the 300 ohm/sq implant)
+     instead of MASKHINTS_URPM (79/20). Magic's rpm.1 check merges both hints, so it never saw it. Fixed in lay.device();
+     Block.write now always refreshes the device-cell copies. Extraction is unaffected (implant only).
+  3. Pin check: analog_pins = 0 makes the precheck use tt_block_2x2_pg.def (no ua pins). Tile now built on that template
+     (def/tt_block_2x2_pg.def); ua removed from the LVS reference top. src/project.v still declares ua (analog template).
+     OPEN: confirm with Tiny Tapeout how a custom-layout tile with zero analog pins is classified/priced.
+- After the fixes: tile magic DRC(full) 0, whole-tile LVS unique match (conb_1 resistor-length property note only).
+
+### Antenna fix and slow-corner slew review (2026-12-13)
+- Antenna (scripts/layout/antenna_tile.sh, magic on the final GDS): 2 violations on met3 jog tracks above the macro (ratios 693
+  and 1447, limit 400) feeding macro inputs. Fix: DIODE_ON_PORTS: in (digital/config.yaml). Re-hardened: 1239 cells / 13,377 um2,
+  DRC/LVS/antenna 0, setup 71.43 ns, hold 0.089 ns. Tile: DRC 0, LVS match, antenna 0, precheck 19/19, gate-level 8/8 PASS
+  (0 mismatches) on the new netlist. SDF-annotated gate runs were stopped (superseded netlist) and not rerun.
+- Slew: 202 pins at max_ss_100C_1v60 (157 nom, 135 min; 0 at tt and ff) on 20 internal data nets, 19 of them driven by the
+  resizer's fanout buffers (clkdlybuf4s25_1, 10 loads each). Worst 1.056 ns against the flow's 0.75 ns constraint; the library's
+  own max_transition is 1.5 ns. No clock, reset, flop-clock or port nets (bs, chop, comp, seg, uio) are involved; setup slack
+  is 71 ns. Left as is. Max fanout: ui_in[2..5] (12-16 loads, input buffering off) and the clock root buffer (16).
+- SDF-annotated gate-level (final netlist with input diodes; iverilog -gspecify -ginterconnect; corners max_ss_100C_1v60,
+  nom_tt_025C_1v80, min_ff_n40C_1v95; full display sequence, 18.2 M clocks each): 0 mismatches vs RTL, 0 unknowns, 0 serial
+  framing errors, 0 glitches on bs/chop (monitor in tb_gl.v: two edges < 90 ns apart), display "24.6", 35 serial frames.
+  Limits: no setup/hold checks in iverilog; 142 SDF interconnect entries not annotated. Logs: test/gl/sdf_full_*.log.
+
+### Tile-level extraction and simulation (2026-12-13)
+- mag/tile_rc/rc.tcl: whole tile flattened with the macro as its LEF abstract (pins only), ports added on bs/chop/comp, C-only
+  and R+C netlists (343 devices; 2225 C, 1328 R; no vss resistance network, unlike the block-only rcx). scripts/run_tile.py
+  wraps it as tsense_analog with clk toggling at 10 MHz ("quiet") or clk + all 16 outputs toggling every sample ("stress").
+- Coupling from the netlist: clk 18.9 fF total, all to rst_n / VGND / pins, none to any analog net (> 0.01 fF); same for the
+  other 32 pins. bs -> m_s 1.04 fF (446 fF node), chop -> a/b 1.1-1.4 fF, chop -> ictat_o 1.2 fF.
+- Tile vs block, 8 conditions, M=512: R+C differences -0.12..+0.08 C (results/tile_vs_block_rcx.txt); C-only on both sides
+  -0.04..+0.09 C with three conditions at 0.000-0.002 (results/tile_vs_block_fcx.txt). Stress = quiet within 0.005 C.
+  The non-zero differences have no consistent sign and are the resolution of a 512-sample run (the bit sequence either stays
+  identical or diverges); no systematic tile effect is resolved at ~0.1 C. Block rcx has phase a-b ~ +0.05 C, tile ~0
+  (the missing vss resistance).
+
+## xschem schematics (analog part)
+
+`xschem/` holds hierarchical schematics of everything except the digital macro, generated by
+`scripts/xschem/gen_sch.py` (drawing library `scripts/xschem/xs.py`): `tsense_analog` (top: supply filter, decoupling,
+chop inverter, three blocks), `tsense_fe`, `tsense_sdm`, `ota_sw` (chopped OTA core), `ota5`, `chopper`,
+`tsense_dummies`. Open with `xschem/open.sh`; pictures in `xschem/img/` (`scripts/xschem/render.sh`).
+
+- All signal nets are wires. Labels are used only for substrate/bulk ties: 22 `vss` labels in total (resistor
+  substrate terminals on the vdd side, the four switch bulks inside `chopper`, the two comparator input bulks).
+- Differences from the simulation netlists, none electrical: the four-switch groups (input/output choppers, DEM
+  switches, current steering) are one shared `chopper` cell; the two modulator OTAs are one `ota5` cell; the OTA tail
+  sources (Rs + Mt1/Mt2) sit in the front-end mirror row, because netgen does not pass subcircuit parameters and the
+  two tails differ in length; `vg2` is no longer a port of the front end (nothing outside uses it); parallel units are
+  drawn once with a multiplier (Q2 m=8, Cint MF=9, Cc MF=4, decoupling, dummies).
+- Check: `xschem/lvs/run_lvs.sh` compares the xschem netlist with the layout reference `mag/analog/ref.spice`:
+  127 devices, 74 nets, "Circuits match uniquely", no property errors. The layout already matches that reference.
+- The pictures are exported without a display, where xschem leaves R=/C= value expressions unevaluated;
+  `fixsvg.py` evaluates them for the pictures only. A few of those value texts land away from their device in the
+  export (flipped symbols).
+
+### Wider analog power stripes, top name in one place (2026-12-14)
+- User request: analog stripes 3 um instead of 1.2 um. lay_tile.py: VDPWR (analog) is 3.0 um over the full height (x 328.45-331.45).
+  VGND (analog) is 3.0 um except tile y 124.6-170.5, where it stays 1.2 um: the block has other metal 4 tracks 0.5 um either
+  side of its vss trunk there. About 8.5 -> 4.5 ohm end to end (47 mohm/sq assumed). The LEF pin for VGND is still the 1.2 um
+  box. Analog block untouched, so the block-level extraction and simulations still apply. A full-width VGND would need the
+  block router to reserve a wider power slot (block re-route, re-extraction, post-layout sims again) - not done.
+- Tile rebuilt: DRC(full) 0, whole-tile LVS unique match, antenna 0, precheck 19/19.
+- Top module name: info.yaml is the only source (tile_plan.py, antenna_tile.sh, run_precheck.sh read it); scripts/set_top.sh
+  renames it in info.yaml, src/project.v and the firmware. Rename not done yet (waiting for the GitHub username).
+- Fill/density: the precheck has no density check for sky130. Tile densities (klayout, whole tile): diff 20%, poly 25%, li 13%,
+  met1 9%, met2 7%, met3 18%, met4 15%. User decision: no fill-block shapes. Fill inside the analog block is not simulated.
+
+## Equal metal over the PNP array (2026-12-14)
+
+Before: metal2 coverage differed between the nine active PNP cells (Q1 19.0 %,
+Q2 units 14.6-21.9 %) and a metal4 trunk crossed the centre column (6.2 %).
+
+Changes in the generator:
+- `lay.py Grid`: every column carries three full-height metal2 strips at the
+  emitter slots (575 / 660 / 745). The vss emitter net always uses the middle
+  slot; slots with no net are tied to vss at the bottom, so every cell sees the
+  same metal2 pattern whatever it connects to.
+- `Grid.notrunk` + `Block` keep-outs: no metal4 trunk is placed over the inner
+  three columns (power trunks keep a further 1.3 um away).
+- `lay_analog.py` writes the y-ranges where other metal4 runs close to a power
+  trunk (`near` in tile_info.json); `lay_tile.py` uses them to narrow the 3 um
+  analog stripes automatically (VGND is 1.2 um for tile y 124.6-170.5 um,
+  as before). The hardcoded neck is gone.
+
+Result (klayout, drawn metal over each cell):
+- inner 3x3 (Q1 and Q2a-h): metal1 23.2 %, metal2 21.9 %, metal3 0, metal4 0,
+  identical in all nine cells.
+- dummy ring: metal2 21.8-21.9 % in rows 1-4, 14.0 % in the bottom row; metal4
+  only over the outer dummy columns (46.9 % left under VGND, 6.2 % right).
+- resistors unchanged: no metal2-metal4 over any of the 33 bodies.
+
+Block size, edge pins and power trunk positions did not move, so the digital
+macro was not re-hardened.
+
+Checks on the new layout: block DRC 0, block LVS match; tile DRC 0, tile LVS
+match, antenna 0 violations, precheck 19/19. Post-layout sims on the new
+extraction (previous values in brackets, kept in results/prev_pnp/):
+- corners (60 runs, RC): worst |error| 1.21 C (1.16), median 0.32 C (0.33).
+- start-up (14 cases): bias nodes at their final value within 100 us in every
+  case, readings within 0.3 C of the previous run.
+- mismatch (16 runs, C only): sigma 2.12 / 2.11 / 2.01 C (2.11 / 2.11 / 1.99),
+  after a 25 C trim 0.27 / 0.35 C, worst 4.67 C (same).
+
+The simulator has no model for the effect of overlying metal on a device, so
+these runs show only that the re-route did no harm; the benefit of the equal
+coverage cannot be shown in simulation. Not re-run on this block: tile-level
+extraction and the supply-noise runs.
+
+## Top module renamed (2026-12-14)
+
+`scripts/set_top.sh tt_um_commoncentroid_tempsense` (GitHub user commoncentroid). Tile rebuilt from the
+same analog block and digital macro: DRC(full) 0, LVS "Circuits match uniquely", antenna 0 violations,
+precheck all checks pass, RTL testbench PASS. The two "property errors" lines in the tile LVS log are
+inside foundry standard cells (diode_2 junction area, conb_1 poly resistor length: extracted value vs
+the library netlist), not in our devices or wiring.

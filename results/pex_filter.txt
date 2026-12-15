@@ -1,0 +1,6 @@
+sch T= -40  reading a  -40.34  b  -40.34  mean  -40.34  err -0.34  vint 0.71..0.94  s_pp 26 mV  ok True
+sch T=  25  reading a   25.06  b   25.06  mean   25.06  err +0.06  vint 0.57..0.80  s_pp 25 mV  ok True
+sch T= 125  reading a  124.77  b  124.77  mean  124.77  err -0.23  vint 0.35..0.58  s_pp 23 mV  ok True
+rcx T= -40  reading a  -39.92  b  -39.98  mean  -39.95  err +0.05  vint 0.72..0.93  s_pp 24 mV  ok True
+rcx T=  25  reading a   25.33  b   25.27  mean   25.30  err +0.30  vint 0.58..0.80  s_pp 23 mV  ok True
+rcx T= 125  reading a  124.62  b  124.57  mean  124.60  err -0.40  vint 0.36..0.59  s_pp 23 mV  ok True

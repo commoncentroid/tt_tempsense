@@ -1,0 +1,10 @@
+magic
+tech sky130A
+timestamp 1797172636
+<< checkpaint >>
+rect -630 -630 3346 3170
+use sky130_fd_pr__cap_mim_m3_1_R3YF9Y  x1
+timestamp 1797172636
+transform 1 0 1358 0 1 1270
+box -1358 -1270 1358 1270
+<< end >>

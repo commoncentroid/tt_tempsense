@@ -1,0 +1,58 @@
+* NGSPICE file created from test_ring.ext - technology: sky130A
+
+.subckt sky130_fd_pr__nfet_01v8_lvt_6DGA6L D S G VSUBS
+X0 S G D VSUBS sky130_fd_pr__nfet_01v8_lvt ad=0.29 pd=2.58 as=0.29 ps=2.58 w=1 l=0.5
+.ends
+
+.subckt sky130_fd_pr__nfet_01v8_lvt_UNQA4Q D0 G0 S1 G1 a_429_n400# VSUBS
+X0 S1 G0 D0 VSUBS sky130_fd_pr__nfet_01v8_lvt ad=0.58 pd=4.29 as=1.16 ps=8.58 w=4 l=2
+X1 a_429_n400# G1 S1 VSUBS sky130_fd_pr__nfet_01v8_lvt ad=1.16 pd=8.58 as=0.58 ps=4.29 w=4 l=2
+.ends
+
+.subckt sky130_fd_pr__nfet_01v8_lvt_V4REYC D S G VSUBS
+X0 S G D VSUBS sky130_fd_pr__nfet_01v8_lvt ad=1.16 pd=8.58 as=1.16 ps=8.58 w=4 l=2
+.ends
+
+.subckt sky130_fd_pr__nfet_01v8_7QQFQW D S G VSUBS
+X0 S G D VSUBS sky130_fd_pr__nfet_01v8 ad=0.29 pd=2.58 as=0.29 ps=2.58 w=1 l=0.15
+.ends
+
+.subckt sky130_fd_pr__pfet_01v8_lvt_ECCJLM D S G w_n494_n500#
+X0 S G D w_n494_n500# sky130_fd_pr__pfet_01v8_lvt ad=1.16 pd=8.58 as=1.16 ps=8.58 w=4 l=4
+.ends
+
+.subckt sky130_fd_pr__pfet_01v8_lvt_BKF4ZC D S G w_n494_n300#
+X0 S G D w_n494_n300# sky130_fd_pr__pfet_01v8_lvt ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=4
+.ends
+
+.subckt sky130_fd_pr__pfet_01v8_lvt_QZPLJK D0 G0 S1 G1 a_229_n500# w_n323_n600#
+X0 S1 G0 D0 w_n323_n600# sky130_fd_pr__pfet_01v8_lvt ad=0.725 pd=5.29 as=1.45 ps=10.58 w=5 l=1
+X1 a_229_n500# G1 S1 w_n323_n600# sky130_fd_pr__pfet_01v8_lvt ad=1.45 pd=10.58 as=0.725 ps=5.29 w=5 l=1
+.ends
+
+.subckt sky130_fd_pr__pfet_01v8_46DXSX D S G w_n144_n300#
+X0 S G D w_n144_n300# sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.5
+.ends
+
+.subckt sky130_fd_pr__pfet_01v8_BTK2EE D S G w_n109_n298#
+X0 S G D w_n109_n298# sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.15
+.ends
+
+.subckt test_ring vdd vss vg ck ckb a b c d e o o2 s1 s2 s3 s4
+XXM12 c b ck vss sky130_fd_pr__nfet_01v8_lvt_6DGA6L
+XXM14 o e vss e o vss sky130_fd_pr__nfet_01v8_lvt_UNQA4Q
+XXM13 e vss e vss sky130_fd_pr__nfet_01v8_lvt_V4REYC
+XXM15 o2 vss o vss sky130_fd_pr__nfet_01v8_7QQFQW
+XXM1 vdd vdd vdd vdd sky130_fd_pr__pfet_01v8_lvt_ECCJLM
+XXM2 a s1 vg vdd sky130_fd_pr__pfet_01v8_lvt_ECCJLM
+XXM3 b s2 vg vdd sky130_fd_pr__pfet_01v8_lvt_ECCJLM
+XXM4 c s3 vg vdd sky130_fd_pr__pfet_01v8_lvt_BKF4ZC
+XXM5 d s4 vg vdd sky130_fd_pr__pfet_01v8_lvt_BKF4ZC
+XXM6 e a s1 a e vdd sky130_fd_pr__pfet_01v8_lvt_QZPLJK
+XXM7 o vdd a vdd sky130_fd_pr__pfet_01v8_46DXSX
+XXM8 o2 vdd o vdd sky130_fd_pr__pfet_01v8_BTK2EE
+XXM9 a b ck vss sky130_fd_pr__nfet_01v8_lvt_6DGA6L
+XXM10 c d ckb vss sky130_fd_pr__nfet_01v8_lvt_6DGA6L
+XXM11 a d ckb vss sky130_fd_pr__nfet_01v8_lvt_6DGA6L
+.ends
+

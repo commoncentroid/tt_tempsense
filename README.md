@@ -1,8 +1,17 @@
 ![](../../workflows/gds/badge.svg) ![](../../workflows/docs/badge.svg)
 
-# Tiny Tapeout Analog Project Template
+# Bandgap temperature sensor for Tiny Tapeout (sky130, TTSKY27a)
 
-- [Read the documentation for project](docs/info.md)
+A bandgap temperature sensor with a first-order sigma-delta converter. It shows degrees Celsius on the
+demo board's 7-segment display and sends each reading on a serial pin. Custom analog layout plus a
+hardened digital block in a 2x2 tile; top module `tt_um_commoncentroid_tempsense`.
+
+- [Project documentation: how it works, how to test, pinout](docs/info.md)
+- [Design notes: decisions, checks and simulation results](DESIGN_NOTES.md)
+- `gds/`, `lef/`: the submitted layout. `scripts/layout/`: the generator that draws it. `xschem/`: schematics.
+- `firmware/`, `enclosure/`: optional OLED readout and printed case for the demo board.
+
+Accuracy figures are from simulation only; there is no silicon yet.
 
 ## What is Tiny Tapeout?
 

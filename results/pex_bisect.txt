@@ -1,0 +1,11 @@
+sch        T=25  a   25.06  b   25.06  mean   25.06  a-b -0.00
+full       T=25  a   26.53  b   25.61  mean   26.07  a-b +0.92
+noC        T=25  a   25.41  b   25.41  mean   25.41  a-b -0.00
+no_iptat   T=25  a   26.56  b   25.70  mean   26.13  a-b +0.86
+no_nn      T=25  a   26.53  b   25.60  mean   26.07  a-b +0.93
+no_ictat   T=25  a   26.44  b   25.54  mean   25.99  a-b +0.90
+no_s_d     T=25  a   26.56  b   25.70  mean   26.13  a-b +0.86
+no_bs      T=25  a   26.52  b   26.64  mean   26.58  a-b -0.12
+no_chop    T=25  a   26.54  b   25.68  mean   26.11  a-b +0.86
+no_vint    T=25  a   26.53  b   25.61  mean   26.07  a-b +0.92
+no_cur     T=25  a   26.46  b   25.56  mean   26.01  a-b +0.90

@@ -1,0 +1,28 @@
+{
+ "base_vs_board": 0.0,
+ "lid_vs_board": 0.0,
+ "lid_vs_base": 0.0,
+ "lid_vs_lcd": 0.0,
+ "strap_vs_lcd": 0.0,
+ "strap_vs_board": 0.0,
+ "strap_vs_lid": 0.0,
+ "strap_vs_base": 0.0,
+ "lcd_vs_board": 0.0,
+ "lcd_vs_base": 0.0,
+ "outer_mm": [
+  90.8,
+  90.8,
+  37.6
+ ],
+ "oled_back_above_board": 24.4,
+ "strap_underside_above_board": 21.9,
+ "tallest_board_part": 22.5,
+ "clamp_screw_length_needed": 37.1,
+ "boss_height": 3.6,
+ "base_volume_cm3": 42.4,
+ "lid_volume_cm3": 15.6,
+ "base_valid": true,
+ "lid_valid": true,
+ "base_solids": 1,
+ "lid_solids": 1
+}

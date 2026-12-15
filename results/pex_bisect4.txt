@@ -1,0 +1,10 @@
+pair:m_o2:vn2 T=25  a   26.44  b   25.50  mean   25.97  a-b +0.94
+pair:m_o2:ictat_o T=25  a   25.81  b   24.89  mean   25.35  a-b +0.92
+pair:m_o2:chop T=25  a   26.54  b   25.60  mean   26.07  a-b +0.93
+pair:m_o2:m_vbn T=25  a   26.54  b   25.60  mean   26.07  a-b +0.94
+pair:m_o3:vg T=25  a   26.19  b   25.33  mean   25.76  a-b +0.86
+pair:m_o3:m_tb T=25  a   26.53  b   25.60  mean   26.07  a-b +0.93
+pair:m_bsb:m_sna T=25  a   26.12  b   26.17  mean   26.15  a-b -0.05
+pair:m_bsb:chopb T=25  a   26.54  b   25.61  mean   26.07  a-b +0.92
+pair:bs:ictat_o T=25  a   27.13  b   26.22  mean   26.68  a-b +0.92
+pair:bs:m_xb T=25  a   26.54  b   25.61  mean   26.07  a-b +0.93
