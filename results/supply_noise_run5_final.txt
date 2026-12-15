@@ -1,0 +1,5 @@
+ideal supply                           a  25.326  b  25.101  mean  25.213  shift +0.000  a-b +0.225  supply ripple    0.0 mV pp  avg 1.8000 V  gnd peak   0.0 mV  vint 0.58..0.80
+R only                                 a  25.325  b  25.285  mean  25.305  shift +0.091  a-b +0.041  supply ripple   82.5 mV pp  avg 1.7978 V  gnd peak  71.7 mV  vint 0.58..0.80
+realistic noise, 20 ohm shared         a  25.323  b  25.256  mean  25.290  shift +0.076  a-b +0.067  supply ripple  487.5 mV pp  avg 1.7934 V  gnd peak 224.0 mV  vint 0.58..0.80
+x3 noise, 20 ohm shared                a  25.328  b  25.373  mean  25.351  shift +0.137  a-b -0.045  supply ripple  891.3 mV pp  avg 1.7872 V  gnd peak 425.9 mV  vint 0.58..0.80
+x3 noise, 50 ohm shared                a  25.244  b  25.095  mean  25.170  shift -0.044  a-b +0.149  supply ripple 1143.1 mV pp  avg 1.7698 V  gnd peak 557.9 mV  vint 0.58..0.80

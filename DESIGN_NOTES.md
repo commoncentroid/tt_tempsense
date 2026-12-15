@@ -369,3 +369,26 @@ same analog block and digital macro: DRC(full) 0, LVS "Circuits match uniquely",
 precheck all checks pass, RTL testbench PASS. The two "property errors" lines in the tile LVS log are
 inside foundry standard cells (diode_2 junction area, conb_1 poly resistor length: extracted value vs
 the library netlist), not in our devices or wiring.
+
+## Re-verification of the final layout (2026-12-15)
+
+Run on the final tile (equal PNP metal, 3 um stripes, renamed top). Earlier results kept in results/prev_final/.
+- Tile-level (mag/tile_rc re-extracted: 343 devices, 1328 R, 2226 C; scripts/run_tile.py, M=512): tile minus block
+  -0.06..+0.09 C with R+C, -0.04..+0.09 C with C only; stress (all 16 outputs toggling every sample) equals quiet within
+  0.005 C. Same picture as before: no tile effect resolved at ~0.1 C. rc.log has 13 extresist "not visited" messages (not
+  compared with the earlier log, which was overwritten).
+- Supply noise (run_supply.py set=4, M=256, results/supply_noise_run5_final.txt): readings with noise 25.17..25.35 C against
+  25.30 before the layout change (was 25.06..25.30), i.e. within 0.14 C in all four noise cases. The ideal-supply reference
+  itself moved: phase b reads 25.10 (was 25.27), a-b +0.23 (was +0.06); the same condition (tt, 1.8 V, 25 C, block rcx) shows
+  a-b +0.14 in the M=512 tile run. Cause not found; the mean moves by < 0.1 C. OPEN, small.
+- Gate-level functional (test/run_gl.py): 8/8 cases, 0 mismatches, 0 unknowns, PASS. The SDF-annotated runs were NOT
+  repeated (run_gl.py has no sdf mode; those were run by hand on 2026-12-13). Netlist and SDF are unchanged since then.
+- Mismatch at corners (new: run_layout_checks.py mcc 8, C-only extraction, 8 seeds x 4 corners x 3 temperatures):
+    corner     mean error -40/25/125      sigma             worst   after 25 C trim: sigma -40/125, worst
+    ss 1.62    -1.35 -0.29 -0.78     2.55 2.62 2.54     5.04    0.28 / 0.37, 1.39
+    sf 1.62    -1.81 -0.24 -0.67     2.74 2.78 2.64     5.82    0.28 / 0.42, 1.99
+    fs 1.62    -0.35  0.00  0.09     2.36 2.47 2.43     3.75    0.25 / 0.33, 0.68
+    ff 1.98    -0.28 -0.04 -0.65     2.51 2.54 2.50     4.49    0.22 / 0.39, 1.21
+  (tt 1.8 V, 16 seeds: sigma 2.1, worst 4.67, after trim 0.27 / 0.35.) Mismatch sigma is 15-30 % larger at the corners and
+  the cold low-supply mean shift adds to it, so untrimmed 3 sigma is about -10..+7 C at sf 1.62 V -40 C. The one-point trim
+  claim of +-2 C has no margin there (1.99 C seen in 32 samples). Only 8 seeds per corner. docs/info.md updated to say so.

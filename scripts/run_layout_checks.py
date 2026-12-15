@@ -1,5 +1,6 @@
 """Corners, mismatch and start-up on the extracted analog block (with the supply filter).
-python3 -I run_layout_checks.py corners|mc N|startup [M=512] [kind=rcx]      (kind: rcx = R+C, fcx = C only)
+python3 -I run_layout_checks.py corners|mc N|mcc N|startup [M=512] [kind=rcx]      (kind: rcx = R+C, fcx = C only)
+mcc N: mismatch (N seeds, the same seeds in every corner) at four process/supply corners.
 Reading = K1*mu - K0 with the nominal schematic fit (results/sdm_fit.json), mean of both chop phases, no trim."""
 import json, sys
 from multiprocessing import Pool
@@ -19,6 +20,9 @@ if mode == "corners":
     jobs = [(f"{c}_{v}", c, v, t, ph, None, 5e-6) for c in ("tt", "ff", "ss", "fs", "sf") for v in (1.62, 1.98) for t in (-40, 25, 125) for ph in "ab"]
 elif mode == "mc":
     jobs = [(f"mc{s}", "tt_mm", 1.8, t, ph, s, 5e-6) for s in range(1, int(sys.argv[2]) + 1) for t in (-40, 25, 125) for ph in "ab"]
+elif mode == "mcc":
+    MCC = [("ss", 1.62), ("sf", 1.62), ("fs", 1.62), ("ff", 1.98)]
+    jobs = [(f"{c}{v}_mc{s}", c + "_mm", v, t, ph, s, 5e-6) for c, v in MCC for s in range(1, int(sys.argv[2]) + 1) for t in (-40, 25, 125) for ph in "ab"]
 else:
     cs = [("tt", 1.8, 25), ("ss", 1.62, -40), ("sf", 1.62, -40), ("fs", 1.62, 125), ("ff", 1.98, 125), ("ff", 1.98, -40), ("ss", 1.98, -40)]
     jobs = [(f"{c}_{v}_{t}_{r}", c, v, t, "a", None, r) for c, v, t in cs for r in (5e-6, 1e-3)]
@@ -54,11 +58,17 @@ if __name__ == "__main__":
                 a, b = R[(n, t, "a")], R[(n, t, "b")]
                 row.append(((rd(a["mu_bits"]) + rd(b["mu_bits"])) / 2 - t, rd(a["mu_bits"]) - rd(b["mu_bits"])) if a.get("ok") and b.get("ok") else (np.nan, np.nan))
             E.append(row)
-            print(f"{n:>9}  error at -40/25/125: " + "  ".join(f"{e:+6.2f}" for e, _ in row) + "    phase a-b: " + "  ".join(f"{d:+6.2f}" for _, d in row))
+            print(f"{n:>13}  error at -40/25/125: " + "  ".join(f"{e:+6.2f}" for e, _ in row) + "    phase a-b: " + "  ".join(f"{d:+6.2f}" for _, d in row))
         E = np.array(E)
         ok = [r for r in res if r.get("ok")]
         print("worst |error| %.2f C, median |error| %.2f C; vint %.2f..%.2f V; S ripple max %.0f mV" % (
             np.nanmax(abs(E[:, :, 0])), np.nanmedian(abs(E[:, :, 0])), min(r["vint_min"] for r in ok), max(r["vint_max"] for r in ok), 1e3 * max(r["s_pp"] for r in ok)))
+        if mode == "mcc":
+            for c, v in MCC:
+                e = np.array([E[i, :, 0] for i, n in enumerate(names) if n.startswith(f"{c}{v}_")])
+                print(f"{c} {v} V: mean error", np.round(np.nanmean(e, 0), 2), " sigma", np.round(np.nanstd(e, 0, ddof=1), 2),
+                      " worst |error| %.2f" % np.nanmax(abs(e)), " sigma of (error - error at 25 C)", np.round(np.nanstd(e - e[:, 1:2], 0, ddof=1), 2),
+                      " worst after 25 C trim %.2f" % np.nanmax(abs(e - e[:, 1:2])))
         if mode == "mc":
             e = E[:, :, 0]; print("mean error", np.round(np.nanmean(e, 0), 2), " sigma", np.round(np.nanstd(e, 0, ddof=1), 2),
                                   " sigma of (error - error at 25 C)", np.round(np.nanstd(e - e[:, 1:2], 0, ddof=1), 2))

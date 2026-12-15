@@ -1,0 +1,37 @@
+   ss1.62_mc1  error at -40/25/125:  +0.83   +1.86   +0.99    phase a-b:  +5.27   +5.28   +4.66
+   ss1.62_mc2  error at -40/25/125:  +0.10   +1.34   +1.04    phase a-b:  +5.05   +5.48   +5.22
+   ss1.62_mc3  error at -40/25/125:  -4.88   -4.03   -4.74    phase a-b: +11.57   +8.72   +4.73
+   ss1.62_mc4  error at -40/25/125:  -1.13   -0.61   -1.61    phase a-b: -25.71  -21.14  -14.72
+   ss1.62_mc5  error at -40/25/125:  -2.54   -1.56   -1.88    phase a-b: +16.76  +13.03   +7.87
+   ss1.62_mc6  error at -40/25/125:  +0.45   +1.84   +1.48    phase a-b:  -0.30   -1.77   -3.46
+   ss1.62_mc7  error at -40/25/125:  +1.44   +2.59   +2.07    phase a-b: -28.58  -23.64  -17.17
+   ss1.62_mc8  error at -40/25/125:  -5.04   -3.77   -3.61    phase a-b:  +0.30   +0.81   +0.23
+   sf1.62_mc1  error at -40/25/125:  +0.36   +1.91   +1.11    phase a-b:  +5.33   +5.59   +4.57
+   sf1.62_mc2  error at -40/25/125:  +0.01   +1.62   +1.34    phase a-b:  +5.29   +5.69   +5.30
+   sf1.62_mc3  error at -40/25/125:  -5.56   -4.17   -4.73    phase a-b: +11.35   +8.53   +4.73
+   sf1.62_mc4  error at -40/25/125:  -1.53   -0.47   -1.51    phase a-b: -25.97  -21.03  -14.46
+   sf1.62_mc5  error at -40/25/125:  -3.18   -1.67   -1.82    phase a-b: +16.98  +13.21   +7.77
+   sf1.62_mc6  error at -40/25/125:  -0.06   +1.92   +1.53    phase a-b:  -0.26   -1.84   -3.60
+   sf1.62_mc7  error at -40/25/125:  +1.28   +2.89   +2.41    phase a-b: -28.78  -23.39  -16.99
+   sf1.62_mc8  error at -40/25/125:  -5.82   -3.98   -3.64    phase a-b:  +0.45   +0.88   +0.35
+   fs1.62_mc1  error at -40/25/125:  +1.82   +2.12   +1.95    phase a-b:  +4.98   +4.58   +3.93
+   fs1.62_mc2  error at -40/25/125:  +0.95   +1.40   +1.82    phase a-b:  +5.02   +4.62   +4.36
+   fs1.62_mc3  error at -40/25/125:  -3.57   -3.52   -3.58    phase a-b: +12.42   +9.52   +5.25
+   fs1.62_mc4  error at -40/25/125:  -0.18   -0.23   -0.69    phase a-b: -26.14  -21.25  -14.56
+   fs1.62_mc5  error at -40/25/125:  -1.62   -1.28   -1.17    phase a-b: +16.61  +12.69   +7.25
+   fs1.62_mc6  error at -40/25/125:  +1.40   +2.07   +2.24    phase a-b:  -0.09   -1.52   -3.41
+   fs1.62_mc7  error at -40/25/125:  +2.12   +2.70   +2.78    phase a-b: -28.68  -24.03  -17.26
+   fs1.62_mc8  error at -40/25/125:  -3.75   -3.24   -2.64    phase a-b:  +0.43   +0.73   +0.10
+   ff1.98_mc1  error at -40/25/125:  +1.94   +2.06   +1.08    phase a-b:  +5.16   +4.86   +4.27
+   ff1.98_mc2  error at -40/25/125:  +1.25   +1.52   +1.19    phase a-b:  +5.23   +4.67   +4.80
+   ff1.98_mc3  error at -40/25/125:  -3.66   -3.62   -4.49    phase a-b: +12.08   +9.21   +5.16
+   ff1.98_mc4  error at -40/25/125:  -0.14   -0.27   -1.48    phase a-b: -26.02  -21.29  -14.69
+   ff1.98_mc5  error at -40/25/125:  -1.61   -1.35   -1.79    phase a-b: +16.69  +12.73   +7.56
+   ff1.98_mc6  error at -40/25/125:  +1.42   +1.98   +1.54    phase a-b:  -0.03   -1.54   -3.48
+   ff1.98_mc7  error at -40/25/125:  +2.46   +2.82   +2.18    phase a-b: -28.58  -23.87  -17.12
+   ff1.98_mc8  error at -40/25/125:  -3.89   -3.44   -3.43    phase a-b:  +0.51   +0.82   +0.18
+worst |error| 5.82 C, median |error| 1.83 C; vint 0.34..0.94 V; S ripple max 41 mV
+ss 1.62 V: mean error [-1.35 -0.29 -0.78]  sigma [2.55 2.62 2.54]  worst |error| 5.04  sigma of (error - error at 25 C) [0.28 0.   0.37]  worst after 25 C trim 1.39
+sf 1.62 V: mean error [-1.81 -0.24 -0.67]  sigma [2.74 2.78 2.64]  worst |error| 5.82  sigma of (error - error at 25 C) [0.28 0.   0.42]  worst after 25 C trim 1.99
+fs 1.62 V: mean error [-0.35  0.    0.09]  sigma [2.36 2.47 2.43]  worst |error| 3.75  sigma of (error - error at 25 C) [0.25 0.   0.33]  worst after 25 C trim 0.68
+ff 1.98 V: mean error [-0.28 -0.04 -0.65]  sigma [2.51 2.54 2.5 ]  worst |error| 4.49  sigma of (error - error at 25 C) [0.22 0.   0.39]  worst after 25 C trim 1.21

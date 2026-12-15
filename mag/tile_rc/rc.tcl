@@ -1,7 +1,7 @@
 lef read ../../digital/final/lef/tsense_digital.lef
 addpath ../analog
 addpath ../tile
-load tt_um_tempsense_bg
+load tt_um_commoncentroid_tempsense
 select top cell
 flatten tile_rc
 load tile_rc

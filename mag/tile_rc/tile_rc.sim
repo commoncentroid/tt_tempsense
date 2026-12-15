@@ -381,7 +381,7 @@ C tsense_analog_0.vdda tsense_analog_0.m_s 3.2
 C tsense_analog_0.vdda tsense_analog_0.vg 88.6
 C tsense_analog_0.vdda tsense_analog_0.m_sTi0 3.8
 C tsense_analog_0.vdda tsense_analog_0.m_sTi1 2.7
-C tsense_analog_0.vdda tsense_analog_0.m_sTb0 2.3
+C tsense_analog_0.vdda tsense_analog_0.m_sTb0 2.4
 C tsense_analog_0.vdda tsense_analog_0.m_sTb1 3.3
 C tsense_analog_0.vdda tsense_analog_0.vg2 9.8
 C tsense_analog_0.vdda tsense_analog_0.z 3.9
@@ -440,9 +440,9 @@ C tsense_analog_0.vg tsense_analog_0.e3 7.1
 C tsense_analog_0.vg tsense_analog_0.iptat_o 3.7
 C tsense_analog_0.vg tsense_analog_0.ictat_o 6.2
 C tsense_analog_0.m_sTi0 tsense_analog_0.m_sTi1 8.6
-C tsense_analog_0.m_sTi1 tsense_analog_0.m_sTb0 4.5
-C tsense_analog_0.m_sTb0 tsense_analog_0.m_sTb1 5.4
-C tsense_analog_0.m_sTb0 tsense_analog_0.b 2.4
+C tsense_analog_0.m_sTi1 tsense_analog_0.m_sTb0 4.9
+C tsense_analog_0.m_sTb0 tsense_analog_0.m_sTb1 5.5
+C tsense_analog_0.m_sTb0 tsense_analog_0.b 2.3
 C tsense_analog_0.m_sTb1 tsense_analog_0.m_sTc0 4.6
 C tsense_analog_0.vg2 tsense_analog_0.sMd2 2.8
 C tsense_analog_0.vg2 tsense_analog_0.m_sMbp0 4.1
@@ -484,9 +484,9 @@ C tsense_analog_0.m_sTc0 tsense_analog_0.m_sna 2.2
 C tsense_analog_0.m_sTc0 tsense_analog_0.vn2 6.5
 C tsense_analog_0.m_sna tsense_analog_0.m_snb 4.3
 C tsense_analog_0.m_sna tsense_analog_0.vn2 6.2
+C tsense_analog_0.m_snb tsense_analog_0.b 2.9
 C tsense_analog_0.m_snb tsense_analog_0.m_sbn 2.2
 C tsense_analog_0.a tsense_analog_0.sd1 2.3
-C tsense_analog_0.a tsense_analog_0.c 12.1
 C tsense_analog_0.sd1 tsense_analog_0.sd2 2.2
 C bs chop 6.0
 C clk rst_n 10.5
@@ -818,8 +818,8 @@ R rst_n 21
 C clk0 6.1
 R clk 22
 = clk tsense_digital_0.clk
-C VDPWR0 25.0
-R VDPWR 159
+C VDPWR0 29.2
+R VDPWR 154
 = VDPWR tsense_analog_0.XRflt.R1
 = VDPWR tsense_analog_0.vdd
 C comp0 4.1
@@ -941,8 +941,8 @@ R a_48580_1778# 35768
 R a_48346_1778# 35768
 R a_47736_1778# 150261
 R a_47126_1778# 2435
-C tsense_analog_0.c0 88.8
-R tsense_analog_0.c 6555
+C tsense_analog_0.c0 105.3
+R tsense_analog_0.c 6569
 = tsense_analog_0.c tsense_analog_0.XRchain.R2_7
 = tsense_analog_0.c tsense_analog_0.XQ2h.Emitter
 = tsense_analog_0.c tsense_analog_0.XQ2e.Emitter
@@ -982,8 +982,8 @@ C tsense_analog_0.sd10 10.1
 R tsense_analog_0.sd1 3933
 = tsense_analog_0.sd1 tsense_analog_0.XMdrv1.S1
 = tsense_analog_0.sd1 tsense_analog_0.XRd1.R1
-C tsense_analog_0.a0 17.9
-R tsense_analog_0.a 2903
+C tsense_analog_0.a0 32.2
+R tsense_analog_0.a 2911
 = tsense_analog_0.a tsense_analog_0.XSd3.S
 = tsense_analog_0.a tsense_analog_0.XSd0.S
 = tsense_analog_0.a tsense_analog_0.XQ1.Emitter
@@ -999,7 +999,7 @@ R tsense_analog_0.vn1 2629
 = tsense_analog_0.vn1 tsense_analog_0.XCc12.C1
 = tsense_analog_0.vn1 tsense_analog_0.XCc11.C1
 = tsense_analog_0.vn1 tsense_analog_0.XCc10.C1
-C tsense_analog_0.b0 6.8
+C tsense_analog_0.b0 6.4
 R tsense_analog_0.b 2734
 = tsense_analog_0.b tsense_analog_0.XRchain.R1_7
 = tsense_analog_0.b tsense_analog_0.XSd1.S
@@ -1014,7 +1014,7 @@ R tsense_analog_0.A1_ng 3586
 = tsense_analog_0.A1_ng tsense_analog_0.XA1_Mn1_h1.G
 = tsense_analog_0.A1_ng tsense_analog_0.XA1_Mn2_h1.G
 = tsense_analog_0.A1_ng tsense_analog_0.XA1_Soa1.D
-C tsense_analog_0.m_snb0 9.0
+C tsense_analog_0.m_snb0 8.9
 R tsense_analog_0.m_snb 2298
 = tsense_analog_0.m_snb tsense_analog_0.XRlong.R1_14
 = tsense_analog_0.m_snb tsense_analog_0.Xm_Mnb_h0.S
@@ -1139,8 +1139,8 @@ R tsense_analog_0.sM3 3508
 = tsense_analog_0.sM3 tsense_analog_0.XM3_h0.S
 = tsense_analog_0.sM3 tsense_analog_0.XRlong.R1_6
 = tsense_analog_0.sM3 tsense_analog_0.XM3_h1.S
-C tsense_analog_0.e30 36.6
-R tsense_analog_0.e3 2964
+C tsense_analog_0.e30 40.7
+R tsense_analog_0.e3 2972
 = tsense_analog_0.e3 tsense_analog_0.XM3_h0.D
 = tsense_analog_0.e3 tsense_analog_0.XM3_h1.D
 = tsense_analog_0.e3 tsense_analog_0.XA2_Sib2.D
@@ -1189,7 +1189,7 @@ R tsense_analog_0.x 6780
 = tsense_analog_0.x tsense_analog_0.XMx2_5.D
 = tsense_analog_0.x tsense_analog_0.XMx2_3.D
 = tsense_analog_0.x tsense_analog_0.XMx2_1.D
-C tsense_analog_0.m_sMbp00 3.6
+C tsense_analog_0.m_sMbp00 3.5
 R tsense_analog_0.m_sMbp0 3054
 = tsense_analog_0.m_sMbp0 tsense_analog_0.XRlong.R1_16
 = tsense_analog_0.m_sMbp0 tsense_analog_0.Xm_Mbp0.S
@@ -1237,35 +1237,35 @@ R tsense_analog_0.vg2 15365
 = tsense_analog_0.vg2 tsense_analog_0.XMd2.G
 = tsense_analog_0.vg2 tsense_analog_0.XMd2.D
 = tsense_analog_0.vg2 tsense_analog_0.XMdrv2.D0
-C tsense_analog_0.m_sTb10 4.9
+C tsense_analog_0.m_sTb10 5.0
 R tsense_analog_0.m_sTb1 13287
 = tsense_analog_0.m_sTb1 tsense_analog_0.Xm_Tb1_h0.S3
 = tsense_analog_0.m_sTb1 tsense_analog_0.Xm_Tb1_h0.S1
 = tsense_analog_0.m_sTb1 tsense_analog_0.Xm_Tb1_h1.S3
 = tsense_analog_0.m_sTb1 tsense_analog_0.Xm_Tb1_h1.S1
 = tsense_analog_0.m_sTb1 tsense_analog_0.XRshort.R1_4
-C tsense_analog_0.m_sTb00 5.0
+C tsense_analog_0.m_sTb00 4.9
 R tsense_analog_0.m_sTb0 13289
 = tsense_analog_0.m_sTb0 tsense_analog_0.Xm_Tb0_h0.S3
 = tsense_analog_0.m_sTb0 tsense_analog_0.Xm_Tb0_h0.S1
 = tsense_analog_0.m_sTb0 tsense_analog_0.Xm_Tb0_h1.S3
 = tsense_analog_0.m_sTb0 tsense_analog_0.Xm_Tb0_h1.S1
 = tsense_analog_0.m_sTb0 tsense_analog_0.XRshort.R1_3
-C tsense_analog_0.m_sTi10 4.2
+C tsense_analog_0.m_sTi10 4.4
 R tsense_analog_0.m_sTi1 13287
 = tsense_analog_0.m_sTi1 tsense_analog_0.XRshort.R1_2
 = tsense_analog_0.m_sTi1 tsense_analog_0.Xm_Ti1_h1.S3
 = tsense_analog_0.m_sTi1 tsense_analog_0.Xm_Ti1_h1.S1
 = tsense_analog_0.m_sTi1 tsense_analog_0.Xm_Ti1_h0.S3
 = tsense_analog_0.m_sTi1 tsense_analog_0.Xm_Ti1_h0.S1
-C tsense_analog_0.m_sTi00 15.2
+C tsense_analog_0.m_sTi00 15.3
 R tsense_analog_0.m_sTi0 13293
 = tsense_analog_0.m_sTi0 tsense_analog_0.XRshort.R1_1
 = tsense_analog_0.m_sTi0 tsense_analog_0.Xm_Ti0_h1.S3
 = tsense_analog_0.m_sTi0 tsense_analog_0.Xm_Ti0_h1.S1
 = tsense_analog_0.m_sTi0 tsense_analog_0.Xm_Ti0_h0.S3
 = tsense_analog_0.m_sTi0 tsense_analog_0.Xm_Ti0_h0.S1
-C tsense_analog_0.vg0 16.9
+C tsense_analog_0.vg0 17.2
 R tsense_analog_0.vg 51529
 = tsense_analog_0.vg tsense_analog_0.XMop_h0.G
 = tsense_analog_0.vg tsense_analog_0.XM1_h1.G
@@ -1435,8 +1435,8 @@ R tsense_analog_0.m_s 4677
 = tsense_analog_0.m_s tsense_analog_0.Xm_Cint1.C1
 = tsense_analog_0.m_s tsense_analog_0.Xm_Cint5.C1
 = tsense_analog_0.m_s tsense_analog_0.Xm_Cint0.C1
-C tsense_analog_0.m_vcm0 29.4
-R tsense_analog_0.m_vcm 8140
+C tsense_analog_0.m_vcm0 33.3
+R tsense_analog_0.m_vcm 8148
 = tsense_analog_0.m_vcm tsense_analog_0.Xm_Mcm0.D
 = tsense_analog_0.m_vcm tsense_analog_0.Xm_Q4.Emitter
 = tsense_analog_0.m_vcm tsense_analog_0.Xm_Mp1b_h1.G1
@@ -1449,7 +1449,7 @@ R tsense_analog_0.m_vcm 8140
 = tsense_analog_0.m_vcm tsense_analog_0.Xm_Mp1b_h0.G0
 = tsense_analog_0.m_vcm tsense_analog_0.Xm_Mc1_h0.G
 = tsense_analog_0.m_vcm tsense_analog_0.Xm_Mc1_h1.G
-C tsense_analog_0.vdda0 680.0
+C tsense_analog_0.vdda0 681.1
 R tsense_analog_0.vdda 442883
 = tsense_analog_0.vdda tsense_analog_0.XDUM53.G
 = tsense_analog_0.vdda tsense_analog_0.XDUM53.S
@@ -1548,7 +1548,7 @@ R tsense_analog_0.vdda 442883
 = tsense_analog_0.vdda tsense_analog_0.Xm_Mbp.S
 = tsense_analog_0.vdda tsense_analog_0.Xm_Mi1p.S
 = tsense_analog_0.vdda tsense_analog_0.Xm_Mc3.S
-C tsense_analog_0.A2_tail0 24.5
+C tsense_analog_0.A2_tail0 24.6
 R tsense_analog_0.A2_tail 115546
 = tsense_analog_0.A2_tail tsense_analog_0.XA2_Mt.D
 = tsense_analog_0.A2_tail tsense_analog_0.XDUM47.G
@@ -1574,7 +1574,7 @@ R tsense_analog_0.A1_tail 115553
 = tsense_analog_0.A1_tail tsense_analog_0.XDUM44.D
 = tsense_analog_0.A1_tail tsense_analog_0.XA1_Mp1_h0.S
 = tsense_analog_0.A1_tail tsense_analog_0.XA1_Mp2_h0.S
-C tsense_analog_0.m_tb0 25.6
+C tsense_analog_0.m_tb0 25.7
 R tsense_analog_0.m_tb 174314
 = tsense_analog_0.m_tb tsense_analog_0.Xm_Tb0_h0.D2
 = tsense_analog_0.m_tb tsense_analog_0.Xm_Tb0_h0.D0
@@ -1596,7 +1596,7 @@ R tsense_analog_0.m_tb 174314
 = tsense_analog_0.m_tb tsense_analog_0.XDUM42.G0
 = tsense_analog_0.m_tb tsense_analog_0.XDUM42.D0
 = tsense_analog_0.m_tb tsense_analog_0.Xm_Mp1b_h0.S1
-C tsense_analog_0.m_ti0 29.2
+C tsense_analog_0.m_ti0 29.3
 R tsense_analog_0.m_ti 174318
 = tsense_analog_0.m_ti tsense_analog_0.Xm_Ti1_h1.D2
 = tsense_analog_0.m_ti tsense_analog_0.Xm_Ti1_h1.D0

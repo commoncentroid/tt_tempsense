@@ -1,0 +1,9 @@
+T= -40.0 trim= +0 tenths=1  display '-40.8'  expected  -40.9  serial  -40.784  frames 43  clocks compared 22439528  mismatches 0  unknowns 0  ok
+T= -25.0 trim= +0 tenths=1  display '-25.7'  expected  -25.7  serial  -25.608  frames 43  clocks compared 22439528  mismatches 0  unknowns 0  ok
+T=  20.0 trim= +0 tenths=1  display '19.5'  expected   19.5  serial   19.590  frames 35  clocks compared 18245226  mismatches 0  unknowns 0  ok
+T=  50.0 trim= +0 tenths=1  display '49.5'  expected   49.4  serial   49.541  frames 35  clocks compared 18245226  mismatches 0  unknowns 0  ok
+T= 125.0 trim= +0 tenths=1  display '124.0'  expected  124.0  serial  124.077  frames 43  clocks compared 22439528  mismatches 0  unknowns 0  ok
+T=  20.0 trim= +6 tenths=1  display '22.5'  expected   22.5  serial   22.590  frames 35  clocks compared 18245226  mismatches 0  unknowns 0  ok
+T=  20.0 trim=-32 tenths=1  display '3.5'  expected    3.5  serial    3.580  frames 27  clocks compared 14050922  mismatches 0  unknowns 0  ok
+T= -40.0 trim= +0 tenths=0  display '-40'  expected  -40.9  serial  -40.774  frames 35  clocks compared 18245224  mismatches 0  unknowns 0  ok
+PASS
