@@ -433,3 +433,41 @@ or substrate of the Tiny Tapeout frame. With an enable the effect can also be me
   read 24.6, 35 frames, 0 bad, 0 mismatches, 0 unknowns, 0 glitches.
 - Tile-level R+C, M=512, re-extracted: tile minus block -0.06..+0.09 C; stress equals quiet within 0.001 C. (Stress drives
   the output pin wires from outside; it is independent of test_en.)
+
+## Supply rail and decap wiring resistance (2026-12-15)
+
+User question from the layout picture: little left-to-right power bussing, thin wiring to the capacitors. Measured from the
+R+C extracted block (scripts/rail_resistance.py, resistor network of the vdda and vss nets; one short transient for currents).
+- Analog supply current 39 uA (tt, 1.8 V, 25 C). Filter resistor drop 15.7 mV; from the filter node to an OTA device a further
+  0.3 mV average; ground at the PNP array 0.7 mV average above the block's ground entry.
+- Wiring resistance to source/drain/emitter terminals: vdda median 68 ohm, up to 120 ohm (one 661 ohm: the W/L = 0.42/20
+  start-up device's own contact); vss median 32, up to 128 ohm. Body/tap terminals go up to 1-3 kohm (no current).
+- Decap series resistance: 9.3-9.5 ohm from the filter node to the vss stripe, of which 6.3 ohm is the filter resistor's own
+  hookup (before any branch: it just adds to the 400 ohm), ~2.6 ohm vdda wiring to the 54 gates, ~0.4 ohm source/drain to the
+  stripe. So the decap's own ESR is about 3 ohm (zero near 1 GHz with 51 pF). Channel resistance of the 8 um long MOS
+  capacitors is not in this number (rough estimate a few ohm for the 54 in parallel).
+- A first calculation gave 30 ohm; that used the netlist's vss port as ground, which is a label at the left end of a thin
+  bottom track, about 20 ohm away from the stripe. Wrong for the tile. The block-level simulations (run_sdm.py and everything
+  built on it) feed ground in at that same point, so they are pessimistic about ground resistance, not optimistic.
+- Decision (user): no layout change.
+
+## Mismatch at corners, 32 seeds (2026-12-16)
+
+run_layout_checks.py mcc 32 kind=fcx (C-only extraction, 32 seeds x 4 corners x 3 temperatures x 2 chop phases = 768 runs).
+Text in results/layout_mcc.txt; the earlier 8-seed run is kept in results/mcc8/.
+
+    corner     mean error -40/25/125      sigma             worst   after 25 C trim: mean -40/125, sigma -40/125, worst
+    ss 1.62    -1.24 -0.27 -0.79     2.54 2.40 2.16     7.90    -0.97 / -0.52,  0.39 / 0.50,  1.74
+    sf 1.62    -1.61 -0.18 -0.63     2.63 2.47 2.22     8.45    -1.43 / -0.45,  0.39 / 0.51,  2.10
+    fs 1.62    -0.34 -0.02  0.10     2.38 2.27 2.05     6.68    -0.32 / +0.12,  0.36 / 0.48,  1.17
+    ff 1.98    -0.19 -0.03 -0.65     2.48 2.32 2.11     6.79    -0.17 / -0.62,  0.38 / 0.50,  1.77
+
+- Untrimmed: sigma 2.3-2.6 C, so about +-7.5 C (3 sigma) around a corner mean that is up to 1.6 C low when cold. Worst seen
+  8.45 C (one seed, mc29, is a -6 to -8 C outlier at every corner).
+- After a one-point trim at 25 C: the residual is a systematic corner shift (up to -1.43 C at sf 1.62 V -40 C) plus a random
+  part with sigma 0.4 C at -40 and 0.5 C at 125 (the 8-seed run had underestimated these as 0.28 / 0.42). Mean - 3 sigma at
+  sf 1.62 V -40 C is -2.6 C; ss -2.1; ff at 125 C -2.1; fs within 1.6. Over all 128 chips: worst 2.10, median 0.96, 90 % under
+  1.62; 2 of 128 exceed 2.0 C (both sf 1.62 V).
+- Conclusion: the +-2 C after-trim claim does not hold at 3 sigma at the slow-N/fast-P low-supply corner. docs/info.md now
+  says +-2.5 C (3 sigma, worst corner) with the 128-chip statistics. Trim step quantisation (0.5 C, so +-0.25 C) is not
+  included in any of these numbers. No tt run in this set; tt 1.8 V figures are from the 16-seed run above.

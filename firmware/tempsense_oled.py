@@ -6,6 +6,8 @@
 # Chip side (src/tsense_digital.v): uio[4] sends 4 bytes per conversion (every 52 ms), 8N1, clk/1024 = 9765.6 baud at
 # clk = 10 MHz. Byte 0 has bit 7 set, bytes 1-3 have it clear. Payload (28 bits, MSB first) = {T[21:0], trim[5:0]},
 # T signed in units of 0.1/256 degC and including the display's +0.05 degC rounding offset.
+# uio[3] is the chip's only uio INPUT (test enable, no pull-down on the chip): this program drives it, low by default.
+# All other uio pins are chip outputs and are left as inputs on the RP2350 side.
 #
 # Wiring, J12 (2x5 socket) -> OLED:   CHECK that ADCn is GPIO(40+n) on this board
 #   J12.10 3V3 -> VCC     J12.1 GND -> GND
@@ -16,6 +18,7 @@ PIN_CS, PIN_CLK, PIN_DIN, PIN_DC, PIN_RST = 41, 42, 43, 44, 45
 PIN_RX = 29                    # uio[4] = GPIO29 = UART0 RX (demo board README pin table)
 BAUD = 9766
 PROJECT = "tt_um_commoncentroid_tempsense"
+TEST_EN = 0                    # 1 puts the bitstream on uio[1] and the comparator on uio[2]; keep 0 for normal readings
 TRIM = 0                       # -32..31, 0.5 degC per step; TENTHS/HOLD affect only the board's own 7-segment digit
 W, H = 128, 64
 
@@ -94,6 +97,8 @@ def main():
     tt = DemoBoard.get()
     getattr(tt.shuttle, PROJECT).enable()
     tt.ui_in.value = ((TRIM & 0x3F) << 2) | 0x01          # trim, hold off, tenths on
+    tt.uio_oe_pico.value = 0b00001000                     # RP2350 drives uio[3] only   CHECK attribute name in this SDK version
+    tt.uio_in[3] = TEST_EN                                # test enable: 0 = bs/comp outputs held at 0
     tt.clock_project_PWM(10_000_000)
     tt.reset_project(True); time.sleep_ms(10); tt.reset_project(False)
 
