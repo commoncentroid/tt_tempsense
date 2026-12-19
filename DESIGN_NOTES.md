@@ -568,6 +568,38 @@ is gone; the largest untrimmed error is now 4.9 C against 8.45).
   worst corner).
 - Untrimmed sigma 2.1-2.5 C (was 2.0-2.6). Chop phases still differ by up to 41 C in single chips before averaging; the
   average is what the numbers above use.
-- Still not included: trim step quantisation (+-0.25 C), noise, a tt corner in this set.
+- Still not included: trim step quantisation (+-0.25 C), a tt corner in this set. Noise is covered in its own section below.
 
 GitHub workflows have not run on this layout.
+
+## Noise of the reading (simulated 2026-12-19, scripts/run_noise.py)
+
+Method: schematic front end, tt, 1.8 V, ideal chop phases. Small-signal noise analysis in each chop phase with the
+output defined as the reading itself, dT = K1/10 * (Ic dIp - Ip dIc)/(Ip + Ic)^2, so correlation between the two
+currents is handled by the simulator. Per device, the sign of its gain in each phase (1 A AC test current across it)
+splits its noise into a part that passes straight through and a part the chopper moves to the odd chop harmonics.
+The result is weighted the way the firmware measures noise (RMS difference of neighbouring 52 ms conversions / sqrt 2).
+Quantisation noise of the first-order modulator comes from a direct count model. Per-device shares were checked to
+add up to the simulator's total.
+
+| T (C) | devices (mK rms) | of which chopped residue | with the chopper stopped | quantisation | total per conversion | scatter of chart points over 64 s |
+|---|---|---|---|---|---|---|
+| -40 | 25.8 | 3.6 | 34.1 | 5.0 | 26.3 | 48 |
+| 25  | 18.8 | 3.1 | 26.7 | 5.0 | 19.5 | 35 |
+| 125 | 11.0 | 2.2 | 17.4 | 5.0 | 12.0 | 20 |
+
+- About 60 % of the device noise power is 1/f noise of Q1 and most of the rest is the eight Q2 devices. The bipolars
+  are not chopped (the chopper swaps the op-amp inputs and M1/M2, not the transistors that set dVBE), so this part
+  passes straight through and averaging more conversions barely reduces it.
+- This rests on the PDK's flicker parameters for the PNP (kf = 4.94e-11, af = 1.30). At 0.77 uA they put the 1/f
+  corner of the base current in the hundreds of kHz, which is very high for a bipolar. The model may be pessimistic;
+  there is no way to tell before silicon. If it is, the floor is the 5 mK of quantisation plus about 3 mK of chopped
+  residue and 1 mK of white noise (white level 0.36 mK/rtHz at 25 C), i.e. about 6 mK.
+- The op-amp 1/f noise is removed by the chopper as intended: OTA1's four transistors are the largest MOS
+  contributors and appear only in the chopped residue.
+- Consequence for the display: the 0.1 C digit is steady. The OLED firmware's noise readout and strip chart (0.2 C
+  full scale at its tightest) will show it. Measured noise near 20 mK at room temperature means the model is right;
+  near 6 mK means the PNP model is pessimistic.
+- Not included: noise of the integrator, comparator and VCM buffer (inside the loop, shaped like quantisation noise),
+  switch resistance, supply and substrate noise, digital coupling, other corners, extracted layout. The treatment of
+  chopping assumes the loops settle within a small part of a chop phase.
