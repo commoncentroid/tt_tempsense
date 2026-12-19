@@ -18,8 +18,8 @@ DECAP = [((5, 5, 5, 5, 4, 3), 15)]      # 2 x 27 fingers of 15 x 8 um = 6480 um2
 
 def reference():
     _, fe = flatten((ROOT / "sim" / "tsense_fe.lib").read_text(), "tsense_fe", par)
-    sdp = "vdd vss ip_in ic_in vg bs chop chopb comp".split()
-    sdn = "vdd vss iptat_o ictat_o vg bs chop chopb comp".split()
+    sdp = "vdd vss ip_in ic_in vg vbt bs chop chopb comp".split()
+    sdn = "vdd vss iptat_o ictat_o vg vbt bs chop chopb comp".split()
     _, sd = flatten((ROOT / "sim" / "tsense_sdm.lib").read_text(), "tsense_sdm", par, "m_", dict(zip(sdp, sdn)))
     inv = ["XMcbp chopb chop vdd vdd sky130_fd_pr__pfet_01v8 w=2 l=0.15", "XMcbn chopb chop vss vss sky130_fd_pr__nfet_01v8 w=1 l=0.15"]
     core = [re.sub(r"\bvdd\b", "vdda", l) for l in fe + sd + inv]
@@ -36,7 +36,7 @@ def build(ref):
     halves and placed A B B A (or A B C D D C B A) between dummies."""
     devs = {d[0]: d for d in parse_subckt(ref)}
     used, extra = set(), []
-    NF = {(16, 2): 2}
+    NF = {(16, 2): 2, (32, 1): 4}
     P, N, PL, NL = "pfet_01v8", "nfet_01v8", "pfet_01v8_lvt", "nfet_01v8_lvt"
 
     def one(n, up=None, parts=1, k=0, nf=None, ring=True):
@@ -68,10 +68,11 @@ def build(ref):
     def cols(spec):
         return [col(c) for c in spec.split()]
 
-    def cc2(names, dnet, nf=1, right=True):
-        """Two-row common centroid of half devices: top row n1..nk, bottom row nk..n1, a dummy column at each end."""
+    def cc2(names, dnet, nf=1, right=True, dnf=None):
+        """Two-row common centroid of half devices: top row n1..nk, bottom row nk..n1, a dummy column at each end
+        (dummies have dnf fingers of the same size; default: as many as a half device)."""
         _, model, nets, p = devs[names[0]]; k = len(names)
-        d = lambda: [dum(model, p["w"] / 2 / nf, p["l"], dnet, nf, ring=False) for _ in range(2)]
+        d = lambda: [dum(model, p["w"] / 2 / nf, p["l"], dnet, dnf or nf, ring=False) for _ in range(2)]
         return [d()] + [[f(names[k - 1 - i], parts=2, k=1, nf=nf), f(names[i], parts=2, k=0, nf=nf)] for i in range(k)] + ([d()] if right else [])
 
     def cc1(names, dnet, nf=1):
@@ -79,6 +80,13 @@ def build(ref):
         _, model, nets, p = devs[names[0]]
         d = lambda: [dum(model, p["w"] / 2 / nf, p["l"], dnet, nf, ring=False)]
         return [d()] + [[f(n, parts=2, k=0, nf=nf)] for n in names] + [[f(n, parts=2, k=1, nf=nf)] for n in reversed(names)] + [d()]
+
+    def multi(base, m):
+        """The m parallel units base_0 .. base_{m-1} drawn as a column of two stacked devices with m fingers each
+        (one finger = half a unit)."""
+        names = [f"{base}_{i}" for i in range(m)]
+        _, model, nets, p = devs[names[0]]; used.update(names)
+        return [make_inst(f"{base}_h{k}", model, nets, {**p, "w": p["w"] * m / 2}, m, None, ring=False) for k in (0, 1)]
 
     def halves(n, nf):
         return [f(n, parts=2, k=0, nf=nf), f(n, parts=2, k=1, nf=nf)]
@@ -94,9 +102,7 @@ def build(ref):
         return RArr(name, kind, l, pairs)
 
     # degeneration resistors: the ratio-critical ones (M1 M2 M3 Mop, M4 Moc, Mna Mnb) are neighbours in the middle
-    long69 = ("XRsMd1 XRsMys XA1_Rst XRsM1 XRsM2 XRsM3 XRsMop XRsM4 XRsMoc XRsMd2 XA2_Rst "
-              "Xm_RsMcm0 Xm_Rsna Xm_Rsnb Xm_Rsbn Xm_RsMbp0").split()
-    short69 = "Xm_RsTi0 Xm_RsTi1 Xm_RsTb0 Xm_RsTb1 Xm_RsTc0".split()
+    long69 = "XRsMd1 XRsMys XRsM1 XRsM2 XRsM3 XRsMop XRsM4 XRsMoc XRsMd2 Xm_RsMcm0 Xm_Rsna Xm_Rsnb".split()
     chain = [f"XR2{i}" for i in range(6)] + ["XR10"] + [f"XR2{i}" for i in range(6, 12)]
     pairs = [("vss", "vss")]
     for n in chain:        # R2 unit k has its lower-numbered node on top when k is even, so links join neighbours
@@ -120,32 +126,35 @@ def build(ref):
     # front-end amplifiers | current mirrors, tail sources and bias. Each group sits above the passives it connects to
     # (integrator capacitors | compensation capacitors and PNPs | resistors), so most nets stay local.
     rowB = [
-        Ring("RP1", cols("Xm_Mbp Xm_Mi2p Xm_Mi1p XMcbp Xm_Mc3/Xm_Mc4"), "vdda"),
-        Ring("RN1", cols("Xm_Mbi Xm_Mi2n Xm_Mi1n XMcbn") + cc2(["Xm_Mc1", "Xm_Mc2"], "vss") + [halves("Xm_Tc0", 4)], "vss"),
+        Ring("RP1", cols("Xm_Mbp Xm_Mi2p Xm_Mi1p XMcbp") + [multi("Xm_Mc6", 2)], "vdda"),
+        Ring("RN1", cols("Xm_Mbi Xm_Mi2n Xm_Mi1n XMcbn") + [halves("Xm_Mc5", 2)] + cc2(["Xm_Mn1c", "Xm_Mn2c"], "vss", nf=2, dnf=1), "vss"),
         Ring("RN2", cols("Xm_Sp1/Xm_Sc2 Xm_Sp2/Xm_Sc1 Xm_Sn1/Xm_Sn3 Xm_Sn4/Xm_Sn2") + cc2(["Xm_Mna", "Xm_Mnb"], "vss"), "vss"),
-        Ring("RN3", cc2(["Xm_Mn1i", "Xm_Mn2i"], "vss") + cc2(["Xm_Mn1b", "Xm_Mn2b"], "vss"), "vss"),
+        Ring("RN3", cc2(["Xm_Mn1i", "Xm_Mn2i"], "vss", nf=4, dnf=1, right=False) + cc2(["Xm_Mn1b", "Xm_Mn2b"], "vss", nf=4, dnf=1), "vss"),
+        Ring("RP10", [multi("Xm_Tb", 16), multi("Xm_Tc", 4)], "vdda"),
         Ring("RN4", sw("XA1_S", "i") + sw("XA1_S", "o") + cc2(["XA1_Mn1", "XA1_Mn2"], "vss") + cols("XMdrv1"), "vss"),
         Ring("RN5", sw("XA2_S", "i") + sw("XA2_S", "o") + cc2(["XA2_Mn1", "XA2_Mn2"], "vss") + cols("XMdrv2"), "vss"),
-        Ring("RN6", cols("XSd0/XSd2 XSd3/XSd1 Xm_Mbn XMnd/XMx2_0 XMx2_1/XMx2_2 XMx2_3/XMx2_4 XMx2_5/XMx2_6 XMx2_7/XMsu"), "vss"),
+        Ring("RN6", cols("XSd0/XSd2 XSd3/XSd1 XMnt XMnd/XMx2_0 XMx2_1/XMx2_2 XMx2_3/XMx2_4 XMx2_5/XMx2_6 XMx2_7/XMsu"), "vss"),
     ]
     rowA = [
+        Ring("RP9", cc1(["Xm_Mp1c", "Xm_Mp2c"], "m_tc"), "m_tc"),
         Ring("RP3", cc1(["Xm_Mp1i", "Xm_Mp2i"], "m_ti", nf=2), "m_ti"),
         Ring("RP2", cc1(["Xm_Mp1b", "Xm_Mp2b"], "m_tb", nf=2), "m_tb"),
         Ring("RP5", cc1(["XA1_Mp1", "XA1_Mp2"], "A1_tail"), "A1_tail"),
         Ring("RP6", cc1(["XA2_Mp1", "XA2_Mp2"], "A2_tail"), "A2_tail"),
-        Ring("RP4", [halves(n, 4) for n in ("Xm_Ti0", "Xm_Ti1", "Xm_Tb0", "Xm_Tb1")], "vdda"),
-        Ring("RP8", cols("XMx/XA2_Mt XMd1/XMys XA1_Mt/XMd2 Xm_Mcm0/Xm_Mbp0"), "vdda"),
+        Ring("RP4", [multi("Xm_Ti", 16)], "vdda"),
+        Ring("RP8", [[f("XMx"), f("XA2_Mt", nf=2)]] + cols("XMd1/XMys") + [[f("XA1_Mt", nf=2), f("XMd2")], [f("Xm_Mcm0"), f("XMpt", nf=2)]], "vdda"),
         Ring("RP7", cc2(["XM1", "XM2", "XM3", "XMop"], "vdda", right=False) + cc2(["XM4", "XMoc"], "vdda"), "vdda"),
     ]
     rows = [
-        [cint_b, cint_a, cc2_, cc1_, pnps, one("XRd1"), one("XRd2"), arr("XRshort", "0p69", "12.5", short69), rchain,
+        [cint_b, cint_a, cc2_, cc1_, pnps, one("XRd1"), one("XRd2"), rchain,
          arr("XRlong", "0p69", "100", long69), one("XRflt")],
         rowB, rowA,
         [Ring(f"RDC{r}", [[f(f"XCdec{r}_{2 * c}", nf=nf), f(f"XCdec{r}_{2 * c + 1}", nf=nf)] for c, nf in enumerate(nfs)], "vss", midtap=True)
          for r, (nfs, w) in enumerate(DECAP)],
     ]
     assert used == set(devs), sorted(set(devs) ^ used)
-    noisy = ["bs", "m_bsb", "comp", "m_o2", "m_o3", "chop", "chopb"]      # full-swing nets, kept away from bias wires
+    print("ring widths (um):", [[(r.name, round(r.W / U, 1)) for r in row] for row in (rowB, rowA)])
+    noisy = ["bs", "m_bsb", "comp", "m_o1", "m_o2", "m_o3", "chop", "chopb"]      # full-swing nets, kept away from bias wires
     return Block(TOP, rows, PORTS, noisy, power=("vdd", "vdda", "vss"), edge=("bs", "chop", "comp")).build(), len(devs), extra
 
 

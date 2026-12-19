@@ -32,7 +32,7 @@ def dynamic(seed):
 Vdd vdd 0 pwl(0 0 5u 1.8)
 Vchop chop 0 pulse(0 1.8 {T0} {EDGE} {EDGE} {TP} {2 * TP})
 Bcb chopb 0 V = v(vdd) - v(chop)
-X1 vdd 0 ip ic vg vg2 chop chopb tsense_fe
+X1 vdd 0 ip ic vg vg2 vbt chop chopb tsense_fe
 Vip ip 0 0.9
 Vic ic 0 0.9
 .option method=gear reltol=1e-4

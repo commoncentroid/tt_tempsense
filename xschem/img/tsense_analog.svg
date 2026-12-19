@@ -217,6 +217,7 @@ text {font-family: Sans-Serif;}
 <path class="l4" d="M1245 680L1245 700"/>
 <path class="l4" d="M1285 680L1285 700"/>
 <path class="l4" d="M1365 680L1365 700"/>
+<path class="l4" d="M1425 460L1445 460"/>
 <path class="l4" d="M1425 500L1445 500"/>
 <path class="l4" d="M1425 560L1445 560"/>
 <path class="l4" d="M1425 620L1445 620"/>
@@ -225,6 +226,7 @@ text {font-family: Sans-Serif;}
 <path class="l4" d="M1685 680L1925 680"/>
 <path class="l4" d="M1685 440L1685 680"/>
 <path class="l4" d="M1805 420L1805 440"/>
+<path class="l4" d="M1665 460L1685 460"/>
 <path class="l4" d="M1665 500L1685 500"/>
 <path class="l4" d="M1665 560L1685 560"/>
 <path class="l4" d="M1665 620L1685 620"/>
@@ -288,6 +290,7 @@ text {font-family: Sans-Serif;}
 <path class="l5" d="M1442.5 557.5L1447.5 557.5L1447.5 562.5L1442.5 562.5L1442.5 557.5z"/>
 <path class="l5" d="M1442.5 617.5L1447.5 617.5L1447.5 622.5L1442.5 622.5L1442.5 617.5z"/>
 <path class="l5" d="M1442.5 497.5L1447.5 497.5L1447.5 502.5L1442.5 502.5L1442.5 497.5z"/>
+<path class="l5" d="M1442.5 457.5L1447.5 457.5L1447.5 462.5L1442.5 462.5L1442.5 457.5z"/>
 <path class="l5" d="M1282.5 697.5L1287.5 697.5L1287.5 702.5L1282.5 702.5L1282.5 697.5z"/>
 <path class="l5" d="M1242.5 697.5L1247.5 697.5L1247.5 702.5L1242.5 702.5L1242.5 697.5z"/>
 <path class="l5" d="M1802.5 417.5L1807.5 417.5L1807.5 422.5L1802.5 422.5L1802.5 417.5z"/>
@@ -295,12 +298,14 @@ text {font-family: Sans-Serif;}
 <path class="l5" d="M1662.5 557.5L1667.5 557.5L1667.5 562.5L1662.5 562.5L1662.5 557.5z"/>
 <path class="l5" d="M1662.5 617.5L1667.5 617.5L1667.5 622.5L1662.5 622.5L1662.5 617.5z"/>
 <path class="l5" d="M1662.5 497.5L1667.5 497.5L1667.5 502.5L1662.5 502.5L1662.5 497.5z"/>
+<path class="l5" d="M1662.5 457.5L1667.5 457.5L1667.5 462.5L1662.5 462.5L1662.5 457.5z"/>
 <path class="l5" d="M1802.5 697.5L1807.5 697.5L1807.5 702.5L1802.5 702.5L1802.5 697.5z"/>
 <path class="l5" d="M1762.5 697.5L1767.5 697.5L1767.5 702.5L1762.5 702.5L1762.5 697.5z"/>
 <path class="l5" d="M1722.5 697.5L1727.5 697.5L1727.5 702.5L1722.5 702.5L1722.5 697.5z"/>
 <path class="l5" d="M1942.5 557.5L1947.5 557.5L1947.5 562.5L1942.5 562.5L1942.5 557.5z"/>
 <path class="l5" d="M2342.5 417.5L2347.5 417.5L2347.5 422.5L2342.5 422.5L2342.5 417.5z"/>
 <path class="l5" d="M2342.5 697.5L2347.5 697.5L2347.5 702.5L2342.5 702.5L2342.5 697.5z"/>
+<path class="l5" d="M1553.75 458.75L1556.25 458.75L1556.25 461.25L1553.75 461.25L1553.75 458.75z"/>
 <path class="l5" d="M1553.75 498.75L1556.25 498.75L1556.25 501.25L1553.75 501.25L1553.75 498.75z"/>
 <path class="l5" d="M1553.75 558.75L1556.25 558.75L1556.25 561.25L1553.75 561.25L1553.75 558.75z"/>
 <path class="l5" d="M1553.75 618.75L1556.25 618.75L1556.25 621.25L1553.75 621.25L1553.75 618.75z"/>
@@ -380,6 +385,7 @@ text {font-family: Sans-Serif;}
 <text fill="#222222"  xml:space="preserve" font-size="10.4" transform="translate(1248.51, 676) rotate(270)" >chopb</text>
 <text fill="#222222"  xml:space="preserve" font-size="10.4" transform="translate(1288.51, 676) rotate(270)" >chop</text>
 <text fill="#222222"  xml:space="preserve" font-size="10.4" transform="translate(1368.51, 676) rotate(270)" >vss</text>
+<text fill="#222222"  xml:space="preserve" font-size="10.4" transform="translate(1404, 461.443)" >vbt</text>
 <text fill="#222222"  xml:space="preserve" font-size="10.4" transform="translate(1408, 501.443)" >vg</text>
 <text fill="#222222"  xml:space="preserve" font-size="10.4" transform="translate(1384, 561.443)" >iptat_o</text>
 <text fill="#222222"  xml:space="preserve" font-size="10.4" transform="translate(1385, 621.443)" >ictat_o</text>
@@ -388,6 +394,7 @@ text {font-family: Sans-Serif;}
 <text fill="#222222"  xml:space="preserve" font-size="15.6" transform="translate(1250, 564.165)" >front end</text>
 <text fill="#222222"  xml:space="preserve" font-size="10.4" transform="translate(1250, 599.443)" >tsense_fe</text>
 <text fill="#222222"  xml:space="preserve" font-size="10.4" transform="translate(1820.44, 444) rotate(270)" >vdd</text>
+<text fill="#222222"  xml:space="preserve" font-size="10.4" transform="translate(1690, 461.443)" >vbt</text>
 <text fill="#222222"  xml:space="preserve" font-size="10.4" transform="translate(1690, 501.443)" >vg</text>
 <text fill="#222222"  xml:space="preserve" font-size="10.4" transform="translate(1690, 561.443)" >ip_in</text>
 <text fill="#222222"  xml:space="preserve" font-size="10.4" transform="translate(1690, 621.443)" >ic_in</text>
@@ -405,6 +412,7 @@ text {font-family: Sans-Serif;}
 <text fill="#222222"  xml:space="preserve" font-size="13" transform="translate(2271, 429.804)" >xdum</text>
 <text fill="#222222"  xml:space="preserve" font-size="15.6" transform="translate(2310, 544.165)" >Layout</text>
 <text fill="#222222"  xml:space="preserve" font-size="15.6" transform="translate(2300, 574.165)" >dummies</text>
+<text fill="#0055ee"  xml:space="preserve" font-size="14.04" transform="translate(1529.5, 455.394)" >vbt</text>
 <text fill="#0055ee"  xml:space="preserve" font-size="14.04" transform="translate(1535.5, 495.394)" >vg</text>
 <text fill="#0055ee"  xml:space="preserve" font-size="14.04" transform="translate(1501.5, 555.394)" >iptat_o</text>
 <text fill="#0055ee"  xml:space="preserve" font-size="14.04" transform="translate(1503.5, 615.394)" >ictat_o</text>
@@ -442,6 +450,7 @@ text {font-family: Sans-Serif;}
 <path class="l1" d="M1885 700L1885 860"/>
 <path class="l1" d="M2345 260L2345 420"/>
 <path class="l1" d="M2345 700L2345 860"/>
+<path class="l1" d="M1445 460L1665 460"/>
 <path class="l1" d="M1445 500L1665 500"/>
 <path class="l1" d="M1445 560L1665 560"/>
 <path class="l1" d="M1445 620L1665 620"/>

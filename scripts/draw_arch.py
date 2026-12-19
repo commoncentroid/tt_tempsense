@@ -292,7 +292,244 @@ def modulator():
     fig.tight_layout(); fig.savefig(ROOT / "results" / "arch_sdm.png", dpi=130); plt.close(fig)
 
 
+def full():
+    """Whole signal chain, analog and digital, on one page -> results/arch_full.png."""
+    global ax
+    fig, ax = plt.subplots(figsize=(19, 9))
+    G, B = "#dcf5e3", "#dde9ff"
+    for x, w, c, t in ((0.3, 12.1, "#2da44e", "Analog block (transistor level)"), (12.8, 7.7, "#1f6feb", "Digital block (standard cells)")):
+        ax.add_patch(FancyBboxPatch((x, 1.5), w, 8.3, boxstyle="round,pad=0.05", fill=False, ec=c, lw=1.2, ls="--"))
+        text(x + 2.4, 9.55, t, color=c, fontsize=10, fontweight="bold", va="center")
+    # analog
+    box(0.8, 6.3, 2.9, 2.3, "PTAT current", "Q1 (1×) against Q2 (8×)\nΔVBE across R1\nI_PTAT = ΔVBE / R1\nrises with temperature", G)
+    box(0.8, 2.4, 2.9, 2.3, "CTAT current", "Q3 base-emitter voltage\nacross R2\nI_CTAT = VBE / R2\nfalls with temperature", G)
+    box(4.7, 4.3, 2.6, 2.4, "Current steering", "bs = 0:\nI_PTAT flows into S\nbs = 1:\nI_CTAT flows out of S", G)
+    box(8.0, 4.6, 1.9, 1.8, "Integrator", "OTA + 8 pF\nholds S at VCM", G)
+    box(10.5, 4.6, 1.5, 1.8, "Comparator", "vint against\nVCM", G)
+    box(4.7, 7.6, 2.6, 1.4, "Supply filter", "400 Ω + 51 pF MOS cap", G)
+    box(8.0, 7.6, 4.0, 1.4, "Common-mode reference", "VCM = VBE of a fourth PNP", G)
+    wire((3.7, 7.4), (4.2, 7.4), (4.2, 6.0), c=PT); arrow((4.2, 6.0), (4.7, 6.0), c=PT); text(3.8, 7.55, "I_PTAT", color=PT, fontweight="bold")
+    wire((3.7, 3.5), (4.2, 3.5), (4.2, 4.9), c=CT); arrow((4.2, 4.9), (4.7, 4.9), c=CT); text(3.8, 3.1, "I_CTAT", color=CT, fontweight="bold")
+    arrow((7.3, 5.5), (8.0, 5.5), "S"); arrow((9.9, 5.5), (10.5, 5.5), "vint"); arrow((12.0, 5.5), (13.3, 5.5)); text(12.1, 5.65, "comp")
+    # digital
+    box(13.3, 4.6, 2.5, 1.8, "Sync + bit latch", "2 flip-flops, then\nbs every 8th clock\n(1.25 MHz)", B)
+    box(13.3, 7.4, 2.5, 1.6, "Sample counter", "16 bits = 65,536\nsamples = 52 ms", B)
+    box(16.6, 6.6, 3.5, 2.4, "Decimator", "accumulator starts at\n−2986 + 5·trim, adds 6578\nfor every 1 in bs, dumps\nafter 65,536 samples", B)
+    box(16.6, 3.9, 3.5, 1.7, "BCD + digit sequencer", "double dabble, then one\ndigit at a time: 2, 5., 0", B)
+    box(16.6, 1.8, 3.5, 1.5, "Serial framer", "4 bytes per reading, 9766 baud", B)
+    wire((15.8, 5.5), (16.2, 5.5), (16.2, 7.2)); arrow((16.2, 7.2), (16.6, 7.2)); text(15.9, 5.65, "bs")
+    arrow((15.8, 8.3), (16.6, 8.3), "dump")
+    wire((18.35, 6.6), (18.35, 6.1)); dot(18.35, 6.1); arrow((18.35, 6.1), (18.35, 5.6)); text(18.2, 6.1, "temperature, 0.1 °C units", va="center", ha="right")
+    wire((18.35, 6.1), (20.45, 6.1), (20.45, 3.65), (19.6, 3.65)); arrow((19.6, 3.65), (19.6, 3.38))
+    # feedback paths
+    wire((14.55, 4.6), (14.55, 3.4), (6.0, 3.4)); arrow((6.0, 3.4), (6.0, 4.3))
+    text(9.3, 3.5, "bs feedback: each bit chooses the next current", ha="center")
+    wire((14.55, 9.0), (14.55, 10.15), (2.25, 10.15)); arrow((2.25, 10.15), (2.25, 8.6))
+    text(8.4, 10.25, "chop (counter bit 12): swaps amplifier inputs and mirror devices so offsets average out over a conversion", ha="center")
+    # pins
+    arrow((20.1, 4.75), (21.3, 4.75)); text(21.4, 4.75, "uo[7:0]\n7-segment display", va="center", fontsize=9)
+    arrow((20.1, 2.2), (21.3, 2.2)); text(21.4, 2.2, "uio[4]\nserial out", va="center", fontsize=9)
+    arrow((21.3, 8.0), (20.1, 8.0)); text(21.4, 8.0, "ui[7:2] trim\nui[1] hold, ui[0] tenths", va="center", fontsize=9)
+    text(21.4, 9.55, "clk 10 MHz, rst_n", va="center", fontsize=9)
+    text(13.3, 1.95, "Test pins: uio[1] = bs and\nuio[2] = comp while uio[3] = 1", va="center", fontsize=8.5)
+    text(0.4, 0.75, "Charge balance: over a conversion the integrator neither gains nor loses charge, so the fraction of ones is  μ = I_PTAT / (I_PTAT + I_CTAT).", fontsize=10)
+    text(0.4, 0.3, "Decimator output: T = 657.8·μ − 298.6 °C.   Example: μ = 0.4919 (32,240 ones in 65,536 samples) reads 25.0 °C.", fontsize=10)
+    text(0.3, 10.8, "tt_um_commoncentroid_tempsense — how a temperature becomes a number", fontsize=13)
+    ax.set_xlim(0, 24); ax.set_ylim(0, 11.2); ax.axis("off")
+    fig.tight_layout(); fig.savefig(ROOT / "results" / "arch_full.png", dpi=130); plt.close(fig)
+
+
+def concept():
+    """Conceptual circuit of the whole chain: simplified transistor-level analog, logic symbols for digital
+    -> results/arch_concept.png. Simplified on purpose: no degeneration resistors, start-up, dummy buffer or drivers; the tail-bias current copy is
+    drawn as one PMOS from VG (in the circuit it is taken from the start-up sense branch)."""
+    global ax
+    fig, ax = plt.subplots(figsize=(23.6, 16.5))
+    YT, YG = 13.0, 1.0
+    wire((0.8, YT), (40.3, YT)); text(0.8, YT + 0.25, "VDD 1.8 V (through the 400 Ω + 51 pF supply filter)", fontsize=9, fontweight="bold")
+    wire((0.8, YG), (40.3, YG)); text(0.8, YG - 0.45, "GND", fontsize=9, fontweight="bold")
+
+    def src(x, name, gs=-1):
+        m = mos(x, 11.5, "p", gs, src="top"); wire(m["s"], (x, YT)); dot(x, YT)
+        text(x - gs * 0.25, 11.5, name, fontsize=8.5, va="center", ha="left" if gs < 0 else "right")
+        return m
+
+    def ota_up(cx, name, xl, xr, yn=8.0):
+        """Amplifier pointing up, between two branches: + input wired to (xl, yn), - input to (xr, yn)."""
+        ya, yb = 9.7, 8.6
+        ax.add_patch(Polygon([(cx - 0.8, yb), (cx + 0.8, yb), (cx, ya)], closed=True, fill=False, lw=1.6))
+        wire((cx - 0.4, yb), (cx - 0.4, yn), (xl, yn)); wire((cx + 0.4, yb), (cx + 0.4, yn), (xr, yn))
+        text(cx - 0.4, yb + 0.2, "+", ha="center", va="center", fontsize=10)
+        text(cx + 0.4, yb + 0.2, "−", ha="center", va="center", fontsize=10)
+        ax.add_patch(FancyBboxPatch((cx - 0.62, yb - 0.42), 1.24, 0.26, boxstyle="round,pad=0.02", fill=False, ec=CH, lw=1.3, ls="--"))
+        text(cx + 0.95, yb + 0.35, name, fontsize=8.5, va="center")
+        dot(xl, yn); dot(xr, yn)
+
+    # PTAT core: OTA1 sits between the two branches and drives the shared gate line VG
+    m1 = src(2.5, "M1", gs=1); m2 = src(6.5, "M2"); wire(m1["g"], m2["g"])
+    wire(m1["d"], (2.5, 6.6)); label(2.5, 8.0, "A", side=-1); pnp(2.5, 6.6, YG, mult="Q1  ×1")
+    wire(m2["d"], (6.5, 8.0)); label(6.5, 8.0, "B"); res(6.5, 8.0, 6.6); text(6.8, 7.3, "R1", fontsize=9, va="center")
+    pnp(6.5, 6.6, YG, mult="Q2  ×8")
+    ota_up(4.5, "OTA1", 2.5, 6.5); wire((4.5, 9.7), (4.5, 11.5)); dot(4.5, 11.5); dot(4.5, 10.1)
+    m3 = src(10.5, "M3"); mop = src(20.6, "Mop")
+    wire((4.5, 10.1), (19.6, 10.1), (19.6, 11.5)); wire((9.5, 10.1), (9.5, 11.5)); dot(9.5, 10.1)
+    label(7.6, 10.35, "VG", side=0.2)
+    text(1.2, 14.6, "1. PTAT current", fontsize=11, fontweight="bold", color=PT)
+    text(1.2, 14.05, "OTA1 makes V(A) = V(B), so I·R1 = ΔVBE = (kT/q)·ln 8.  Rises with T.", fontsize=8.5, color=PT)
+    # CTAT branch: OTA2 between Q3 and R2 drives its own gate line VG2
+    wire(m3["d"], (10.5, 6.6)); label(10.5, 8.0, "E", side=-1); pnp(10.5, 6.6, YG, mult="Q3")
+    m4 = src(14.5, "M4"); wire(m4["d"], (14.5, 8.0)); label(14.5, 8.0, "F")
+    res(14.5, 8.0, 5.6); wire((14.5, 5.6), (14.5, YG)); dot(14.5, YG); text(14.8, 6.8, "R2", fontsize=9, va="center")
+    ota_up(12.5, "OTA2", 10.5, 14.5); wire((12.5, 9.7), (12.5, 11.5), m4["g"]); dot(12.5, 10.7)
+    moc = src(17.3, "Moc"); wire((12.5, 10.7), (16.3, 10.7), moc["g"]); label(15.0, 10.95, "VG2", side=0.2)
+    wire(moc["d"], (17.3, 3.9), c=CT)
+    mnd = mos(17.3, 3.0, "n", 1); wire(mnd["s"], (17.3, YG)); dot(17.3, YG)
+    wire(mnd["g"], (18.3, 4.4), (17.3, 4.4)); dot(17.3, 4.4); dot(18.3, 3.0)
+    text(17.05, 3.0, "Mnd", fontsize=8.5, va="center", ha="right")
+    text(9.6, 14.6, "2. CTAT current", fontsize=11, fontweight="bold", color=CT)
+    text(9.6, 14.05, "OTA2 makes V(F) = VBE(Q3), so I_CTAT = VBE / R2.  Falls with T.", fontsize=8.5, color=CT)
+    # steering
+    wire(mop["d"], (20.6, 8.4), (21.3, 8.4), c=PT); dot(20.6, 9.8)
+    wire((20.6, 9.8), (21.3, 9.8), c=PT); sw(21.3, 9.8, "", "bs = 1"); label(22.5, 9.8, "D")
+    sw(21.3, 8.4, "", "bs = 0"); wire((22.5, 8.4), (23.6, 8.4), (23.6, 7.2))
+    text(19.2, 8.4, "I_PTAT", fontsize=9, color=PT, fontweight="bold")
+    m = mos(20.6, 3.0, "n", -1); wire(m["s"], (20.6, YG)); dot(20.6, YG); wire((18.3, 3.0), m["g"])
+    text(20.85, 3.0, "Mn", fontsize=8.5, va="center")
+    wire(m["d"], (20.6, 6.0), (21.3, 6.0), c=CT); dot(20.6, 4.6); wire((20.6, 4.6), (21.3, 4.6), c=CT)
+    sw(21.3, 6.0, "", "bs = 1"); wire((22.5, 6.0), (23.6, 6.0), (23.6, 7.2))
+    sw(21.3, 4.6, "", "bs = 0"); label(22.5, 4.6, "D")
+    text(19.2, 5.3, "I_CTAT", fontsize=9, color=CT, fontweight="bold")
+    text(21.0, 14.6, "3. Sigma-delta modulator", fontsize=11, fontweight="bold")
+    text(21.0, 14.05, "bs = 0: I_PTAT charges the integrator.  bs = 1: I_CTAT discharges it.  D is a dummy node held at VCM.", fontsize=8.5)
+    # integrator
+    dot(23.6, 7.2); wire((23.6, 7.2), (25.5, 7.2)); label(24.0, 7.5, "S", side=0.2)
+    s_ = 0.9; cx, cy = 26.4, 6.8
+    ax.add_patch(Polygon([(cx - s_, cy + s_), (cx - s_, cy - s_), (cx + s_, cy)], closed=True, fill=False, lw=1.6))
+    text(cx - s_ + 0.1, 7.2, "−", va="center", fontsize=11); text(cx - s_ + 0.1, 6.4, "+", va="center", fontsize=11)
+    wire((25.0, 6.4), (cx - s_, 6.4)); label(25.0, 6.4, "VCM", side=-1)
+    dot(24.8, 7.2); wire((24.8, 7.2), (24.8, 8.9), (26.2, 8.9)); wire((26.2, 8.6), (26.2, 9.2), lw=2.2); wire((26.4, 8.6), (26.4, 9.2), lw=2.2)
+    wire((26.4, 8.9), (27.9, 8.9), (27.9, cy)); text(25.9, 9.4, "Cint 8 pF", ha="center", fontsize=8.5)
+    wire((cx + s_, cy), (29.3, cy), (29.3, 6.4), (30.0, 6.4)); dot(27.9, cy); label(28.2, cy + 0.3, "vint", side=0.2)
+    text(cx - 0.25, cy, "∫", ha="center", va="center", fontsize=13)
+    # comparator: PMOS-input amplifier (first stage), common-source second stage, two inverters
+    cx2 = 30.9
+    ax.add_patch(Polygon([(cx2 - s_, cy + s_), (cx2 - s_, cy - s_), (cx2 + s_, cy)], closed=True, fill=False, lw=1.6))
+    text(cx2 - s_ + 0.1, 6.4, "+", va="center", fontsize=11); text(cx2 - s_ + 0.1, 7.2, "−", va="center", fontsize=11)
+    wire((29.7, 7.2), (30.0, 7.2)); label(29.7, 7.2, "VCM", side=-1)
+    text(cx2 - 0.3, cy - s_ - 0.25, "comparator\n1st stage", ha="center", va="top", fontsize=8.5, linespacing=1.2)
+    text(24.2, 4.3, "VCM = VBE of a fourth PNP", fontsize=8.5)
+    mc5 = mos(33.6, cy, "n", -1); wire((cx2 + s_, cy), mc5["g"]); wire(mc5["s"], (33.6, YG)); dot(33.6, YG)
+    text(33.85, cy, "Mc5", fontsize=8.5, va="center"); text(33.85, cy - 0.9, "2nd stage", fontsize=8.5, va="center")
+    mc6 = src(33.6, "Mc6"); wire(mc6["d"], mc5["d"]); dot(33.6, 9.0)
+
+    def inv(x):
+        ax.add_patch(Polygon([(x, 9.35), (x, 8.65), (x + 0.55, 9.0)], closed=True, fill=False, lw=1.4))
+        ax.add_patch(Circle((x + 0.63, 9.0), 0.08, fill=False, lw=1.2))
+        return x + 0.71
+    x1 = inv(34.3); wire((33.6, 9.0), (34.3, 9.0)); x2 = inv(x1 + 0.3); wire((x1, 9.0), (x1 + 0.3, 9.0))
+    wire((x2, 9.0), (36.3, 9.0), (36.3, -0.6), (0.5, -0.6), (0.5, -7.2)); label(35.2, 9.55, "comp", side=0.2)
+    # amplifier tails, all biased from VBT (no source resistors)
+    ti = src(26.7, "tail"); wire(ti["d"], (26.7, cy + 0.3))
+    tc = src(31.2, "tail"); wire(tc["d"], (31.2, cy + 0.3))
+    # tail bias: an I_PTAT copy (Mb, gate on VG) is mirrored by Mz/Mnt into the PMOS diode Mpt -> VBT
+    mb = src(37.6, "Mb"); label(mb["g"][0], mb["g"][1], "VG", side=-1)
+    mz = mos(37.6, 3.0, "n", 1); wire(mb["d"], mz["d"]); wire(mz["s"], (37.6, YG)); dot(37.6, YG)
+    wire(mz["g"], (38.6, 4.4), (37.6, 4.4)); dot(37.6, 4.4); dot(38.6, 3.0)
+    text(37.35, 3.0, "Mz", fontsize=8.5, va="center", ha="right")
+    mnt = mos(39.8, 3.0, "n", -1); wire((38.6, 3.0), mnt["g"]); wire(mnt["s"], (39.8, YG)); dot(39.8, YG)
+    text(40.05, 3.0, "Mnt", fontsize=8.5, va="center")
+    mpt = src(39.8, "Mpt"); wire(mpt["d"], mnt["d"]); wire(mpt["g"], (38.8, 10.4), (39.8, 10.4)); dot(39.8, 10.4)
+    wire((38.8, 10.4), (25.7, 10.4), ti["g"]); dot(38.8, 10.4)
+    for m in (tc, mc6):
+        wire(m["g"], (m["g"][0], 10.4)); dot(m["g"][0], 10.4)
+    label(35.3, 10.65, "VBT", side=0.2)
+    text(22.6, 10.4, "VBT also feeds the tails of\nOTA1, OTA2 and the D buffer", fontsize=8, va="center", ha="left", linespacing=1.3)
+    text(36.6, 14.6, "Tail bias", fontsize=11, fontweight="bold")
+    text(36.6, 14.05, "I_PTAT copy into diode Mpt.", fontsize=8.5)
+    text(36.6, 13.6, "Tails need only Vdsat below VDD.", fontsize=8.5)
+    ax.add_patch(FancyBboxPatch((0.2, 0.0), 40.4, 15.2, boxstyle="round,pad=0.05", fill=False, ec="#2da44e", lw=1.2, ls="--"))
+    text(40.3, 0.35, "analog block", color="#2da44e", fontsize=10, fontweight="bold", ha="right")
+
+    # ---------------- digital (logic symbols) ----------------
+    OY = -14.0
+
+    def W(*p, **k):
+        wire(*[(x, y + OY) for x, y in p], **k)
+
+    def blk(x, y, w, h, name, sub="", clk=True):
+        ax.add_patch(FancyBboxPatch((x, y + OY), w, h, boxstyle="square,pad=0", fc="#eef3ff", ec="k", lw=1.4))
+        text(x + w / 2, y + OY + h - 0.3, name, ha="center", va="top", fontsize=9, fontweight="bold")
+        if sub:
+            text(x + w / 2, y + OY + h - 0.85, sub, ha="center", va="top", fontsize=8, linespacing=1.3)
+        if clk:
+            W((x, y + 0.2), (x + 0.3, y + 0.4), (x, y + 0.6), lw=1.2)
+
+    def dff(x, name, en=False):
+        blk(x, 5.5, 1.5, 2.2, name)
+        text(x + 0.12, 6.8 + OY, "D", va="center", fontsize=8.5); text(x + 1.38, 6.8 + OY, "Q", va="center", ha="right", fontsize=8.5)
+        if en:
+            text(x + 0.75, 5.75 + OY, "EN", ha="center", fontsize=8)
+
+    def T(x, y, s_, **k):
+        text(x, y + OY, s_, **k)
+
+    def A(p, q):
+        arrow((p[0], p[1] + OY), (q[0], q[1] + OY))
+
+    W((0.5, 6.8), (1.4, 6.8))
+    dff(1.4, "FF"); W((2.9, 6.8), (3.8, 6.8)); dff(3.8, "FF"); W((5.3, 6.8), (6.2, 6.8)); dff(6.2, "FF", en=True)
+    T(2.15, 7.95, "synchroniser", ha="center", fontsize=8.5); T(4.55, 7.95, "(2 flip-flops)", ha="center", fontsize=8.5)
+    T(7.1, 7.95, "bit latch", ha="left", fontsize=8.5)
+    W((0.9, 4.6), (6.2, 4.6)); T(0.4, 4.25, "clk 10 MHz (to every clocked block)", fontsize=8.5)
+    for x in (1.4, 3.8, 6.2):
+        W((x - 0.4, 4.6), (x - 0.4, 5.9), (x, 5.9)); ax.plot(x - 0.4, 4.6 + OY, "o", color="k", ms=3.5)
+    # prescaler and sample counter
+    blk(3.2, 10.0, 2.6, 1.7, "÷8 counter", "3 bits")
+    W((5.8, 10.85), (9.2, 10.85)); T(6.0, 11.0, "ce: 1 clock in 8 (1.25 MHz)", fontsize=8.5)
+    ax.plot(6.95, 10.85 + OY, "o", color="k", ms=4.5); W((6.95, 10.85), (6.95, 7.7))
+    blk(9.2, 10.0, 3.2, 1.7, "16-bit counter", "counts samples\n0 … 65,535")
+    W((10.2, 11.7), (10.2, 12.6)); label(10.2, 12.6 + OY, "chop = bit 12  →  swaps OTA inputs and mirror devices (orange dashed)", c=CH)
+    W((12.4, 10.85), (18.3, 10.85), (18.3, 7.7)); T(12.6, 11.0, "dump: count = 65,535", fontsize=8.5)
+    ax.plot(14.9, 10.85 + OY, "o", color="k", ms=4.5); W((14.9, 10.85), (14.9, 7.7)); T(15.05, 8.6, "load preset\nat count 0", fontsize=8, va="center")
+    # bs net
+    W((7.7, 6.8), (8.9, 6.8)); ax.plot(8.3, 6.8 + OY, "o", color="k", ms=4.5); W((8.3, 6.8), (8.3, 8.9))
+    label(8.3, 8.9 + OY, "bs  →  steering switches", c=NET)
+    # mux, adder, accumulator
+    W((8.9, 6.8), (8.9, 5.3), (10.5, 5.3), (10.5, 6.15)); ax.plot(8.9, 6.8 + OY, "o", color="k", ms=4.5)
+    ax.add_patch(Polygon([(10.2, 5.9 + OY), (10.2, 7.7 + OY), (10.8, 7.4 + OY), (10.8, 6.2 + OY)], closed=True, fc="#eef3ff", ec="k", lw=1.4))
+    T(10.1, 7.3, "6578", ha="right", va="center", fontsize=8.5); T(10.1, 6.3, "0", ha="right", va="center", fontsize=8.5)
+    T(10.5, 7.3, "1", ha="center", va="center", fontsize=7.5); T(10.5, 6.3, "0", ha="center", va="center", fontsize=7.5)
+    T(10.5, 8.0, "mux", ha="center", fontsize=8.5)
+    W((10.8, 6.8), (11.75, 6.8))
+    ax.add_patch(Circle((12.2, 6.8 + OY), 0.45, fc="#eef3ff", ec="k", lw=1.4)); T(12.2, 6.8, "+", ha="center", va="center", fontsize=13)
+    W((12.65, 6.8), (13.8, 6.8))
+    blk(13.8, 5.5, 2.2, 2.2, "accumulator", "30-bit\nregister")
+    W((16.0, 6.8), (17.2, 6.8)); ax.plot(16.5, 6.8 + OY, "o", color="k", ms=4.5)
+    W((16.5, 6.8), (16.5, 4.7), (12.2, 4.7)); A((12.2, 4.7), (12.2, 6.35))
+    T(13.9, 4.15, "preset = (−2986 + 5·trim) · 2¹⁶", fontsize=8.5)
+    blk(17.2, 5.5, 2.2, 2.2, "result reg", "÷ 2⁸ then\nlatch")
+    W((19.4, 6.8), (20.3, 6.8)); ax.plot(20.3, 6.8 + OY, "o", color="k", ms=4.5); T(19.5, 7.0, "T", fontsize=9, fontweight="bold")
+    # outputs
+    W((20.3, 6.8), (20.3, 8.6), (21.2, 8.6)); W((20.3, 6.8), (20.3, 5.0), (21.2, 5.0))
+    blk(21.2, 7.6, 3.4, 2.0, "binary → BCD", "shift register,\ndouble dabble")
+    W((24.6, 8.6), (25.5, 8.6)); blk(25.5, 7.6, 3.6, 2.0, "digit sequencer", "counter + 7-segment\ndecoder")
+    A((29.1, 8.6), (30.4, 8.6)); T(30.5, 8.6, "uo[7:0]\n7-segment", va="center", fontsize=9)
+    blk(21.2, 4.0, 3.4, 2.0, "serial mux", "bit picked by the\n16-bit counter", clk=False)
+    A((24.6, 5.0), (30.4, 5.0)); T(30.5, 5.0, "uio[4]\nserial out", va="center", fontsize=9)
+    T(21.2, 10.9, "ui[7:2] trim,  ui[1] hold,  ui[0] show tenths", fontsize=8.5)
+    ax.add_patch(FancyBboxPatch((0.2, 2.9 + OY), 33.2, 10.3, boxstyle="round,pad=0.05", fill=False, ec="#1f6feb", lw=1.2, ls="--"))
+    text(33.2, 3.25 + OY, "digital block", color="#1f6feb", fontsize=10, fontweight="bold", ha="right")
+    text(0.6, 12.6 + OY, "4. Digital: close the loop, count, convert", fontsize=11, fontweight="bold")
+    text(0.6, 3.4 + OY, "Fraction of ones in bs:  μ = I_PTAT / (I_PTAT + I_CTAT).    T = 657.8·μ − 298.6 °C.    "
+         "Example: 32,240 ones in 65,536 samples → 25.0 °C.", fontsize=9.5)
+    text(0.2, 15.9, "tt_um_commoncentroid_tempsense — conceptual circuit (simplified)", fontsize=13)
+    ax.set_xlim(-0.2, 41.0); ax.set_ylim(-11.6, 16.5); ax.set_aspect("equal"); ax.axis("off")
+    fig.tight_layout(); fig.savefig(ROOT / "results" / "arch_concept.png", dpi=110); plt.close(fig)
+
+
 if __name__ == "__main__":
+    concept()
+    full()
     system()
     frontend()
     modulator()

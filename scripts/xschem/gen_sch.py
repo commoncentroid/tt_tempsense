@@ -101,33 +101,34 @@ def ota_sw():
 
 
 # ---------------------------------------------------------------- plain 5-T OTA (modulator)
-def ota5():
+def ota5(name="ota5", pw=40, lw=32, nt=16, title="5-transistor OTA (integrator and dummy-node buffer)"):
     ports = [("inp", "in"), ("inn", "in"), ("out", "out"), ("vdd", IO), ("vss", IO), ("vbp", "in")]
-    s = Sch("ota5", ports)
-    s.wire(s.port("vdd", -400, -460, flip=1), (100, -460))
-    for k, x in enumerate((-80, 80)):
-        r = s.res(f"RsT{k}", x, -390, "0p69", 12.5); s.label("vss", *r["B"])
-        t = s.fet(PL, f"T{k}", x, -310, 32, 4)
-        s.wire((x, -460), r["P"]); s.wire(r["M"], t["S"]); s.wire(t["B"], (x + 20, -310), (x + 20, -460))
-        s.wire(t["G"], (x - 40, -220)); s.wire(t["D"], (x, -160))
-    s.wire(s.port("vbp", -400, -220), (40, -220))
+    s = Sch(name, ports)
+    s.wire(s.port("vdd", -400, -460, flip=1), (0, -460))
+    t = s.fet(PL, "T", 0, -310, 8, 2, mult=nt)          # tail: nt units from the vbt rail, no source resistor
+    s.wire(t["S"], (0, -460)); bulk_to_source(s, t); s.wire(t["D"], (0, -160))
+    s.wire(s.port("vbp", -400, -310), t["G"])
     s.wire((-200, -160), (200, -160)); s.netname("tail", 130, -160)
-    mp1 = s.fet(PL, "Mp1", -200, -110, 40, 1); mp2 = s.fet(PL, "Mp2", 200, -110, 40, 1, gate="r")
-    md = s.fet(PL, "Mdum", 0, -110, 20, 1, mult=2)
+    mp1 = s.fet(PL, "Mp1", -200, -110, pw, 1); mp2 = s.fet(PL, "Mp2", 200, -110, pw, 1, gate="r")
+    md = s.fet(PL, "Mdum", 0, -110, pw / 2, 1, mult=2)
     for m in (mp1, mp2, md): s.wire((m["S"][0], -160), m["S"]); bulk_to_source(s, m)
     s.wire(md["G"], (-40, -160)); s.wire(md["D"], (40, -80), (40, -160))
     s.wire(s.port("inp", -400, -110), mp1["G"]); s.wire(s.port("inn", 400, -110, flip=1), mp2["G"])
-    mn1 = s.fet(NL, "Mn1", -200, 150, 8, 2, gate="r"); mn2 = s.fet(NL, "Mn2", 200, 150, 8, 2)
+    mn1 = s.fet(NL, "Mn1", -200, 150, lw, 2, gate="r"); mn2 = s.fet(NL, "Mn2", 200, 150, lw, 2)
     s.wire(mp1["D"], (-200, 60), mn1["D"]); s.wire((-200, 60), (-100, 60), (-100, 150))
     s.wire(mn1["G"], (-100, 150), mn2["G"])
     s.wire(mp2["D"], (200, 20), mn2["D"]); s.wire((200, 20), s.port("out", 400, 20))
     for m in (mn1, mn2): s.wire(m["S"], (m["S"][0], 240)); bulk_to_source(s, m)
     s.wire(s.port("vss", -400, 240, flip=1), (200, 240))
-    s.text("5-transistor OTA (integrator and dummy-node buffer)", -400, -560, 0.5)
+    s.text(title, -400, -560, 0.5)
     s.text("well dummies", -60, -50, 0.2, 8)
     pins = {"inn": (-100, -40, "l"), "inp": (-100, 40, "l"), "out": (140, 0, "r"), "vbp": (-40, -100, "t"), "vdd": (0, -100, "t"), "vss": (0, 100, "b")}
-    tri(ports, pins, "ota5", plus_top=False)
+    tri(ports, pins, name, plus_top=False)
     return s
+
+
+def ota5c():
+    return ota5("ota5c", pw=20, lw=16, nt=4, title="5-transistor OTA, half size (comparator first stage)")
 
 
 # ---------------------------------------------------------------- helpers for mirror legs
@@ -157,11 +158,11 @@ def pnp(s, name, x, ys, m=1):
 
 # ---------------------------------------------------------------- front end
 def tsense_fe():
-    ports = [("vdd", IO), ("vss", IO), ("iptat_o", "out"), ("ictat_o", "out"), ("vg", "out"), ("chop", "in"), ("chopb", "in")]
+    ports = [("vdd", IO), ("vss", IO), ("iptat_o", "out"), ("ictat_o", "out"), ("vg", "out"), ("vbt", "out"), ("chop", "in"), ("chopb", "in")]
     s = Sch("tsense_fe", ports)
-    yv, ys, yg, yg2, ycb, yc = -800, 720, -540, -580, 800, 840
+    yv, ys, yg, yg2, ybt, ycb, yc = -800, 720, -540, -580, -600, 800, 840
     yf = yv + 150
-    s.wire(s.port("vdd", -1740, yv, flip=1), (1440, yv)); s.wire(s.port("vss", -1740, ys, flip=1), (920, ys))
+    s.wire(s.port("vdd", -1940, yv, flip=1), (1440, yv)); s.wire(s.port("vss", -1940, ys, flip=1), (920, ys))
     leg = lambda n, x, g="l": pleg(s, f"Rs{n}", n, x, 100, 4, 4, g, yv)
     stub = lambda m, y: s.wire(m["G"], (m["G"][0], y))
     # --- start-up
@@ -173,6 +174,15 @@ def tsense_fe():
     s.wire(mx["D"], (-1600, -100), mx2["D"]); s.wire((-1600, -100), msu["G"]); s.netname("x", -1520, -100)
     for m in (mnd, mx2, msu): s.wire(m["S"], (m["S"][0], ys)); bulk_to_source(s, m)
     s.wire(msu["D"], (-1240, yg))
+    # --- tail bias: an I_PTAT copy into a PMOS diode without source resistor (vbt)
+    mnt = s.fet(N, "Mnt", -1780, 620, 1, 2, gate="r"); s.wire(mnt["S"], (-1780, ys)); bulk_to_source(s, mnt)
+    s.wire(mnt["G"], (mnt["G"][0], 540), (-1510, 540))
+    mpt = s.fet(PL, "Mpt", -1780, yf, 8, 2); s.wire(mpt["S"], (-1780, yv)); bulk_to_source(s, mpt)
+    s.wire(mpt["G"], (mpt["G"][0], ybt)); s.wire(mpt["D"], (-1780, ybt), mnt["D"])
+
+    def tail(n, x, L):
+        m = s.fet(PL, n, x, yf, 8, L); s.wire(m["S"], (x, yv)); bulk_to_source(s, m); s.wire(m["G"], (m["G"][0], ybt))
+        return m
     # --- PTAT core
     m1 = leg("M1", -1180); m2 = leg("M2", -1000); stub(m1, yg); stub(m2, yg)
     xd = s.sub("chopper", "xdem", -880, -400)
@@ -184,7 +194,7 @@ def tsense_fe():
     r1 = s.res("R10", -600, 400, "2p85", 98)
     s.wire(xd["out1"], (-600, xd["out1"][1]), (-600, -100), r1["P"]); s.wire(r1["M"], q2["emitter"]); s.netname("b", -600, 100, rot=3); s.netname("c", -600, 500, rot=3)
     s.wire(r1["B"], (-680, 400), (-680, ys))
-    xa = s.sub("ota_sw", "xa1", -380, -140); mt1 = leg("Mt1", -380); stub(mt1, yg); s.wire(mt1["D"], xa["tail"])
+    xa = s.sub("ota_sw", "xa1", -380, -140); mt1 = tail("Mt1", -380, 2); s.wire(mt1["D"], xa["tail"])
     s.wire((-780, -180), xa["inp"]); s.wire((-600, -100), xa["inn"])
     md1 = leg("Md1", -140); stub(md1, yg)
     mdr = nleg(s, "Mdrv1", "Rd1", -140, -140, 1, 16, 2, "l", ys, yr=100)
@@ -202,10 +212,10 @@ def tsense_fe():
         if prev: s.wire(prev["M"], r["P"]); s.wire(prev["B"], r["B"])
         prev = r
     s.wire(prev["M"], (360, ys)); s.wire(prev["B"], (prev["B"][0], ys))
-    xb = s.sub("ota_sw", "xa2", 620, -320); mt2 = pleg(s, "RsMt2", "Mt2", 620, 100, 4, 8, "l", yv); stub(mt2, yg); s.wire(mt2["D"], xb["tail"])
+    xb = s.sub("ota_sw", "xa2", 620, -320); mt2 = tail("Mt2", 620, 3); s.wire(mt2["D"], xb["tail"])
     s.wire((20, -360), xb["inp"]); s.wire((360, -280), xb["inn"])
     md2 = leg("Md2", 860); stub(md2, yg2)
-    mdr2 = nleg(s, "Mdrv2", "Rd2", 860, -320, 52, 16, 2, "l", ys, yr=100)
+    mdr2 = nleg(s, "Mdrv2", "Rd2", 860, -320, 52, 32, 1, "l", ys, yr=100)
     s.wire(md2["D"], (860, yg2), mdr2["D"])
     s.wire(xb["out"], (790, -320), mdr2["G"]); s.netname("vn2", 775, -320)
     c2 = s.cap("Cc2", 790, 300, 25, 25, MF=4); s.wire((790, -320), c2["c0"]); s.wire(c2["c1"], (790, ys))
@@ -216,22 +226,23 @@ def tsense_fe():
     moc = leg("Moc", 1100); stub(moc, yg2); mop = leg("Mop", 1440, "r"); stub(mop, yg)
     s.wire(moc["D"], (1100, -400), s.port("ictat_o", 1660, -400)); s.wire(mop["D"], (1440, -480), s.port("iptat_o", 1660, -480))
     s.wire((-1460, yg), s.port("vg", 1660, yg)); s.netname("vg", -300, yg)
+    s.wire((mpt["G"][0], ybt), s.port("vbt", 1660, ybt)); s.netname("vbt", -1300, ybt)
     s.wire((400, yg2), (1060, yg2)); s.netname("vg2", 720, yg2)
-    s.wire(s.port("chopb", -1740, ycb), (xb["chopb"][0], ycb)); s.wire(s.port("chop", -1740, yc), (xb["chop"][0], yc))
-    s.text("Temperature-sensor front end:  I_PTAT = dVBE / R1,   I_CTAT = VBE / R2", -1740, -960, 0.6)
-    for t, x in (("start-up", -1640), ("PTAT core  (Q2 = 8 x Q1, DEM by chop)", -1220), ("loop amplifier 1", -480), ("VBE to current  (R2 = 12 x R1)", -20), ("loop amplifier 2", 520), ("output mirrors", 1060)):
+    s.wire(s.port("chopb", -1940, ycb), (xb["chopb"][0], ycb)); s.wire(s.port("chop", -1940, yc), (xb["chop"][0], yc))
+    s.text("Temperature-sensor front end:  I_PTAT = dVBE / R1,   I_CTAT = VBE / R2", -1940, -960, 0.6)
+    for t, x in (("tail bias", -1900), ("start-up", -1640), ("PTAT core  (Q2 = 8 x Q1, DEM by chop)", -1220), ("loop amplifier 1", -480), ("VBE to current  (R2 = 12 x R1)", -20), ("loop amplifier 2", 520), ("output mirrors", 1060)):
         s.text(t, x, -880, 0.35, 8)
     pins = {"vdd": (0, -140, "t"), "chopb": (-60, 140, "b"), "chop": (-20, 140, "b"), "vss": (60, 140, "b"),
-            "vg": (140, -60, "r"), "iptat_o": (140, 0, "r"), "ictat_o": (140, 60, "r")}
+            "vbt": (140, -100, "r"), "vg": (140, -60, "r"), "iptat_o": (140, 0, "r"), "ictat_o": (140, 60, "r")}
     box(ports, pins, "tsense_fe", 120, 120, [("Bandgap", -50, -40, 0.3), ("front end", -55, -10, 0.3), ("@symname", -55, 30, 0.2)])
     return s
 
 
 # ---------------------------------------------------------------- modulator
 def tsense_sdm():
-    ports = [("vdd", IO), ("vss", IO), ("ip_in", IO), ("ic_in", IO), ("vg", "in"), ("bs", "in"), ("chop", "in"), ("chopb", "in"), ("comp", "out")]
+    ports = [("vdd", IO), ("vss", IO), ("ip_in", IO), ("ic_in", IO), ("vg", "in"), ("vbt", "in"), ("bs", "in"), ("chop", "in"), ("chopb", "in"), ("comp", "out")]
     s = Sch("tsense_sdm", ports)
-    yv, ys, yg = -700, 760, -440
+    yv, ys, yg, ybt = -700, 760, -440, -500
     yf = yv + 150
     ycb, yc, ybb, yb = 840, 880, 920, 960
     s.wire(s.port("vdd", -1640, yv, flip=1), (1840, yv)); s.wire(s.port("vss", -1640, ys, flip=1), (1840, ys))
@@ -278,33 +289,27 @@ def tsense_sdm():
     ci = s.cap("Cint", 500, -300, 21, 21, MF=9, horiz=True)
     s.wire((260, xi["inn"][1]), (260, -300), ci["c0"]); s.wire(xi["out"], (620, -80)); s.wire((620, -80), (620, -300), ci["c1"]); s.netname("vint", 700, -80)
     for x in (xb, xi):
-        s.wire(x["vbp"], (x["vbp"][0], yg)); s.wire(x["vdd"], (x["vdd"][0], yv)); s.wire(x["vss"], (x["vss"][0], ys))
-    # --- comparator
-    mc2 = s.fet(NL, "Mc2", 900, -80, 8, 1); mc1 = s.fet(NL, "Mc1", 1140, -80, 8, 1, gate="r")
-    s.label("vss", *mc2["B"], flip=1); s.label("vss", *mc1["B"])
-    s.wire((620, -80), mc2["G"])
-    tc = nleg(s, "Tc0", "RsTc0", 1020, 140, 12.5, 32, 4, "r", ys, yr=280)
-    s.wire(mc2["S"], (900, 0), (1020, 0), (1140, 0), mc1["S"]); s.wire((1020, 0), tc["D"]); s.netname("tc", 1080, 0)
-    mc4 = s.fet(PL, "Mc4", 900, -350, 4, 1, gate="r"); mc3 = s.fet(PL, "Mc3", 1140, -350, 4, 1)
-    for m in (mc3, mc4): s.wire(m["S"], (m["S"][0], yv)); bulk_to_source(s, m)
-    s.wire(mc4["G"], (1020, -350), mc3["G"]); s.wire((1020, -350), (1020, -260), (1140, -260))
-    s.wire(mc3["D"], (1140, -260), mc1["D"]); s.netname("o1", 1140, -180, rot=3)
-    s.wire(mc4["D"], (900, -200), mc2["D"])
-    s.wire((140, 60), (1240, 60), (1240, -80), mc1["G"])
-    # --- comparator bias
-    mbp = pleg(s, "RsMbp0", "Mbp0", 1400, 100, 4, 4, "l", yv); s.wire(mbp["G"], (mbp["G"][0], yg))
-    mbn = nleg(s, "Mbn", "Rsbn", 1400, 480, 100, 4, 4, "l", ys)
-    s.wire(mbp["D"], (1400, 400), mbn["D"]); s.wire(mbn["G"], (1360, 400), (1400, 400)); s.wire(tc["G"], (1300, 140), (1300, 400), (1360, 400)); s.netname("vbn", 1200, 140)
-    s.wire(s.port("vg", -1250, yg), (mbp["G"][0], yg))
+        s.wire(x["vbp"], (x["vbp"][0], ybt)); s.wire(x["vdd"], (x["vdd"][0], yv)); s.wire(x["vss"], (x["vss"][0], ys))
+    # --- comparator: half-size OTA, then a common-source stage with a current-source load
+    xc = s.sub("ota5c", "xcmp", 1020, -80)
+    s.wire((620, -80), (800, -80), (800, xc["inp"][1]), xc["inp"])
+    s.wire((140, 60), (860, 60), (860, xc["inn"][1]), xc["inn"])
+    s.wire(xc["vbp"], (xc["vbp"][0], ybt)); s.wire(xc["vdd"], (xc["vdd"][0], yv)); s.wire(xc["vss"], (xc["vss"][0], ys))
+    mc5 = s.fet(NL, "Mc5", 1340, -80, 16, 2); s.wire(mc5["S"], (1340, ys)); bulk_to_source(s, mc5)
+    s.wire(xc["out"], mc5["G"]); s.netname("o1", 1230, -80)
+    mc6 = s.fet(PL, "Mc6", 1340, -350, 8, 2, mult=2); s.wire(mc6["S"], (1340, yv)); bulk_to_source(s, mc6)
+    s.wire(mc6["G"], (mc6["G"][0], ybt)); s.wire(mc6["D"], (1340, -200), mc5["D"])
+    s.wire(s.port("vbt", -1250, ybt), (mc6["G"][0], ybt)); s.netname("vbt", -600, ybt)
+    s.wire(s.port("vg", -1250, yg), (mcm["G"][0], yg))
     # --- output inverters
     g1, o1 = inverter(1640, -200, "Mi1p", "Mi1n", 0.5); g2, o2 = inverter(1840, -200, "Mi2p", "Mi2n", 0.15)
-    s.wire((900, -200), g1); s.netname("o2", 1500, -200); s.wire(o1, g2); s.netname("o3", 1720, -200); s.wire(o2, s.port("comp", 2000, -200))
+    s.wire((1340, -200), g1); s.netname("o2", 1500, -200); s.wire(o1, g2); s.netname("o3", 1720, -200); s.wire(o2, s.port("comp", 2000, -200))
     s.text("First-order charge-balancing sigma-delta modulator", -1640, -860, 0.6)
     s.text("bs = 0: I_PTAT into the integrator (s), I_CTAT sink on the dummy node (d).   bs = 1: the reverse.", -1640, -800, 0.3)
     for t, x, y in (("bs inverter", -1480, -240), ("I_CTAT sink mirror (DEM by chop)", -1120, 110), ("current steering", -580, -180), ("dummy-node buffer", -280, 250),
-                    ("common-mode ref.", 170, 560), ("integrator", 330, 30), ("comparator", 950, 80), ("comparator bias", 1440, 300), ("output buffers", 1640, 20)):
+                    ("common-mode ref.", 170, 560), ("integrator", 330, 30), ("comparator", 950, 80), ("second stage", 1380, -80), ("output buffers", 1640, 20)):
         s.text(t, x, y, 0.3, 8)
-    pins = {"vdd": (0, -140, "t"), "vg": (-140, -60, "l"), "ip_in": (-140, 0, "l"), "ic_in": (-140, 60, "l"),
+    pins = {"vdd": (0, -140, "t"), "vbt": (-140, -100, "l"), "vg": (-140, -60, "l"), "ip_in": (-140, 0, "l"), "ic_in": (-140, 60, "l"),
             "chopb": (-80, 140, "b"), "chop": (-40, 140, "b"), "bs": (0, 140, "b"), "vss": (80, 140, "b"), "comp": (140, 0, "r")}
     box(ports, pins, "tsense_sdm", 120, 120, [("Sigma-delta", -40, -40, 0.3), ("modulator", -35, -10, 0.3), ("@symname", -40, 30, 0.2)])
     return s
@@ -317,11 +322,11 @@ def tsense_dummies():
     s.wire(s.port("vdd", -760, -200, flip=1), (-560, -200)); s.wire(s.port("vss", -760, 200, flip=1), (490, 200))
     p = s.fet(PL, "Mdp", -600, -100, 2, 4, mult=6)
     s.wire(p["S"], (-600, -200)); bulk_to_source(s, p); s.wire(p["G"], (-640, -200)); s.wire(p["D"], (-560, -70), (-560, -200))
-    for k, (x, W, L, m) in enumerate(((-400, 2, 4, 4), (-250, 4, 1, 4), (-100, 4, 2, 16))):
+    for k, (x, W, L, m) in enumerate(((-400, 2, 4, 4), (-100, 4, 2, 18))):
         n = s.fet(NL, f"Mdn{k}", x, 100, W, L, mult=m)
         s.wire(n["S"], (x, 200)); bulk_to_source(s, n); s.wire(n["G"], (x - 40, 200)); s.wire(n["D"], (x + 40, 70), (x + 40, 200))
     q = pnp(s, "Qd", 60, 200, m=14); s.wire(q["emitter"], (100, 70), (100, 200))
-    for k, (x, kind, L) in enumerate(((220, "0p69", 100), (340, "0p69", 12.5), (460, "2p85", 98))):
+    for k, (x, kind, L) in enumerate(((220, "0p69", 100), (460, "2p85", 98))):
         r = s.res(f"Rd{k}", x, 100, kind, L); r.attrs["mult"] = 2
         s.wire(r["P"], (x + 30, 70), (x + 30, 200)); s.wire(r["M"], (x, 200)); s.wire(r["B"], (x - 20, 200))
     s.text("Layout dummies tied to the supplies (array edges of the matched groups)", -760, -320, 0.5)
@@ -345,8 +350,8 @@ def tsense_analog():
     s.wire(p["D"], (-200, 0), n["D"]); s.wire(p["G"], (-240, 0), n["G"])
     fe = s.sub("tsense_fe", "xfe", 200, 0); sd = s.sub("tsense_sdm", "xsdm", 700, 0); du = s.sub("tsense_dummies", "xdum", 1240, 0)
     for x in (fe, sd, du): s.wire(x["vdd"], (x["vdd"][0], yv)); s.wire(x["vss"], (x["vss"][0], ys))
-    s.wire(fe["vg"], sd["vg"]); s.wire(fe["iptat_o"], sd["ip_in"]); s.wire(fe["ictat_o"], sd["ic_in"])
-    s.netname("vg", 450, -60); s.netname("iptat_o", 450, 0); s.netname("ictat_o", 450, 60)
+    s.wire(fe["vbt"], sd["vbt"]); s.wire(fe["vg"], sd["vg"]); s.wire(fe["iptat_o"], sd["ip_in"]); s.wire(fe["ictat_o"], sd["ic_in"])
+    s.netname("vbt", 450, -100); s.netname("vg", 450, -60); s.netname("iptat_o", 450, 0); s.netname("ictat_o", 450, 60)
     s.wire((-200, 0), (-140, 0), (-140, 380), (fe["chopb"][0], 380), (sd["chopb"][0], 380), sd["chopb"]); s.wire((fe["chopb"][0], 380), fe["chopb"]); s.netname("chopb", 0, 380)
     s.wire(s.port("chop", -940, 420), (-300, 420), (fe["chop"][0], 420), (sd["chop"][0], 420), sd["chop"]); s.wire((fe["chop"][0], 420), fe["chop"])
     s.wire((-300, 420), (-300, 0), (-240, 0))
@@ -362,7 +367,7 @@ def tsense_analog():
 if __name__ == "__main__":
     OUT.mkdir(exist_ok=True)
     bad = 0; boxes = []
-    for f in (chopper, ota_sw, ota5, tsense_dummies, tsense_fe, tsense_sdm, tsense_analog):
+    for f in (chopper, ota_sw, ota5, ota5c, tsense_dummies, tsense_fe, tsense_sdm, tsense_analog):
         s = f(); n = s.write(); bad += n; boxes.append(f"{s.name} " + " ".join(map(str, s.bbox)))
         labels = sum(1 for i in s.inst if i.sym == "devices/lab_pin.sym")
         print(f"{s.name:16s} devices {sum(1 for i in s.inst if 'sky130' in i.sym):3d}  blocks {sum(1 for i in s.inst if '/' not in i.sym):2d}  wires {len(s.wires):3d}  labels {labels:2d}  problems {n}")

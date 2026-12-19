@@ -13,7 +13,7 @@ T {dummy-node buffer} -280 250 0 0 0.3 0.3 {layer=8}
 T {common-mode ref.} 170 560 0 0 0.3 0.3 {layer=8}
 T {integrator} 330 30 0 0 0.3 0.3 {layer=8}
 T {comparator} 950 80 0 0 0.3 0.3 {layer=8}
-T {comparator bias} 1440 300 0 0 0.3 0.3 {layer=8}
+T {second stage} 1380 -80 0 0 0.3 0.3 {layer=8}
 T {output buffers} 1640 20 0 0 0.3 0.3 {layer=8}
 N -1640 -700 1840 -700 {}
 N -1640 760 1840 760 {}
@@ -101,56 +101,31 @@ N 260 -300 470 -300 {}
 N 560 -80 620 -80 {}
 N 620 -80 620 -300 {}
 N 620 -300 530 -300 {}
-N -200 40 -200 -440 {}
+N -200 40 -200 -500 {}
 N -160 40 -160 -700 {}
 N -160 240 -160 760 {}
-N 380 -180 380 -440 {}
+N 380 -180 380 -500 {}
 N 420 -180 420 -700 {}
 N 420 20 420 760 {}
-N 620 -80 860 -80 {}
-N 1020 170 1020 250 {}
-N 1020 310 1020 760 {}
-N 1040 280 1040 760 {}
-N 1020 140 960 140 {}
-N 960 140 960 760 {}
-N 900 -50 900 0 {}
-N 900 0 1020 0 {}
-N 1020 0 1140 0 {}
-N 1140 0 1140 -50 {}
-N 1020 0 1020 110 {}
-N 1140 -380 1140 -700 {}
-N 1140 -350 1140 -380 {}
-N 900 -380 900 -700 {}
-N 900 -350 900 -380 {}
-N 940 -350 1020 -350 {}
-N 1020 -350 1100 -350 {}
-N 1020 -350 1020 -260 {}
-N 1020 -260 1140 -260 {}
-N 1140 -320 1140 -260 {}
-N 1140 -260 1140 -110 {}
-N 900 -320 900 -200 {}
-N 900 -200 900 -110 {}
-N 140 60 1240 60 {}
-N 1240 60 1240 -80 {}
-N 1240 -80 1180 -80 {}
-N 1400 -700 1400 -660 {}
-N 1400 -600 1400 -580 {}
-N 1400 -550 1420 -550 {}
-N 1420 -550 1420 -700 {}
-N 1360 -550 1360 -440 {}
-N 1400 510 1400 560 {}
-N 1400 620 1400 760 {}
-N 1380 590 1380 760 {}
-N 1400 480 1460 480 {}
-N 1460 480 1460 760 {}
-N 1400 -520 1400 400 {}
-N 1400 400 1400 450 {}
-N 1360 480 1360 400 {}
-N 1360 400 1400 400 {}
-N 1060 140 1300 140 {}
-N 1300 140 1300 400 {}
-N 1300 400 1360 400 {}
-N -1250 -440 1360 -440 {}
+N 620 -80 800 -80 {}
+N 800 -80 800 -40 {}
+N 800 -40 920 -40 {}
+N 140 60 860 60 {}
+N 860 60 860 -120 {}
+N 860 -120 920 -120 {}
+N 980 -180 980 -500 {}
+N 1020 -180 1020 -700 {}
+N 1020 20 1020 760 {}
+N 1340 -50 1340 760 {}
+N 1340 -80 1340 -50 {}
+N 1160 -80 1300 -80 {}
+N 1340 -380 1340 -700 {}
+N 1340 -350 1340 -380 {}
+N 1300 -350 1300 -500 {}
+N 1340 -320 1340 -200 {}
+N 1340 -200 1340 -110 {}
+N -1250 -500 1300 -500 {}
+N -1250 -440 100 -440 {}
 N 1640 -330 1640 -700 {}
 N 1640 -70 1640 760 {}
 N 1640 -300 1640 -330 {}
@@ -167,7 +142,7 @@ N 1840 -270 1840 -200 {}
 N 1840 -200 1840 -130 {}
 N 1800 -300 1800 -200 {}
 N 1800 -200 1800 -100 {}
-N 900 -200 1600 -200 {}
+N 1340 -200 1600 -200 {}
 N 1640 -200 1800 -200 {}
 N 1840 -200 2000 -200 {}
 C {devices/iopin.sym} -1640 -700 0 1 {name=p_vdd lab=vdd}
@@ -175,6 +150,7 @@ C {devices/iopin.sym} -1640 760 0 1 {name=p_vss lab=vss}
 C {devices/iopin.sym} -1250 -120 0 0 {name=p_ip_in lab=ip_in}
 C {devices/iopin.sym} -1250 60 0 0 {name=p_ic_in lab=ic_in}
 C {devices/ipin.sym} -1250 -440 0 0 {name=p_vg lab=vg}
+C {devices/ipin.sym} -1250 -500 0 0 {name=p_vbt lab=vbt}
 C {devices/ipin.sym} -1640 960 0 0 {name=p_bs lab=bs}
 C {devices/ipin.sym} -1250 880 0 0 {name=p_chop lab=chop}
 C {devices/ipin.sym} -1250 840 0 0 {name=p_chopb lab=chopb}
@@ -203,25 +179,14 @@ C {ota5.sym} 420 -80 0 0 {name=xint}
 C {devices/lab_wire.sym} -100 -120 0 0 {name=l28 sig_type=std_logic lab=s}
 C {sky130_fd_pr/cap_mim_m3_1.sym} 500 -300 3 0 {name=Cint model=cap_mim_m3_1 W=21 L=21 MF=9 spiceprefix=X}
 C {devices/lab_wire.sym} 700 -80 0 0 {name=l30 sig_type=std_logic lab=vint}
-C {sky130_fd_pr/nfet_01v8_lvt.sym} 880 -80 0 0 {name=Mc2 L=1 W=8 nf=1 mult=1 model=nfet_01v8_lvt spiceprefix=X}
-C {sky130_fd_pr/nfet_01v8_lvt.sym} 1160 -80 0 1 {name=Mc1 L=1 W=8 nf=1 mult=1 model=nfet_01v8_lvt spiceprefix=X}
-C {devices/lab_pin.sym} 900 -80 0 1 {name=l33 sig_type=std_logic lab=vss}
-C {devices/lab_pin.sym} 1140 -80 0 0 {name=l34 sig_type=std_logic lab=vss}
-C {sky130_fd_pr/nfet_01v8_lvt.sym} 1040 140 0 1 {name=Tc0 L=4 W=32 nf=1 mult=1 model=nfet_01v8_lvt spiceprefix=X}
-C {sky130_fd_pr/res_xhigh_po_0p69.sym} 1020 280 0 1 {name=RsTc0 L=12.5 model=res_xhigh_po_0p69 spiceprefix=X mult=1}
-C {devices/lab_wire.sym} 1080 0 0 0 {name=l37 sig_type=std_logic lab=tc}
-C {sky130_fd_pr/pfet_01v8_lvt.sym} 920 -350 0 1 {name=Mc4 L=1 W=4 nf=1 mult=1 model=pfet_01v8_lvt spiceprefix=X}
-C {sky130_fd_pr/pfet_01v8_lvt.sym} 1120 -350 0 0 {name=Mc3 L=1 W=4 nf=1 mult=1 model=pfet_01v8_lvt spiceprefix=X}
-C {devices/lab_wire.sym} 1140 -180 3 0 {name=l40 sig_type=std_logic lab=o1}
-C {sky130_fd_pr/res_xhigh_po_0p69.sym} 1400 -630 0 0 {name=RsMbp0 L=100 model=res_xhigh_po_0p69 spiceprefix=X mult=1}
-C {devices/lab_pin.sym} 1380 -630 0 0 {name=l42 sig_type=std_logic lab=vss}
-C {sky130_fd_pr/pfet_01v8_lvt.sym} 1380 -550 0 0 {name=Mbp0 L=4 W=4 nf=1 mult=1 model=pfet_01v8_lvt spiceprefix=X}
-C {sky130_fd_pr/nfet_01v8_lvt.sym} 1380 480 0 0 {name=Mbn L=4 W=4 nf=1 mult=1 model=nfet_01v8_lvt spiceprefix=X}
-C {sky130_fd_pr/res_xhigh_po_0p69.sym} 1400 590 0 0 {name=Rsbn L=100 model=res_xhigh_po_0p69 spiceprefix=X mult=1}
-C {devices/lab_wire.sym} 1200 140 0 0 {name=l46 sig_type=std_logic lab=vbn}
+C {ota5c.sym} 1020 -80 0 0 {name=xcmp}
+C {sky130_fd_pr/nfet_01v8_lvt.sym} 1320 -80 0 0 {name=Mc5 L=2 W=16 nf=1 mult=1 model=nfet_01v8_lvt spiceprefix=X}
+C {devices/lab_wire.sym} 1230 -80 0 0 {name=l33 sig_type=std_logic lab=o1}
+C {sky130_fd_pr/pfet_01v8_lvt.sym} 1320 -350 0 0 {name=Mc6 L=2 W=8 nf=1 mult=2 model=pfet_01v8_lvt spiceprefix=X}
+C {devices/lab_wire.sym} -600 -500 0 0 {name=l36 sig_type=std_logic lab=vbt}
 C {sky130_fd_pr/pfet_01v8.sym} 1620 -300 0 0 {name=Mi1p L=0.5 W=2 nf=1 mult=1 model=pfet_01v8 spiceprefix=X}
 C {sky130_fd_pr/nfet_01v8.sym} 1620 -100 0 0 {name=Mi1n L=0.5 W=1 nf=1 mult=1 model=nfet_01v8 spiceprefix=X}
 C {sky130_fd_pr/pfet_01v8.sym} 1820 -300 0 0 {name=Mi2p L=0.15 W=2 nf=1 mult=1 model=pfet_01v8 spiceprefix=X}
 C {sky130_fd_pr/nfet_01v8.sym} 1820 -100 0 0 {name=Mi2n L=0.15 W=1 nf=1 mult=1 model=nfet_01v8 spiceprefix=X}
-C {devices/lab_wire.sym} 1500 -200 0 0 {name=l52 sig_type=std_logic lab=o2}
-C {devices/lab_wire.sym} 1720 -200 0 0 {name=l53 sig_type=std_logic lab=o3}
+C {devices/lab_wire.sym} 1500 -200 0 0 {name=l42 sig_type=std_logic lab=o2}
+C {devices/lab_wire.sym} 1720 -200 0 0 {name=l43 sig_type=std_logic lab=o3}

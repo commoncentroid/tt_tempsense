@@ -62,8 +62,8 @@ Bdig vddd vssd I = (v(vddd) - v(vssd)) / {vdd} * ({S['qclk'] / a} * v(pc) + ({S[
         pre = PRE
     else:
         dut = (f".include {SIM / 'tsense_fe.lib'}\n.include {SIM / 'tsense_sdm.lib'}\n"
-               f"X1 vdd 0 ipo ico vg vg2 {c} {cb} tsense_fe\nVmp ipo ipi 0\nVmc ico ici 0\n"
-               f"X2 vdd 0 ipi ici vg bs {c} {cb} comp tsense_sdm")
+               f"X1 vdd 0 ipo ico vg vg2 vbt {c} {cb} tsense_fe\nVmp ipo ipi 0\nVmc ico ici 0\n"
+               f"X2 vdd 0 ipi ici vg vbt bs {c} {cb} comp tsense_sdm")
         pre = "x2."
     sup_meas = (f"let vsup = v(vddx) - v(vssx)\nmeas tran vsmax max vsup from={T0} to={T0 + M * TS}\nmeas tran vsmin min vsup from={T0} to={T0 + M * TS}\n"
                 f"meas tran vsavg avg vsup from={T0} to={T0 + M * TS}\nmeas tran vgmax max v(vssx) from={T0} to={T0 + M * TS}\n"

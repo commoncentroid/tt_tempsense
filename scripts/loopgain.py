@@ -28,7 +28,7 @@ def head(t, lib):
 .include {lib}
 .temp {t}
 Vdd vdd 0 {VDD_SRC}
-X1 vdd 0 ip ic vg vg2 0 vdd tsense_fe
+X1 vdd 0 ip ic vg vg2 vbt 0 vdd tsense_fe
 Vip ip 0 {vdd/2}
 Vic ic 0 {vdd/2}
 """

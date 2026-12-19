@@ -1,0 +1,11 @@
+magic
+tech sky130A
+magscale 1 2
+timestamp 1797615892
+<< checkpaint >>
+rect -1260 -1260 4982 3036
+use sky130_fd_pr__nfet_01v8_lvt_8CG748  x1
+timestamp 1797615892
+transform 1 0 1861 0 1 888
+box -1861 -888 1861 888
+<< end >>

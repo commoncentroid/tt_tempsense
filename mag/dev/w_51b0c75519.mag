@@ -1,0 +1,11 @@
+magic
+tech sky130A
+magscale 1 2
+timestamp 1797616001
+<< checkpaint >>
+rect -1260 -1260 2306 2260
+use sky130_fd_pr__pfet_01v8_lvt_VA8QMT  x1
+timestamp 1797616001
+transform 1 0 523 0 1 500
+box -523 -500 523 500
+<< end >>

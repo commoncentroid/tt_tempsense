@@ -174,14 +174,6 @@ text {font-family: Sans-Serif;}
 <path class="l4" d="M507.5 482.5L520 482.5"/>
 <path class="l4" d="M507.5 517.5L515 517.5"/>
 <path class="l4" d="M515 515L520 517.5L515 520L515 515"/>
-<path class="l4" d="M657.5 477.5L657.5 522.5"/>
-<path class="l4" d="M630 500L652.5 500"/>
-<path class="l4" d="M670 470L670 482.5"/>
-<path class="l4" d="M670 517.5L670 530"/>
-<path class="l4" d="M652.5 485L652.5 515"/>
-<path class="l4" d="M657.5 482.5L670 482.5"/>
-<path class="l4" d="M657.5 517.5L665 517.5"/>
-<path class="l4" d="M665 515L670 517.5L665 520L665 515"/>
 <path class="l4" d="M807.5 477.5L807.5 522.5"/>
 <path class="l4" d="M780 500L802.5 500"/>
 <path class="l4" d="M820 470L820 482.5"/>
@@ -206,17 +198,6 @@ text {font-family: Sans-Serif;}
 <path class="l4" d="M1132.5 482.5L1147.5 487.5"/>
 <path class="l4" d="M1132.5 482.5L1140 480"/>
 <path class="l4" d="M1140 470L1140 480"/>
-<path class="l4" d="M1260 520L1260 530"/>
-<path class="l4" d="M1260 520L1267.5 517.5"/>
-<path class="l4" d="M1252.5 512.5L1267.5 517.5"/>
-<path class="l4" d="M1252.5 512.5L1267.5 507.5"/>
-<path class="l4" d="M1252.5 502.5L1267.5 507.5"/>
-<path class="l4" d="M1252.5 502.5L1267.5 497.5"/>
-<path class="l4" d="M1252.5 492.5L1267.5 497.5"/>
-<path class="l4" d="M1252.5 492.5L1267.5 487.5"/>
-<path class="l4" d="M1252.5 482.5L1267.5 487.5"/>
-<path class="l4" d="M1252.5 482.5L1260 480"/>
-<path class="l4" d="M1260 470L1260 480"/>
 <path class="l4" d="M1380 520L1380 530"/>
 <path class="l4" d="M1380 520L1387.5 517.5"/>
 <path class="l4" d="M1372.5 512.5L1387.5 517.5"/>
@@ -244,11 +225,6 @@ text {font-family: Sans-Serif;}
 <path class="l5" d="M477.5 497.5L482.5 497.5L482.5 502.5L477.5 502.5L477.5 497.5z"/>
 <path class="l5" d="M517.5 527.5L522.5 527.5L522.5 532.5L517.5 532.5L517.5 527.5z"/>
 <path class="l5" d="M519.922 499.922L520.078 499.922L520.078 500.078L519.922 500.078L519.922 499.922z"/>
-<path class="l5" d="M670 497.5L665 500L670 502.5L670 497.5"/>
-<path class="l5" d="M667.5 467.5L672.5 467.5L672.5 472.5L667.5 472.5L667.5 467.5z"/>
-<path class="l5" d="M627.5 497.5L632.5 497.5L632.5 502.5L627.5 502.5L627.5 497.5z"/>
-<path class="l5" d="M667.5 527.5L672.5 527.5L672.5 532.5L667.5 532.5L667.5 527.5z"/>
-<path class="l5" d="M669.922 499.922L670.078 499.922L670.078 500.078L669.922 500.078L669.922 499.922z"/>
 <path class="l5" d="M820 497.5L815 500L820 502.5L820 497.5"/>
 <path class="l5" d="M817.5 467.5L822.5 467.5L822.5 472.5L817.5 472.5L817.5 467.5z"/>
 <path class="l5" d="M777.5 497.5L782.5 497.5L782.5 502.5L777.5 502.5L777.5 497.5z"/>
@@ -260,9 +236,6 @@ text {font-family: Sans-Serif;}
 <path class="l5" d="M1137.5 527.5L1142.5 527.5L1142.5 532.5L1137.5 532.5L1137.5 527.5z"/>
 <path class="l5" d="M1137.5 467.5L1142.5 467.5L1142.5 472.5L1137.5 472.5L1137.5 467.5z"/>
 <path class="l5" d="M1117.5 497.5L1122.5 497.5L1122.5 502.5L1117.5 502.5L1117.5 497.5z"/>
-<path class="l5" d="M1257.5 527.5L1262.5 527.5L1262.5 532.5L1257.5 532.5L1257.5 527.5z"/>
-<path class="l5" d="M1257.5 467.5L1262.5 467.5L1262.5 472.5L1257.5 472.5L1257.5 467.5z"/>
-<path class="l5" d="M1237.5 497.5L1242.5 497.5L1242.5 502.5L1237.5 502.5L1237.5 497.5z"/>
 <path class="l5" d="M1377.5 527.5L1382.5 527.5L1382.5 532.5L1377.5 532.5L1377.5 527.5z"/>
 <path class="l5" d="M1377.5 467.5L1382.5 467.5L1382.5 472.5L1377.5 472.5L1377.5 467.5z"/>
 <path class="l5" d="M1357.5 497.5L1362.5 497.5L1362.5 502.5L1357.5 502.5L1357.5 497.5z"/>
@@ -294,26 +267,13 @@ text {font-family: Sans-Serif;}
 <text fill="#aa2222"  xml:space="preserve" font-size="7.8" transform="translate(530, 497.082)" >gm=-</text>
 <text fill="#aa2222"  xml:space="preserve" font-size="3.64" transform="translate(491, 520.805)" >vgs= -  </text>
 <text fill="#aa2222"  xml:space="preserve" font-size="3.64" transform="translate(491, 524.98)" >vds= -  </text>
-<text fill="#222222"  xml:space="preserve" font-size="10.4" transform="translate(626, 479.443)" >Mdn1</text>
-<text fill="#ff0000"  xml:space="preserve" font-size="7.8" transform="translate(672.5, 524.582)" >S</text>
-<text fill="#ff0000"  xml:space="preserve" font-size="7.8" transform="translate(672.5, 480.636)" >D</text>
-<text fill="#ff0000"  xml:space="preserve" font-size="7.8" transform="translate(670, 497.082)" >B</text>
-<text fill="#ff0000"  xml:space="preserve" font-size="7.8" transform="translate(634, 497.082)" >G</text>
-<text fill="#222222"  xml:space="preserve" font-size="10.4" transform="translate(680, 488.764)" >nfet_01v8_lvt</text>
-<text fill="#666600"  xml:space="preserve" font-size="10.4" transform="translate(681.25, 523.193)" >4 x 4 / 1</text>
-<text fill="#666600"  xml:space="preserve" font-size="7.8" transform="translate(636, 514.582)" >LVT</text>
-<text fill="#666600"  xml:space="preserve" font-size="10.4" transform="translate(681.25, 510.693)" >nf=1</text>
-<text fill="#00ffcc"  xml:space="preserve" font-size="7.8" transform="translate(680, 477.082)" >id=-</text>
-<text fill="#aa2222"  xml:space="preserve" font-size="7.8" transform="translate(680, 497.082)" >gm=-</text>
-<text fill="#aa2222"  xml:space="preserve" font-size="3.64" transform="translate(641, 520.805)" >vgs= -  </text>
-<text fill="#aa2222"  xml:space="preserve" font-size="3.64" transform="translate(641, 524.98)" >vds= -  </text>
-<text fill="#222222"  xml:space="preserve" font-size="10.4" transform="translate(776, 479.443)" >Mdn2</text>
+<text fill="#222222"  xml:space="preserve" font-size="10.4" transform="translate(776, 479.443)" >Mdn1</text>
 <text fill="#ff0000"  xml:space="preserve" font-size="7.8" transform="translate(822.5, 524.582)" >S</text>
 <text fill="#ff0000"  xml:space="preserve" font-size="7.8" transform="translate(822.5, 480.636)" >D</text>
 <text fill="#ff0000"  xml:space="preserve" font-size="7.8" transform="translate(820, 497.082)" >B</text>
 <text fill="#ff0000"  xml:space="preserve" font-size="7.8" transform="translate(784, 497.082)" >G</text>
 <text fill="#222222"  xml:space="preserve" font-size="10.4" transform="translate(830, 488.764)" >nfet_01v8_lvt</text>
-<text fill="#666600"  xml:space="preserve" font-size="10.4" transform="translate(831.25, 523.193)" >16 x 4 / 2</text>
+<text fill="#666600"  xml:space="preserve" font-size="10.4" transform="translate(831.25, 523.193)" >18 x 4 / 2</text>
 <text fill="#666600"  xml:space="preserve" font-size="7.8" transform="translate(786, 514.582)" >LVT</text>
 <text fill="#666600"  xml:space="preserve" font-size="10.4" transform="translate(831.25, 510.693)" >nf=1</text>
 <text fill="#00ffcc"  xml:space="preserve" font-size="7.8" transform="translate(830, 477.082)" >id=-</text>
@@ -331,13 +291,8 @@ text {font-family: Sans-Serif;}
 <text fill="#666600"  xml:space="preserve" font-size="10.4" transform="translate(1155, 523.193)" >2 * 0.69 / 100</text>
 <text fill="#222222"  xml:space="preserve" font-size="10.4" transform="translate(1155, 495.693)" >res_xhigh_po_0p69</text>
 <text fill="#666600"  xml:space="preserve" font-size="10.4" transform="translate(1155, 509.443)" >R=144.9k</text>
-<text fill="#ff0000"  xml:space="preserve" font-size="7.8" transform="translate(1239, 494.582)" >B</text>
-<text fill="#222222"  xml:space="preserve" font-size="10.4" transform="translate(1275, 481.943)" >Rd1</text>
-<text fill="#666600"  xml:space="preserve" font-size="10.4" transform="translate(1275, 523.193)" >2 * 0.69 / 12.5</text>
-<text fill="#222222"  xml:space="preserve" font-size="10.4" transform="translate(1275, 495.693)" >res_xhigh_po_0p69</text>
-<text fill="#666600"  xml:space="preserve" font-size="10.4" transform="translate(1275, 509.443)" >R=18.12k</text>
 <text fill="#ff0000"  xml:space="preserve" font-size="7.8" transform="translate(1359, 494.582)" >B</text>
-<text fill="#222222"  xml:space="preserve" font-size="10.4" transform="translate(1395, 481.943)" >Rd2</text>
+<text fill="#222222"  xml:space="preserve" font-size="10.4" transform="translate(1395, 481.943)" >Rd1</text>
 <text fill="#666600"  xml:space="preserve" font-size="10.4" transform="translate(1395, 523.193)" >2 * 2.85 / 98</text>
 <text fill="#222222"  xml:space="preserve" font-size="10.4" transform="translate(1395, 495.693)" >res_xhigh_po_2p85</text>
 <text fill="#666600"  xml:space="preserve" font-size="10.4" transform="translate(1395, 509.443)" >R=34.39k</text>
@@ -353,11 +308,6 @@ text {font-family: Sans-Serif;}
 <path class="l1" d="M480 500L480 600"/>
 <path class="l1" d="M520 470L560 470"/>
 <path class="l1" d="M560 470L560 600"/>
-<path class="l1" d="M670 530L670 600"/>
-<path class="l1" d="M670 500L670 530"/>
-<path class="l1" d="M630 500L630 600"/>
-<path class="l1" d="M670 470L710 470"/>
-<path class="l1" d="M710 470L710 600"/>
 <path class="l1" d="M820 530L820 600"/>
 <path class="l1" d="M820 500L820 530"/>
 <path class="l1" d="M780 500L780 600"/>
@@ -371,10 +321,6 @@ text {font-family: Sans-Serif;}
 <path class="l1" d="M1170 470L1170 600"/>
 <path class="l1" d="M1140 530L1140 600"/>
 <path class="l1" d="M1120 500L1120 600"/>
-<path class="l1" d="M1260 470L1290 470"/>
-<path class="l1" d="M1290 470L1290 600"/>
-<path class="l1" d="M1260 530L1260 600"/>
-<path class="l1" d="M1240 500L1240 600"/>
 <path class="l1" d="M1380 470L1410 470"/>
 <path class="l1" d="M1410 470L1410 600"/>
 <path class="l1" d="M1380 530L1380 600"/>
@@ -385,14 +331,8 @@ text {font-family: Sans-Serif;}
 <circle class="l1" cx="860" cy="600" r="3.7"/>
 <circle class="l1" cx="780" cy="600" r="3.7"/>
 <circle class="l1" cx="820" cy="600" r="3.7"/>
-<circle class="l1" cx="710" cy="600" r="3.7"/>
-<circle class="l1" cx="630" cy="600" r="3.7"/>
-<circle class="l1" cx="670" cy="600" r="3.7"/>
 <circle class="l1" cx="560" cy="600" r="3.7"/>
 <circle class="l1" cx="520" cy="600" r="3.7"/>
-<circle class="l1" cx="1240" cy="600" r="3.7"/>
-<circle class="l1" cx="1260" cy="600" r="3.7"/>
-<circle class="l1" cx="1290" cy="600" r="3.7"/>
 <circle class="l1" cx="1120" cy="600" r="3.7"/>
 <circle class="l1" cx="1140" cy="600" r="3.7"/>
 <circle class="l1" cx="1170" cy="600" r="3.7"/>

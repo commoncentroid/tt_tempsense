@@ -24,8 +24,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 NR1, NR2 = 1, 12     # unit resistors (98 um x 2.85 um) in R1 and R2; same ratio as the earlier 4 : 48 of 24.5 um units
-SIZES = dict(MW=4, ML=4, RSL=100, RSLT=100, RDL1=1, RDL2=52, RUL=98, NLW=8, NLL=2, CC1=20, CC2=25,
-             TW1=1, TL1=1, PW1=20, PL1=2, TW2=1, TL2=2, PW2=20, PL2=2, SWW=1, SWL=0.5)
+SIZES = dict(MW=4, ML=4, RSL=100, TTW=8, TTL=2, DW2=32, DL2=1, RDL1=1, RDL2=52, RUL=98, NLW=8, NLL=2, CC1=20, CC2=25,
+             TW1=1, TL1=1, PW1=20, PL1=2, TW2=1, TL2=1.5, PW2=20, PL2=2, SWW=1, SWL=0.5)
 
 
 def params(**over):
@@ -38,8 +38,7 @@ PARAMS = params()
 OTA = """* 5-T OTA, low-Vt PMOS input pair in its own n-well (body = tail), low-Vt NMOS load. Phase {ph}.
 * Params: tw/tl scale the tail device (W/tw, L*tl), pw/pl size the input pair.
 .subckt ota_{ph} inp inn out vdd vss vbp tw=1 tl=1 pw=20 pl=2
-XRst vdd st vss sky130_fd_pr__res_xhigh_po_0p69 l={{RSLT}}
-XMt  tail vbp st vdd sky130_fd_pr__pfet_01v8_lvt w={{MW/tw}} l={{ML*tl}}
+XMt  tail vbp vdd vdd sky130_fd_pr__pfet_01v8_lvt w={{TTW/tw}} l={{TTL*tl}}
 XMp1 {p1d} {p1g} tail tail sky130_fd_pr__pfet_01v8_lvt w={{pw}} l={{pl}}
 XMp2 {p2d} {p2g} tail tail sky130_fd_pr__pfet_01v8_lvt w={{pw}} l={{pl}}
 XMn1 {p1d} {ng} vss vss sky130_fd_pr__nfet_01v8_lvt w={{NLW}} l={{NLL}}
@@ -50,8 +49,7 @@ XMn2 {p2d} {ng} vss vss sky130_fd_pr__nfet_01v8_lvt w={{NLW}} l={{NLL}}
 
 OTA_SW = """* 5-T OTA with chopper switches: chopb on = phase a, chop on = phase b.
 .subckt ota_sw inp inn out vdd vss vbp chop chopb tw=1 tl=1 pw=20 pl=2
-XRst vdd st vss sky130_fd_pr__res_xhigh_po_0p69 l={RSLT}
-XMt  tail vbp st vdd sky130_fd_pr__pfet_01v8_lvt w={MW/tw} l={ML*tl}
+XMt  tail vbp vdd vdd sky130_fd_pr__pfet_01v8_lvt w={TTW/tw} l={TTL*tl}
 XMp1 d1 g1 tail tail sky130_fd_pr__pfet_01v8_lvt w={pw} l={pl}
 XMp2 d2 g2 tail tail sky130_fd_pr__pfet_01v8_lvt w={pw} l={pl}
 XMn1 d1 ng vss vss sky130_fd_pr__nfet_01v8_lvt w={NLW} l={NLL}
@@ -107,11 +105,11 @@ def core(ph, loopbreak=False):
     brk = "Lbrk f fi 1e9\nCinj fi inj 1\nVinj inj vss dc 0 ac 1\n" if loopbreak == 2 else ""
     return f"""
 * Front end, {'real chopper switches' if sw else 'ideal chopper phase ' + ph}. Ports: mirrored output currents and the two gate rails.
-.subckt {name} vdd vss iptat_o ictat_o vg vg2{ports}
+.subckt {name} vdd vss iptat_o ictat_o vg vg2 vbt{ports}
 * --- PTAT core: Q1 (1 unit) and Q2 (8 units), equal currents from M1/M2, OTA1 forces VA = VB
 {pm('M1', m1d, 'vg')}{pm('M2', m2d, 'vg')}{dem}XQ1 vss vss a sky130_fd_pr__pnp_05v5_W3p40L3p40
 {rchain('R1', 'b', 'c', NR1)}{q2}* OTA1 drives an NMOS that pulls the PMOS diode Md1 (VG): its output sits near VGS_n, independent of VDD
-{brk1}XA1 a b vn1 vdd vss vg{cp} ota_{ph} tw={{TW1}} tl={{TL1}} pw={{PW1}} pl={{PL1}}
+{brk1}XA1 a b vn1 vdd vss vbt{cp} ota_{ph} tw={{TW1}} tl={{TL1}} pw={{PW1}} pl={{PL1}}
 XMdrv1 vg {d1g} sd1 vss sky130_fd_pr__nfet_01v8_lvt w={{2*NLW}} l={{NLL}}
 XRd1 sd1 vss vss sky130_fd_pr__res_xhigh_po_0p69 l={{RDL1}}
 {pm('Md1', 'vg', 'vg')}{"".join(f"XCc1{i} vn1 vss sky130_fd_pr__cap_mim_m3_1 w={{CC1}} l={{CC1}}" + chr(10) for i in range(4))[:-1]}
@@ -120,10 +118,14 @@ XRd1 sd1 vss vss sky130_fd_pr__res_xhigh_po_0p69 l={{RDL1}}
 XMx2 x  z   vss vss sky130_fd_pr__nfet_01v8 w=1 l=2 m=8
 XMx  x  vss vdd vdd sky130_fd_pr__pfet_01v8 w=0.42 l=20
 XMsu vg x   vss vss sky130_fd_pr__nfet_01v8 w=0.42 l=1
+* --- tail bias: an I_PTAT copy (from the start-up sense diode z) into a PMOS diode with no source resistor.
+*     Tails biased from vbt need only their own Vdsat below VDD (the VG rail costs the resistor drop as well).
+XMnt vbt z   vss vss sky130_fd_pr__nfet_01v8 w=1 l=2
+XMpt vbt vbt vdd vdd sky130_fd_pr__pfet_01v8_lvt w={{TTW}} l={{TTL}}
 * --- VBE-to-current: Q3 biased by I_PTAT, OTA2 forces F = VBE3 across R2 through M4
 {pm('M3', 'e3', 'vg')}XQ3 vss vss e3 sky130_fd_pr__pnp_05v5_W3p40L3p40
-{pm('M4', 'f', 'vg2')}{rchain('R2', 'f', 'vss', NR2)}{brk}XA2 e3 {a2_inn} vn2 vdd vss vg{cp} ota_{ph} tw={{TW2}} tl={{TL2}} pw={{PW2}} pl={{PL2}}
-XMdrv2 vg2 vn2 sd2 vss sky130_fd_pr__nfet_01v8_lvt w={{2*NLW}} l={{NLL}}
+{pm('M4', 'f', 'vg2')}{rchain('R2', 'f', 'vss', NR2)}{brk}XA2 e3 {a2_inn} vn2 vdd vss vbt{cp} ota_{ph} tw={{TW2}} tl={{TL2}} pw={{PW2}} pl={{PL2}}
+XMdrv2 vg2 vn2 sd2 vss sky130_fd_pr__nfet_01v8_lvt w={{DW2}} l={{DL2}}
 XRd2 sd2 vss vss sky130_fd_pr__res_xhigh_po_0p69 l={{RDL2}}
 {pm('Md2', 'vg2', 'vg2')}{"".join(f"XCc2{i} vn2 vss sky130_fd_pr__cap_mim_m3_1 w={{CC2}} l={{CC2}}" + chr(10) for i in range(4))[:-1]}
 * --- output mirrors

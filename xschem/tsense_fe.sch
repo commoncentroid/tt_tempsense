@@ -4,15 +4,16 @@ K {}
 V {}
 S {}
 E {}
-T {Temperature-sensor front end:  I_PTAT = dVBE / R1,   I_CTAT = VBE / R2} -1740 -960 0 0 0.6 0.6 {}
+T {Temperature-sensor front end:  I_PTAT = dVBE / R1,   I_CTAT = VBE / R2} -1940 -960 0 0 0.6 0.6 {}
+T {tail bias} -1900 -880 0 0 0.35 0.35 {layer=8}
 T {start-up} -1640 -880 0 0 0.35 0.35 {layer=8}
 T {PTAT core  (Q2 = 8 x Q1, DEM by chop)} -1220 -880 0 0 0.35 0.35 {layer=8}
 T {loop amplifier 1} -480 -880 0 0 0.35 0.35 {layer=8}
 T {VBE to current  (R2 = 12 x R1)} -20 -880 0 0 0.35 0.35 {layer=8}
 T {loop amplifier 2} 520 -880 0 0 0.35 0.35 {layer=8}
 T {output mirrors} 1060 -880 0 0 0.35 0.35 {layer=8}
-N -1740 -800 1440 -800 {}
-N -1740 720 920 720 {}
+N -1940 -800 1440 -800 {}
+N -1940 720 920 720 {}
 N -1600 -680 -1600 -800 {}
 N -1600 -650 -1600 -680 {}
 N -1640 -650 -1640 720 {}
@@ -37,6 +38,15 @@ N -1600 620 -1600 650 {}
 N -1240 -70 -1240 720 {}
 N -1240 -100 -1240 -70 {}
 N -1240 -130 -1240 -540 {}
+N -1780 650 -1780 720 {}
+N -1780 620 -1780 650 {}
+N -1740 620 -1740 540 {}
+N -1740 540 -1510 540 {}
+N -1780 -680 -1780 -800 {}
+N -1780 -650 -1780 -680 {}
+N -1820 -650 -1820 -600 {}
+N -1780 -620 -1780 -600 {}
+N -1780 -600 -1780 590 {}
 N -1180 -800 -1180 -760 {}
 N -1180 -700 -1180 -680 {}
 N -1180 -650 -1160 -650 {}
@@ -67,11 +77,9 @@ N -600 -100 -600 370 {}
 N -600 430 -600 590 {}
 N -620 400 -680 400 {}
 N -680 400 -680 720 {}
-N -380 -800 -380 -760 {}
-N -380 -700 -380 -680 {}
-N -380 -650 -360 -650 {}
-N -360 -650 -360 -800 {}
-N -420 -650 -420 -540 {}
+N -380 -680 -380 -800 {}
+N -380 -650 -380 -680 {}
+N -420 -650 -420 -600 {}
 N -380 -620 -380 -240 {}
 N -780 -180 -480 -180 {}
 N -600 -100 -480 -100 {}
@@ -131,11 +139,9 @@ N 360 620 360 640 {}
 N 340 590 340 670 {}
 N 360 700 360 720 {}
 N 340 670 340 720 {}
-N 620 -800 620 -760 {}
-N 620 -700 620 -680 {}
-N 620 -650 640 -650 {}
-N 640 -650 640 -800 {}
-N 580 -650 580 -540 {}
+N 620 -680 620 -800 {}
+N 620 -650 620 -680 {}
+N 580 -650 580 -600 {}
 N 620 -620 620 -420 {}
 N 20 -360 520 -360 {}
 N 360 -280 520 -280 {}
@@ -176,16 +182,18 @@ N 1100 -400 1660 -400 {}
 N 1440 -620 1440 -480 {}
 N 1440 -480 1660 -480 {}
 N -1460 -540 1660 -540 {}
+N -1820 -600 1660 -600 {}
 N 400 -580 1060 -580 {}
-N -1740 800 580 800 {}
-N -1740 840 660 840 {}
-C {devices/iopin.sym} -1740 -800 0 1 {name=p_vdd lab=vdd}
-C {devices/iopin.sym} -1740 720 0 1 {name=p_vss lab=vss}
+N -1940 800 580 800 {}
+N -1940 840 660 840 {}
+C {devices/iopin.sym} -1940 -800 0 1 {name=p_vdd lab=vdd}
+C {devices/iopin.sym} -1940 720 0 1 {name=p_vss lab=vss}
 C {devices/opin.sym} 1660 -480 0 0 {name=p_iptat_o lab=iptat_o}
 C {devices/opin.sym} 1660 -400 0 0 {name=p_ictat_o lab=ictat_o}
 C {devices/opin.sym} 1660 -540 0 0 {name=p_vg lab=vg}
-C {devices/ipin.sym} -1740 840 0 0 {name=p_chop lab=chop}
-C {devices/ipin.sym} -1740 800 0 0 {name=p_chopb lab=chopb}
+C {devices/opin.sym} 1660 -600 0 0 {name=p_vbt lab=vbt}
+C {devices/ipin.sym} -1940 840 0 0 {name=p_chop lab=chop}
+C {devices/ipin.sym} -1940 800 0 0 {name=p_chopb lab=chopb}
 C {sky130_fd_pr/pfet_01v8.sym} -1620 -650 0 0 {name=Mx L=20 W=0.42 nf=1 mult=1 model=pfet_01v8 spiceprefix=X}
 C {sky130_fd_pr/res_xhigh_po_0p69.sym} -1420 -730 0 0 {name=RsMys L=100 model=res_xhigh_po_0p69 spiceprefix=X mult=1}
 C {devices/lab_pin.sym} -1440 -730 0 0 {name=l4 sig_type=std_logic lab=vss}
@@ -195,25 +203,25 @@ C {sky130_fd_pr/nfet_01v8.sym} -1580 620 0 1 {name=Mx2 L=2 W=1 nf=1 mult=8 model
 C {sky130_fd_pr/nfet_01v8.sym} -1260 -100 0 0 {name=Msu L=1 W=0.42 nf=1 mult=1 model=nfet_01v8 spiceprefix=X}
 C {devices/lab_wire.sym} -1420 200 3 0 {name=l9 sig_type=std_logic lab=z}
 C {devices/lab_wire.sym} -1520 -100 0 0 {name=l10 sig_type=std_logic lab=x}
+C {sky130_fd_pr/nfet_01v8.sym} -1760 620 0 1 {name=Mnt L=2 W=1 nf=1 mult=1 model=nfet_01v8 spiceprefix=X}
+C {sky130_fd_pr/pfet_01v8_lvt.sym} -1800 -650 0 0 {name=Mpt L=2 W=8 nf=1 mult=1 model=pfet_01v8_lvt spiceprefix=X}
 C {sky130_fd_pr/res_xhigh_po_0p69.sym} -1180 -730 0 0 {name=RsM1 L=100 model=res_xhigh_po_0p69 spiceprefix=X mult=1}
-C {devices/lab_pin.sym} -1200 -730 0 0 {name=l12 sig_type=std_logic lab=vss}
+C {devices/lab_pin.sym} -1200 -730 0 0 {name=l14 sig_type=std_logic lab=vss}
 C {sky130_fd_pr/pfet_01v8_lvt.sym} -1200 -650 0 0 {name=M1 L=4 W=4 nf=1 mult=1 model=pfet_01v8_lvt spiceprefix=X}
 C {sky130_fd_pr/res_xhigh_po_0p69.sym} -1000 -730 0 0 {name=RsM2 L=100 model=res_xhigh_po_0p69 spiceprefix=X mult=1}
-C {devices/lab_pin.sym} -1020 -730 0 0 {name=l15 sig_type=std_logic lab=vss}
+C {devices/lab_pin.sym} -1020 -730 0 0 {name=l17 sig_type=std_logic lab=vss}
 C {sky130_fd_pr/pfet_01v8_lvt.sym} -1020 -650 0 0 {name=M2 L=4 W=4 nf=1 mult=1 model=pfet_01v8_lvt spiceprefix=X}
 C {chopper.sym} -880 -400 0 0 {name=xdem}
-C {devices/lab_wire.sym} -1100 -380 0 0 {name=l18 sig_type=std_logic lab=dm1}
-C {devices/lab_wire.sym} -1000 -480 3 0 {name=l19 sig_type=std_logic lab=dm2}
+C {devices/lab_wire.sym} -1100 -380 0 0 {name=l20 sig_type=std_logic lab=dm1}
+C {devices/lab_wire.sym} -1000 -480 3 0 {name=l21 sig_type=std_logic lab=dm2}
 C {sky130_fd_pr/pnp_05v5.sym} -800 620 0 0 {name=Q1 model=pnp_05v5_W3p40L3p40 m=1 spiceprefix=X}
 C {sky130_fd_pr/pnp_05v5.sym} -620 620 0 0 {name=Q2 model=pnp_05v5_W3p40L3p40 m=8 spiceprefix=X}
-C {devices/lab_wire.sym} -780 100 3 0 {name=l22 sig_type=std_logic lab=a}
+C {devices/lab_wire.sym} -780 100 3 0 {name=l24 sig_type=std_logic lab=a}
 C {sky130_fd_pr/res_xhigh_po_2p85.sym} -600 400 0 0 {name=R10 L=98 model=res_xhigh_po_2p85 spiceprefix=X mult=1}
-C {devices/lab_wire.sym} -600 100 3 0 {name=l24 sig_type=std_logic lab=b}
-C {devices/lab_wire.sym} -600 500 3 0 {name=l25 sig_type=std_logic lab=c}
+C {devices/lab_wire.sym} -600 100 3 0 {name=l26 sig_type=std_logic lab=b}
+C {devices/lab_wire.sym} -600 500 3 0 {name=l27 sig_type=std_logic lab=c}
 C {ota_sw.sym} -380 -140 0 0 {name=xa1}
-C {sky130_fd_pr/res_xhigh_po_0p69.sym} -380 -730 0 0 {name=RsMt1 L=100 model=res_xhigh_po_0p69 spiceprefix=X mult=1}
-C {devices/lab_pin.sym} -400 -730 0 0 {name=l28 sig_type=std_logic lab=vss}
-C {sky130_fd_pr/pfet_01v8_lvt.sym} -400 -650 0 0 {name=Mt1 L=4 W=4 nf=1 mult=1 model=pfet_01v8_lvt spiceprefix=X}
+C {sky130_fd_pr/pfet_01v8_lvt.sym} -400 -650 0 0 {name=Mt1 L=2 W=8 nf=1 mult=1 model=pfet_01v8_lvt spiceprefix=X}
 C {sky130_fd_pr/res_xhigh_po_0p69.sym} -140 -730 0 0 {name=RsMd1 L=100 model=res_xhigh_po_0p69 spiceprefix=X mult=1}
 C {devices/lab_pin.sym} -160 -730 0 0 {name=l31 sig_type=std_logic lab=vss}
 C {sky130_fd_pr/pfet_01v8_lvt.sym} -160 -650 0 0 {name=Md1 L=4 W=4 nf=1 mult=1 model=pfet_01v8_lvt spiceprefix=X}
@@ -243,21 +251,20 @@ C {sky130_fd_pr/res_xhigh_po_2p85.sym} 360 510 0 0 {name=R29 L=98 model=res_xhig
 C {sky130_fd_pr/res_xhigh_po_2p85.sym} 360 590 0 0 {name=R210 L=98 model=res_xhigh_po_2p85 spiceprefix=X mult=1}
 C {sky130_fd_pr/res_xhigh_po_2p85.sym} 360 670 0 0 {name=R211 L=98 model=res_xhigh_po_2p85 spiceprefix=X mult=1}
 C {ota_sw.sym} 620 -320 0 0 {name=xa2}
-C {sky130_fd_pr/res_xhigh_po_0p69.sym} 620 -730 0 0 {name=RsMt2 L=100 model=res_xhigh_po_0p69 spiceprefix=X mult=1}
-C {devices/lab_pin.sym} 600 -730 0 0 {name=l60 sig_type=std_logic lab=vss}
-C {sky130_fd_pr/pfet_01v8_lvt.sym} 600 -650 0 0 {name=Mt2 L=8 W=4 nf=1 mult=1 model=pfet_01v8_lvt spiceprefix=X}
+C {sky130_fd_pr/pfet_01v8_lvt.sym} 600 -650 0 0 {name=Mt2 L=3 W=8 nf=1 mult=1 model=pfet_01v8_lvt spiceprefix=X}
 C {sky130_fd_pr/res_xhigh_po_0p69.sym} 860 -730 0 0 {name=RsMd2 L=100 model=res_xhigh_po_0p69 spiceprefix=X mult=1}
-C {devices/lab_pin.sym} 840 -730 0 0 {name=l63 sig_type=std_logic lab=vss}
+C {devices/lab_pin.sym} 840 -730 0 0 {name=l61 sig_type=std_logic lab=vss}
 C {sky130_fd_pr/pfet_01v8_lvt.sym} 840 -650 0 0 {name=Md2 L=4 W=4 nf=1 mult=1 model=pfet_01v8_lvt spiceprefix=X}
-C {sky130_fd_pr/nfet_01v8_lvt.sym} 840 -320 0 0 {name=Mdrv2 L=2 W=16 nf=1 mult=1 model=nfet_01v8_lvt spiceprefix=X}
+C {sky130_fd_pr/nfet_01v8_lvt.sym} 840 -320 0 0 {name=Mdrv2 L=1 W=32 nf=1 mult=1 model=nfet_01v8_lvt spiceprefix=X}
 C {sky130_fd_pr/res_xhigh_po_0p69.sym} 860 100 0 0 {name=Rd2 L=52 model=res_xhigh_po_0p69 spiceprefix=X mult=1}
-C {devices/lab_wire.sym} 775 -320 0 0 {name=l67 sig_type=std_logic lab=vn2}
+C {devices/lab_wire.sym} 775 -320 0 0 {name=l65 sig_type=std_logic lab=vn2}
 C {sky130_fd_pr/cap_mim_m3_1.sym} 790 300 0 0 {name=Cc2 model=cap_mim_m3_1 W=25 L=25 MF=4 spiceprefix=X}
 C {sky130_fd_pr/res_xhigh_po_0p69.sym} 1100 -730 0 0 {name=RsMoc L=100 model=res_xhigh_po_0p69 spiceprefix=X mult=1}
-C {devices/lab_pin.sym} 1080 -730 0 0 {name=l70 sig_type=std_logic lab=vss}
+C {devices/lab_pin.sym} 1080 -730 0 0 {name=l68 sig_type=std_logic lab=vss}
 C {sky130_fd_pr/pfet_01v8_lvt.sym} 1080 -650 0 0 {name=Moc L=4 W=4 nf=1 mult=1 model=pfet_01v8_lvt spiceprefix=X}
 C {sky130_fd_pr/res_xhigh_po_0p69.sym} 1440 -730 0 1 {name=RsMop L=100 model=res_xhigh_po_0p69 spiceprefix=X mult=1}
-C {devices/lab_pin.sym} 1460 -730 0 1 {name=l73 sig_type=std_logic lab=vss}
+C {devices/lab_pin.sym} 1460 -730 0 1 {name=l71 sig_type=std_logic lab=vss}
 C {sky130_fd_pr/pfet_01v8_lvt.sym} 1460 -650 0 1 {name=Mop L=4 W=4 nf=1 mult=1 model=pfet_01v8_lvt spiceprefix=X}
-C {devices/lab_wire.sym} -300 -540 0 0 {name=l78 sig_type=std_logic lab=vg}
+C {devices/lab_wire.sym} -300 -540 0 0 {name=l76 sig_type=std_logic lab=vg}
+C {devices/lab_wire.sym} -1300 -600 0 0 {name=l78 sig_type=std_logic lab=vbt}
 C {devices/lab_wire.sym} 720 -580 0 0 {name=l79 sig_type=std_logic lab=vg2}

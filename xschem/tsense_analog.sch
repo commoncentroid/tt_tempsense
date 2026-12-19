@@ -42,6 +42,7 @@ N 700 -140 700 -300 {}
 N 780 140 780 300 {}
 N 1240 -140 1240 -300 {}
 N 1240 140 1240 300 {}
+N 340 -100 560 -100 {}
 N 340 -60 560 -60 {}
 N 340 0 560 0 {}
 N 340 60 560 60 {}
@@ -76,7 +77,8 @@ C {sky130_fd_pr/nfet_01v8.sym} -220 100 0 0 {name=Mcbn L=0.15 W=1 nf=1 mult=1 mo
 C {tsense_fe.sym} 200 0 0 0 {name=xfe}
 C {tsense_sdm.sym} 700 0 0 0 {name=xsdm}
 C {tsense_dummies.sym} 1240 0 0 0 {name=xdum}
-C {devices/lab_wire.sym} 450 -60 0 0 {name=l12 sig_type=std_logic lab=vg}
-C {devices/lab_wire.sym} 450 0 0 0 {name=l13 sig_type=std_logic lab=iptat_o}
-C {devices/lab_wire.sym} 450 60 0 0 {name=l14 sig_type=std_logic lab=ictat_o}
-C {devices/lab_wire.sym} 0 380 0 0 {name=l15 sig_type=std_logic lab=chopb}
+C {devices/lab_wire.sym} 450 -100 0 0 {name=l12 sig_type=std_logic lab=vbt}
+C {devices/lab_wire.sym} 450 -60 0 0 {name=l13 sig_type=std_logic lab=vg}
+C {devices/lab_wire.sym} 450 0 0 0 {name=l14 sig_type=std_logic lab=iptat_o}
+C {devices/lab_wire.sym} 450 60 0 0 {name=l15 sig_type=std_logic lab=ictat_o}
+C {devices/lab_wire.sym} 0 380 0 0 {name=l16 sig_type=std_logic lab=chopb}

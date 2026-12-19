@@ -43,10 +43,10 @@ def deck(corner, vdd, ph="a", seed=None):
     # state (VG at -1 V).
     temps = " ".join(str(t) for t in TEMPS)
     if IDEAL:
-        dut = f"X1 vdd 0 ip ic vg vg2 tsense_fe_{ph}"
+        dut = f"X1 vdd 0 ip ic vg vg2 vbt tsense_fe_{ph}"
     else:   # chop logic levels follow the supply ramp
         c, cb = ("0", "vdd") if ph == "a" else ("vdd", "0")
-        dut = f"X1 vdd 0 ip ic vg vg2 {c} {cb} tsense_fe"
+        dut = f"X1 vdd 0 ip ic vg vg2 vbt {c} {cb} tsense_fe"
     return f"""* front end, corner {corner}, VDD {vdd}
 .lib "{LIB}" {corner}
 {gen_fe.params(**OVER)}

@@ -30,10 +30,10 @@ The digital block samples the modulator at clk/8 (1.25 MHz) and accumulates 2^16
 ### Expected accuracy (simulation only, not measured on silicon)
 
 - Untrimmed: about ±7 °C (3 sigma) at nominal process and 1.8 V, dominated by device mismatch. At the slow process corners with a
-  1.62 V supply the spread is wider and shifts low when cold: roughly −10 to +7 °C.
-- After a single-point trim at room temperature: about ±2.5 °C (3 sigma) over −40 to 125 °C at the worst process corner and a
-  1.62 V supply, where the reading runs low when cold. In 128 simulated chips (32 at each of four corners) the largest error
-  after trim was 2.1 °C, the median 1.0 °C, and nine in ten stayed under 1.6 °C. At nominal process and 1.8 V it is under 1 °C.
+  1.62 V supply the spread shifts about 1 °C low when cold: roughly −8.5 to +6.5 °C.
+- After a single-point trim at room temperature: about ±2 °C (3 sigma) over −40 to 125 °C at the worst process corner. In 128
+  simulated chips (32 at each of four corners, extracted layout) the largest error after trim was 1.75 °C, the median 0.8 °C,
+  and nine in ten stayed under 1.25 °C. At nominal process and 1.8 V it is under 1 °C.
 
 ## How to test
 

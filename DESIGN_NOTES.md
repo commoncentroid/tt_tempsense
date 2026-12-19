@@ -471,3 +471,103 @@ Text in results/layout_mcc.txt; the earlier 8-seed run is kept in results/mcc8/.
 - Conclusion: the +-2 C after-trim claim does not hold at 3 sigma at the slow-N/fast-P low-supply corner. docs/info.md now
   says +-2.5 C (3 sigma, worst corner) with the 128-chip statistics. Trim step quantisation (0.5 C, so +-0.25 C) is not
   included in any of these numbers. No tt run in this set; tt 1.8 V figures are from the 16-seed run above.
+
+## Headroom audit and fix: VBT tail bias, two-stage comparator (2026-12-18)
+
+Supersedes the tail and comparator descriptions and sizes in the sections above. Layout size, device counts and all
+simulation results quoted before this section are for the previous revision (commit eb3df9d).
+
+Audit (scripts/headroom.py): closed loop, schematic, operating point of every biased analog FET saved through a
+conversion; margin = |Vds| - |Vdsat|, minimum and time average. 31 cases: tt 1.8 V 27 C plus tt/ss/sf/fs/ff x
+1.62/1.8/1.98 V x -40/125 C. Old-design table in results/headroom_before.txt, new in results/headroom.txt.
+
+What was wrong:
+- Every amplifier tail was a degenerated copy on VG (source resistor + Vdsat below VDD). At sf 1.62 V -40 C the OTA1/OTA2
+  tails were 0.13/0.11 V out of saturation and the integrator/buffer tails 0.16 V; also negative at tt and ss 1.62 V -40 C.
+- The comparator (NMOS pair, VCM = VBE as common mode) had its tail in triode in every case, nominal included
+  (-0.15 V nominal, -0.34 V at fs 125 C; tail current 4.1 uA at 27 C, 1.9-2.7 uA at 125 C).
+- Integrator input pair at 0.00-0.01 V at fs 125 C; OTA2 pair 0.05 V.
+- Mirrors were fine (>= 0.16 V) and are unchanged.
+
+Changes:
+- New bias line vbt in the front end: XMnt (nfet 1/2, gate on the start-up sense node z) copies the sense current into
+  XMpt (pfet lvt 8/2 diode, no source resistor). All tails are undegenerated lvt PMOS 8/2 units on vbt: OTA1 one unit,
+  OTA2 8/3, integrator 16, buffer 16, comparator 4, comparator second-stage load 2. Tail resistors removed.
+  Tail L = 1 was tried and rejected (tail current 7-23 uA over corners against 9.6-16.5 uA with L = 2).
+- Comparator: half-size PMOS-input OTA (pair 20/1, load 16/2; + = vint, - = vcm) -> common-source NMOS Mc5 (16/2 lvt) with
+  PMOS current-source load Mc6 -> the two existing inverters. Polarity unchanged (comp = 1 when vint < VCM). NMOS bias
+  rail (Mbp0, Mbn, Tc0 and their resistors) removed.
+- Integrator and buffer loads 8/2 -> 32/2. OTA2 driver Mdrv2 16/2 -> 32/1.
+- New ports: tsense_fe ... vg vg2 vbt; tsense_sdm vdd vss ip_in ic_in vg vbt bs chop chopb comp.
+
+Result, worst case of the 31 (time-average margin, V):
+
+    device              before    after    worst case (after)
+    OTA1 tail           -0.129   +0.078    sf 1.62 V -40 C
+    OTA2 tail           -0.109   +0.090    sf 1.62 V -40 C
+    integrator tail     -0.155   +0.035    sf 1.62 V -40 C
+    buffer tail         -0.154   +0.036    sf 1.62 V -40 C
+    comparator tail     -0.336   +0.055    sf 1.62 V -40 C
+    integrator pair     +0.013   +0.104    fs 1.98 V 125 C
+    OTA2 pair           +0.048   +0.090    fs 1.62 V 125 C
+
+- Still touching zero instantaneously: integrator output-side pair device (0.000 min, 0.106 average, fs 1.62 V 125 C) and
+  the comparator tail/pair during decisions (min -0.03/-0.04 V, average +0.06/+0.09 V). Averages are positive everywhere.
+- Margins at sf 1.62 V -40 C are small (35 mV on the integrator tail). Not robust below 1.62 V.
+
+Re-verification on the schematic:
+- Front-end corners (run_pvt.py corners, 9 corners x 3 supplies, chopped): after one-point trim median 0.50, 90th
+  percentile 0.74, max 0.80 C (was 1.83 at sf 1.62 V -40 C; that point is now -0.63). 25 of 27 clean; ff_ll 1.8 V -40 C is
+  a solver artifact (nodes at -0.4 V; with a 7 us supply ramp it gives 0.7095/1.1006 uA, normal), ss_hh 1.62 V -40 C carries
+  the slow-settling flag as before.
+- Loop gain at 1.8 V, 5 corners x -40/27/125 C: loop 1 PM 69.6-78.0 deg, DC gain 30.8-34.4 dB, crossover 291-477 kHz;
+  loop 2 PM 58.1-62.3 deg, DC gain 35.2-43.0 dB, crossover 478-511 kHz. Not rerun at 1.62/1.98 V.
+- Closed loop (sweep_sdm.py): a refit would give K1 6581 / K0 2987; the RTL constants 6578 / 2986 are kept (digital macro
+  not re-hardened). Nominal error -0.35..+0.18 C (was -0.33..+0.21). Corners, untrimmed, 5 x 1.62/1.98 V: max 0.89 C
+  (was 1.54); worst ss 1.62 V -40 C -0.89, sf 1.62 V -40 C -0.82. vint 0.31-0.95 V.
+- Analog supply current, tt 1.8 V closed loop: 32.8 / 41.5 / 54.8 uA at -40 / 25 / 125 C (was 39 uA at 25 C).
+
+Layout:
+- Analog block 232.4 x 209.5 um (was 245.8 x 207.4), 193 devices + 56 dummies. Tails for buffer and comparator sit in a
+  new row-B PMOS group, the integrator tail in row A; 8 um wide tail devices in the top row use 2 fingers (as single
+  fingers the block grew to 212.8 um and its routing shorted uo_out[1] to ground at the pin tracks above the macro).
+- magic DRC 0; block LVS matches uniquely (119 devices, 66 nets); tile DRC 0, whole-tile LVS unique match. Edge pins and
+  the digital macro are unchanged. xschem netlist against the layout reference: unique match.
+- Post-layout nominal (run_pex.py M=512, tt 1.8 V): schematic -0.42 / +0.16 / -0.34 C, R+C extraction
+  +0.04 / +0.33 / -0.44 C at -40 / 25 / 125 C; chop phases differ by up to 0.19 C at 25 C in the extraction.
+
+Post-layout corners, start-up and tile (R+C extraction, run_layout_checks.py corners / startup, run_tile.py; same day):
+- Corners, 5 x 1.62/1.98 V x -40/25/125 C, untrimmed, M=512: worst |error| 0.64 C (fs 1.98 V 25 C), median 0.35 C
+  (previous layout 1.21 / 0.32). The cold low-supply points are now sf 1.62 V -40 C -0.36 and ss 1.62 V -40 C -0.34
+  (were about -1.2 and -0.8). Chop phases differ by at most 0.13 C. vint 0.32-0.93 V, S ripple at most 32 mV.
+- Start-up, 14 cases (7 corner/supply/temperature points x 5 us and 1 ms supply ramps, M=256): all start and read within
+  0.52 C of the true temperature; first and second half of the conversion agree within 0.35 C; VG and VG2 at their final
+  values by 100 us after a 5 us ramp.
+- Tile-level extraction against the block alone, 8 cases: difference -0.18..+0.06 C (largest sf 1.62 V -40 C, -0.175;
+  previous layout -0.06..+0.09). With the digital stress pattern at tt 1.8 V the reading is the same as quiet to 0.001 C.
+
+Mismatch at corners, 32 seeds, new layout (finished 2026-12-19; run_layout_checks.py mcc 32, 768 runs, about 18 h because
+ten 3-6 GB simulations at once pushed the machine into swap). Text in results/layout_mcc.txt.
+Note: this run used the R+C extraction (the script default); the 2026-12-16 run on the old layout used kind=fcx (C only).
+The seeds are the same numbers but the device lists differ, so chips are not comparable one to one (the old mc29 outlier
+is gone; the largest untrimmed error is now 4.9 C against 8.45).
+
+    corner     mean error -40/25/125      sigma             worst   after 25 C trim: mean -40/125, sigma -40/125, worst
+    ss 1.62    -1.09 -0.46 -0.93     2.39 2.33 2.20     4.92    -0.64 / -0.47,  0.39 / 0.48,  1.59
+    sf 1.62    -1.10 -0.34 -0.75     2.46 2.38 2.25     4.90    -0.76 / -0.41,  0.41 / 0.51,  1.61
+    fs 1.62    -0.55 -0.13 -0.21     2.24 2.19 2.08     4.69    -0.42 / -0.07,  0.38 / 0.44,  1.17
+    ff 1.98    -0.23 -0.01 -0.65     2.30 2.22 2.13     4.69    -0.22 / -0.64,  0.39 / 0.46,  1.75
+
+- After a one-point trim, all 128 chips: worst 1.75 C (was 2.10), median 0.78 (0.96), 90 % under 1.23 (1.62), none above
+  2.0 C (2 before), 4 above 1.5 C (20 before).
+- The cold systematic shift at the slow low-supply corners halved: sf 1.62 V -40 C mean after trim -0.76 (was -1.43),
+  ss -0.64 (was -0.97). The random part is unchanged (sigma 0.4 at -40 C, 0.5 at 125 C), as expected: the mirrors were
+  not touched.
+- Mean - 3 sigma after trim: sf 1.62 V -40 C -1.98 (was -2.61), ss -1.80, ff 1.98 V 125 C -2.03 (was -2.12; now the
+  limiting corner, set by curvature plus the random part, not by headroom). docs/info.md now says about +-2 C (3 sigma,
+  worst corner).
+- Untrimmed sigma 2.1-2.5 C (was 2.0-2.6). Chop phases still differ by up to 41 C in single chips before averaging; the
+  average is what the numbers above use.
+- Still not included: trim step quantisation (+-0.25 C), noise, a tt corner in this set.
+
+GitHub workflows have not run on this layout.
