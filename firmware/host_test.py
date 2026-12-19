@@ -23,19 +23,27 @@ ok = 3.8 < st.noise_mk() < 6.2 and abs(st.rate(0.524) - 0.5) < 0.02
 bad += not ok; print("noise %.2f mK (5 put in), drift %+.3f C/min (+0.5 put in)" % (st.noise_mk(), st.rate(0.524)), "ok" if ok else "FAIL")
 
 
-def bitstream(mu_a, mu_b, start, nper=8):
-    """First-order modulator bits with the ones density alternating every 4096 samples, starting part-way into a phase."""
-    acc = 0.3; bits = np.zeros(nper * 8192, np.uint8)
-    for i in range(len(bits)):
-        acc += mu_a if ((i + start) // 4096) % 2 == 0 else mu_b
-        if acc >= 1: acc -= 1; bits[i] = 1
-    return [int("".join(map(str, bits[k:k + 32])), 2) for k in range(0, len(bits), 32)]
+def capture_words(mu_lo, mu_hi, start):
+    """What the PIO would capture over one conversion: first-order modulator bits with the ones density following the
+    chop phase, plus the serial pin (low at each start bit of a 4-byte frame, high for the last 7/8), starting part-way
+    through a conversion. 4 bits per sample: bit 0 = bs, bit 3 = serial."""
+    acc = 0.3; n = 65536; nib = np.zeros(n, np.uint32)
+    for i in range(n):
+        cyc = (i + start) % n
+        acc += mu_hi if (cyc >> 12) & 1 else mu_lo
+        b = 0
+        if acc >= 1: acc -= 1; b = 1
+        ser = 0 if cyc < 8192 and ((cyc >> 7) & 15) in (0, 3, 5) else 1      # start bit and a couple of data zeros per byte
+        nib[i] = b | (ser << 3)
+    return [int(sum(int(v) << (28 - 4 * k) for k, v in enumerate(nib[j:j + 8]))) for j in range(0, n, 8)]
 
 
-for d_c, start in ((0.19, 1234), (0.5, 3000), (0.0, 0)):
-    dmu = d_c * 10 / m.K1; mu, diff = m.chop_fit(bitstream(0.4921 + dmu / 2, 0.4921 - dmu / 2, start))
-    ok = abs(mu - 0.4921) < 2e-4 and abs(diff - d_c) < 0.06
-    bad += not ok; print("chop fit: put in %.2f C at offset %d -> %.3f C, mu %.5f" % (d_c, start, diff, mu), "ok" if ok else "FAIL")
+for d_c, start in ((0.19, 1234), (-0.5, 30000), (0.0, 0), (0.1, 60001)):
+    dmu = d_c * 10 / m.K1; mu, diff = m.chop_split(capture_words(0.4921 + dmu / 2, 0.4921 - dmu / 2, start))
+    ok = abs(mu - 0.4921) < 2e-4 and diff is not None and abs(diff - d_c) < 0.08
+    bad += not ok; print("chop split: put in %+.2f C, capture starts %d samples into a conversion -> %+.3f C, mu %.5f" % (d_c, start, diff, mu), "ok" if ok else "FAIL")
+ok = m.chop_split([0x88888888] * 8192)[1] is None
+bad += not ok; print("chop split with a silent serial pin gives no result", "ok" if ok else "FAIL")
 
 
 class FB:
@@ -69,7 +77,7 @@ s2 = m.Stats()
 for i in range(100): s2.add(-40.5 + rng.normal(0, 0.004)); s2.push(-40.5)
 fb = FB(); m.draw_chart(fb, -40.5, s2); screens.append((fb, "page 3: steady reading, 0.2 degC full scale"))
 fb = FB(); m.draw_diag(fb, v1, s1, 0.49213, 0, 19.1, 0, None); screens.append((fb, "page 4: diagnostics, TEST_EN = 0"))
-fb = FB(); m.draw_diag(fb, 124.987, s2, 0.64396, -32, 19.1, 999, (0.64391, 0.11)); screens.append((fb, "page 4: diagnostics, TEST_EN = 1"))
+fb = FB(); m.draw_diag(fb, 124.987, s2, 0.64396, -32, 19.1, 999, (0.64391, -0.11)); screens.append((fb, "page 4: diagnostics, TEST_EN = 1"))
 for a, (fb, title) in zip(axs.flat, screens):
     a.imshow(fb.a, cmap="gray", vmin=0, vmax=1, extent=(0, m.W, m.H, 0)); a.set_xticks([]); a.set_yticks([])
     for s, x, y in fb.t: a.text(x, y + 4, s, color="white", family="monospace", fontsize=12.5, va="center")

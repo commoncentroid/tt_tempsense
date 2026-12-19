@@ -3,7 +3,8 @@
 # Four pages (PAGE below): 1 big digits in degC with lo/hi, 2 the same in degF, 3 strip chart of the last 64 s with the
 # noise figure, 4 diagnostics (mu, trim, noise, drift, conversions per second, and with TEST_EN = 1 a bitstream check).
 #
-# NOT YET RUN ON HARDWARE. Things to confirm on the real board are marked CHECK.
+# NOT YET RUN ON HARDWARE. Checked in simulation against the chip's Verilog (firmware/cosim) and against the Tiny Tapeout
+# SDK source for call names and pin numbers (firmware/cosim/check_sdk.py). Things only the real board can confirm are marked CHECK.
 #
 # Chip side (src/tsense_digital.v): uio[4] sends 4 bytes per conversion (every 52 ms), 8N1, clk/1024 = 9765.6 baud at
 # clk = 10 MHz. Byte 0 has bit 7 set, bytes 1-3 have it clear. Payload (28 bits, MSB first) = {T[21:0], trim[5:0]},
@@ -11,7 +12,7 @@
 # uio[3] is the chip's only uio INPUT (test enable, no pull-down on the chip): this program drives it, low by default.
 # All other uio pins are chip outputs and are left as inputs on the RP2350 side.
 #
-# Wiring, J12 (2x5 socket) -> OLED:   CHECK that ADCn is GPIO(40+n) on this board
+# Wiring, J12 (2x5 socket) -> OLED (ADCn is GPIO(40+n) in the SDK's pin map):
 #   J12.10 3V3 -> VCC     J12.1 GND -> GND
 #   J12.4 ADC2 GPIO42 -> CLK     J12.5 ADC3 GPIO43 -> DIN     J12.3 ADC1 GPIO41 -> CS
 #   J12.8 ADC4 GPIO44 -> DC      J12.7 ADC5 GPIO45 -> RST
@@ -25,7 +26,7 @@ TRIM = 0                       # -32..31, 0.5 degC per step; TENTHS/HOLD affect 
 PAGE = 0                       # 0 = rotate through the pages, 1 = big digits degC, 2 = big digits degF, 3 = strip chart, 4 = diagnostics
 PAGE_S = 6                     # seconds per page when rotating
 PIN_BTN = None                 # optional push button to ground: each press goes to the next page and stops the rotation
-PIN_BS = 26                    # uio[1] (bitstream, only with TEST_EN = 1)   CHECK: assumes uio[n] = GPIO(25+n) like uio[4] = 29
+PIN_BS = 26                    # uio[1] (bitstream, only with TEST_EN = 1); uio[1..4] are read as GPIO26..29 (SDK pin map: uio[n] = GPIO(25+n))
 NHIST = 128                    # chart points, one per screen update (0.5 s each -> 64 s across the screen)
 NNOISE = 64                    # conversions used for the noise figure (3.4 s)
 W, H = 128, 64
@@ -133,20 +134,30 @@ class Stats:
         return sum((i - mx) * (y - my) for i, y in enumerate(h)) / (n * (n * n - 1) / 12) * 60 / dt
 
 
-POP = bytes(bin(i).count("1") for i in range(256))
+POP = bytes(bin(i & 0x11).count("1") for i in range(256))      # bs bits in one byte of a capture word (2 samples)
 
 
-def chop_fit(words):
-    """Bitstream check. words = 32-bit captures of bs, one bit per modulator sample, a whole number of chop periods
-    (256 words each). Folds the stream into 16 bins per chop period and fits a square wave of unknown timing.
-    Returns (ones density, |reading in chop phase a - phase b| in degC). The fit always finds something, so with no real
-    difference it still returns the noise floor (about 0.04 degC for 8 periods)."""
-    bins = [0] * 16
-    for i, w in enumerate(words):
-        bins[(i >> 4) & 15] += POP[w & 255] + POP[(w >> 8) & 255] + POP[(w >> 16) & 255] + POP[(w >> 24) & 255]
-    total = sum(bins); half = len(words) * 16                       # samples in 8 of the 16 bins
-    best = max(abs(2 * sum(bins[(k + j) & 15] for j in range(8)) - total) for k in range(8))
-    return total / (2 * half), best / half * K1 / 10
+def chop_split(cap):
+    """Bitstream check. cap = 32-bit capture words of uio[4:1], 4 bits per modulator sample (8 samples per word, bit 0 of
+    each group = bs, bit 3 = the serial pin), exactly one conversion long (8192 words). The serial pin is high for the
+    last 7/8 of every conversion and its first start bit falls where the conversion begins, which is also where the chop
+    phase begins (chop = bit 12 of the sample count: low for 4096 samples, then high, 8 times over).
+    Returns (ones density, reading with chop low - reading with chop high in degC), or (ones density, None) if no
+    conversion start was found. One capture resolves the difference to about 0.1 degC; main() averages the last 16."""
+    n = len(cap); pc = bytearray(n); hi = bytearray(n)
+    for i in range(n):
+        w = cap[i]
+        pc[i] = POP[w & 255] + POP[(w >> 8) & 255] + POP[(w >> 16) & 255] + POP[(w >> 24) & 255]
+        if w & 0x88888888 == 0x88888888: hi[i] = 1
+    total = sum(pc); hi = hi + hi
+    j = hi.find(b"\x01" * (n // 2))                     # the long idle stretch ...
+    s0 = hi.find(b"\x00", j) if j >= 0 else -1          # ... ends at the first start bit = start of a conversion
+    if s0 < 0:
+        return total / (8 * n), None
+    pc = pc + pc; seg = n // 16; a = 0
+    for k in range(0, 16, 2):
+        p = (s0 + k * seg) % n; a += sum(pc[p:p + seg])
+    return total / (8 * n), (2 * a - total) / (4 * n) * K1 / 10
 
 
 def draw_chart(fb, temp, st):
@@ -174,7 +185,8 @@ def draw_chart(fb, temp, st):
 
 
 def draw_diag(fb, temp, st, mu, trim, fps, err, chop):
-    """Numbers for checking the chip against simulation. chop = None (test outputs off) or (mu from bitstream, |a-b|)."""
+    """Numbers for checking the chip against simulation. chop = None (test outputs off) or (mu from bitstream,
+    reading with chop low - chop high averaged over the last captures, or None if the capture found no conversion start)."""
     fb.fill(0)
     if temp is None:
         fb.text("waiting for chip", 0, 28, 1)
@@ -190,19 +202,22 @@ def draw_diag(fb, temp, st, mu, trim, fps, err, chop):
         fb.text("bitstream off", 0, 48, 1)
     else:
         fb.text("bs mu %.5f" % chop[0], 0, 48, 1)
-        fb.text("chop a-b %.2fC" % chop[1], 0, 56, 1)
+        fb.text("chop a-b --" if chop[1] is None else "chop a-b %+.2fC" % chop[1], 0, 56, 1)
 
 
 def main():
     import machine, framebuf, time
     from machine import Pin
 
-    # --- select and clock the design with the Tiny Tapeout SDK that ships on the board ---  CHECK these calls
+    # --- select and clock the design with the Tiny Tapeout SDK that ships on the board ---
+    # The ui_in DIP switches on the board must all be off: the SDK refuses to drive ui_in against a switch that is on.
     from ttboard.demoboard import DemoBoard
+    from ttboard.mode import RPMode
     tt = DemoBoard.get()
+    tt.mode = RPMode.ASIC_RP_CONTROL                      # the RP2350 drives ui_in (the SDK's default mode, set here in case config.ini differs)
     getattr(tt.shuttle, PROJECT).enable()
     tt.ui_in.value = ((TRIM & 0x3F) << 2) | 0x01          # trim, hold off, tenths on
-    tt.uio_oe_pico.value = 0b00001000                     # RP2350 drives uio[3] only   CHECK attribute name in this SDK version
+    tt.uio_oe_pico.value = 0b00001000                     # RP2350 drives uio[3] only
     tt.uio_in[3] = TEST_EN                                # test enable: 0 = bs/comp outputs held at 0
     tt.clock_project_PWM(10_000_000)
     tt.reset_project(True); time.sleep_ms(10); tt.reset_project(False)
@@ -226,26 +241,36 @@ def main():
     draw(fb, None, 0, 0, 0, 0); show()
 
     # --- bitstream capture for the diagnostics page (only with TEST_EN = 1) ---
-    # One PIO instruction per modulator sample: 1.25 MHz, the same rate as bs. The chip clock and the PIO clock both come
-    # from the RP2350 system clock, so the two stay in step; where inside the bit the sample falls is not controlled.
-    # CHECK on hardware: the system clock must divide exactly to 1.25 MHz and 10 MHz (150 MHz does), and "bs mu" on the
-    # diagnostics page must agree with "mu". If it does not, the capture is slipping bits and "chop a-b" means nothing.
-    sm = None
+    # One PIO instruction per modulator sample (1.25 MHz) reads uio[1..4] together: bs, comp, test enable, serial.
+    # The chip clock and the PIO clock both come from the RP2350 system clock, so the two stay in step; where inside the
+    # sample the pins are read is not controlled, but bs and the serial pin change on the same clock edges.
+    # (For a 10 MHz project clock the SDK sets the system clock to 120 MHz, which divides exactly to 1.25 MHz.)
+    # CHECK on hardware: sm.get() must keep
+    # up with 156,000 words per second, and "bs mu" on the diagnostics page must agree with "mu". If it does not, the
+    # capture is slipping samples and "chop a-b" means nothing. Working through a capture takes a noticeable fraction of
+    # a second in MicroPython, so the diagnostics page updates more slowly than the others.
+    sm = None; diffs = []
     if TEST_EN:
         import rp2, array
 
         @rp2.asm_pio(in_shiftdir=rp2.PIO.SHIFT_LEFT, autopush=True, push_thresh=32, fifo_join=rp2.PIO.JOIN_RX)
         def sampler():
-            in_(pins, 1)
+            in_(pins, 4)
 
-        sm = rp2.StateMachine(0, sampler, freq=1_250_000, in_base=Pin(PIN_BS, Pin.IN))
-        cap = array.array("I", [0] * 2048)                # 65,536 samples = 8 chop periods = one conversion time
+        # uio[1..4] are four GPIOs in a row starting at PIN_BS. The pins are not set up again here: the PIO reads them as
+        # they are, and GPIO28 (uio[3]) must stay the output that holds test enable high.
+        sm = rp2.StateMachine(0, sampler, freq=1_250_000, in_base=Pin(PIN_BS))
+        cap = array.array("I", [0] * 8192)                # 65,536 samples = one conversion = 8 chop periods
 
     def capture():
         sm.active(0)
         while sm.rx_fifo(): sm.get()
         sm.restart(); sm.active(1); sm.get(cap); sm.active(0)   # blocks for 52 ms
-        return chop_fit(cap)
+        bmu, d = chop_split(cap)
+        if d is None: return bmu, None
+        diffs.append(d)
+        if len(diffs) > 16: diffs.pop(0)
+        return bmu, sum(diffs) / len(diffs)
 
     btn = Pin(PIN_BTN, Pin.IN, Pin.PULL_UP) if PIN_BTN is not None else None
     page = PAGE or 1; rotate = PAGE == 0; was = 1; turned = time.ticks_ms()
@@ -257,7 +282,8 @@ def main():
         for b in data or b"":
             r = dec.feed(b)
             if r is None: continue
-            if skip: skip -= 1; continue                  # first frames after reset are not a full conversion
+            if skip:                                      # first frames after reset are not a full conversion
+                skip -= 1; last = time.ticks_ms(); continue   # (time the first update from here, so conv/s starts right)
             acc += r[0]; n += 1; mu, trim = r[2], r[1]; st.add(r[0])
         if btn is not None:
             now = btn()
