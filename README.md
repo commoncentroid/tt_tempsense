@@ -13,6 +13,49 @@ hardened digital block in a 2x2 tile; top module `tt_um_commoncentroid_tempsense
 
 Accuracy figures are from simulation only; there is no silicon yet.
 
+## Checking the OLED firmware without the board
+
+`firmware/tempsense_oled.py` has not run on hardware yet. Three checks run on a computer instead. They need
+Python 3 with numpy and matplotlib, and Icarus Verilog (`iverilog`, `vvp`) for the co-simulation.
+
+**Quick test** (seconds): the frame decoder, noise, drift and chop calculations, and that every screen fits.
+
+```bash
+python3 firmware/host_test.py
+```
+
+**Chip-to-firmware co-simulation** (about six minutes): runs the real digital block (`src/tsense_digital.v`) around a
+modelled modulator for several seconds of chip time, records the serial and bitstream pins, then runs the unmodified
+firmware against stand-in UART, PIO, SPI display and board models. It checks every number on every screen update
+against what was put into the chip, in three scenarios, and prints `PASS` or the failed checks.
+
+```bash
+python3 firmware/cosim/cosim.py
+```
+
+The pin recordings go into `firmware/cosim/run/` (not kept in git) and the last screens into
+`firmware/cosim/cosim_screens.png`. After a change to the firmware only, the recordings can be reused, which takes
+a few seconds:
+
+```bash
+python3 firmware/cosim/cosim.py --reuse
+```
+
+Run it in full again after changing the Verilog, `firmware/cosim/tb_cosim.v`, or a scenario at the top of `cosim.py`.
+
+**Board calls and pin numbers against the Tiny Tapeout SDK**: download the demo-board SDK once, then run the check.
+
+```bash
+git clone --recurse-submodules https://github.com/TinyTapeout/tt-micropython-firmware firmware/sdk_download/tt-micropython-firmware
+```
+
+```bash
+python3 firmware/cosim/check_sdk.py
+```
+
+None of this covers real pin timing, the OLED wiring, or how fast MicroPython runs on the board; those are marked
+`CHECK` in the firmware.
+
 ## What is Tiny Tapeout?
 
 Tiny Tapeout is an educational project that aims to make it easier and cheaper than ever to get your digital designs manufactured on a real chip.
