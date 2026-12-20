@@ -605,5 +605,25 @@ add up to the simulator's total.
   full scale at its tightest) will show it. Measured noise near 20 mK at room temperature means the model is right;
   near 6 mK means the PNP model is pessimistic.
 - Not included: noise of the integrator, comparator and VCM buffer (inside the loop, shaped like quantisation noise),
-  switch resistance, supply and substrate noise, digital coupling, other corners, extracted layout. The treatment of
+  switch resistance, supply and substrate noise, digital coupling, other corners. The treatment of
   chopping assumes the loops settle within a small part of a chop phase.
+
+Extracted layout (2026-12-20, `python3 -I scripts/run_noise.py tt 1.8 rcx`, R and C extracted netlist, about 20 min;
+results/noise_rcx.json, results/noise_rcx.png). Same method; the output mirror drains are cut out of the modulator's
+input nets and measured at a fixed voltage, the chop phase is set by the real chop pin, parasitic resistors count as
+noise sources (they are not among the eight largest contributors at any temperature).
+
+| T (C) | device noise, layout (mK) | schematic | chopped residue | chopper stopped | total, layout | schematic |
+|---|---|---|---|---|---|---|
+| -40 | 25.7 | 25.8 | 3.6 | 34.0 | 26.2 | 26.3 |
+| 25 | 18.7 | 18.8 | 3.1 | 26.7 | 19.4 | 19.5 |
+| 125 | 10.9 | 11.0 | 2.2 | 17.4 | 12.0 | 12.0 |
+
+- Layout and schematic agree within 1 %; Q1 carries 58-60 % of the device noise power in both. Layout parasitics do not
+  change the noise of the reading.
+- Solver trap found on the way: with ngspice's KLU solver the operating point of the extracted netlist came out with the
+  chop pin at 0 V although it was driven to 1.8 V, so both phases looked identical and chopping appeared to cancel
+  nothing (26.7 mK at 25 C, equal to the chopper-stopped figure). The script uses the sparse solver throughout, takes
+  the sign of each device's gain from a 0.1 nA DC push, and checks that this run sits at the same operating point as
+  the noise run. A direct DC check confirmed that the OTA load devices change sign between phases.
+- Still schematic-level assumptions: tt 1.8 V only, loop amplifiers/comparator not included, quasi-static chopping.

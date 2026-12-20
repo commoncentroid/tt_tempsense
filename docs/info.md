@@ -34,7 +34,7 @@ The digital block samples the modulator at clk/8 (1.25 MHz) and accumulates 2^16
 - After a single-point trim at room temperature: about ±2 °C (3 sigma) over −40 to 125 °C at the worst process corner. In 128
   simulated chips (32 at each of four corners, extracted layout) the largest error after trim was 1.75 °C, the median 0.8 °C,
   and nine in ten stayed under 1.25 °C. At nominal process and 1.8 V it is under 1 °C.
-- Noise: simulated at about 20 m°C rms per reading at room temperature (26 m°C at −40 °C, 12 m°C at 125 °C), set mainly by 1/f noise of the bipolar transistors as the PDK models it; if that model is pessimistic the floor is about 6 m°C. Either way the 0.1 °C display digit is steady.
+- Noise: simulated (schematic and extracted layout agree) at about 20 m°C rms per reading at room temperature (26 m°C at −40 °C, 12 m°C at 125 °C), set mainly by 1/f noise of the bipolar transistors as the PDK models it; if that model is pessimistic the floor is about 6 m°C. Either way the 0.1 °C display digit is steady.
 
 ## How to test
 
