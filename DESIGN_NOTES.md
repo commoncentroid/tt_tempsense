@@ -521,7 +521,11 @@ Re-verification on the schematic:
   a solver artifact (nodes at -0.4 V; with a 7 us supply ramp it gives 0.7095/1.1006 uA, normal), ss_hh 1.62 V -40 C carries
   the slow-settling flag as before.
 - Loop gain at 1.8 V, 5 corners x -40/27/125 C: loop 1 PM 69.6-78.0 deg, DC gain 30.8-34.4 dB, crossover 291-477 kHz;
-  loop 2 PM 58.1-62.3 deg, DC gain 35.2-43.0 dB, crossover 478-511 kHz. Not rerun at 1.62/1.98 V.
+  loop 2 PM 58.1-62.3 deg, DC gain 35.2-43.0 dB, crossover 478-511 kHz.
+  Rerun at 1.62 and 1.98 V (2026-12-19, same 5 corners x 3 temperatures, all 60 points solved, results/loopgain_supply.txt):
+  1.62 V: loop 1 PM 70.0-78.9 deg, DC gain 30.6-34.3 dB, crossover 268-468 kHz; loop 2 PM 58.5-63.6 deg, 34.8-42.9 dB, 458-497 kHz.
+  1.98 V: loop 1 PM 69.3-77.4 deg, DC gain 30.9-34.4 dB, crossover 306-487 kHz; loop 2 PM 57.6-61.5 deg, 35.5-43.0 dB, 486-524 kHz.
+  Worst point in every case is ff 125 C. Schematic only.
 - Closed loop (sweep_sdm.py): a refit would give K1 6581 / K0 2987; the RTL constants 6578 / 2986 are kept (digital macro
   not re-hardened). Nominal error -0.35..+0.18 C (was -0.33..+0.21). Corners, untrimmed, 5 x 1.62/1.98 V: max 0.89 C
   (was 1.54); worst ss 1.62 V -40 C -0.89, sf 1.62 V -40 C -0.82. vint 0.31-0.95 V.
