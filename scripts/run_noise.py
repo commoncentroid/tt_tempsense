@@ -152,15 +152,19 @@ write noise.raw all
     known = set(re.findall(r"^\.nodeset (\S+)", ns, re.M))             # only nodes the first guess also named (the solver refuses the rest)
     ns2 = "".join(l.replace(".ic", ".nodeset", 1) + "\n" for l in (d / "op.ic").read_text().splitlines() if l.startswith(".ic") and l.split()[1] in known)
     # sign of each gain from a 0.1 nA DC push (repeated AC analyses in one run made ngspice exit on the extracted netlist).
-    # ngspice sometimes stops early on the extracted netlist when several runs share the machine: ask again for what is missing.
-    for attempt in range(4):
+    # ngspice ends this deck without a message after some number of pushes (about 15 at -40 C; the remaining ones run fine
+    # in a fresh deck): ask again for what is missing until an attempt adds nothing twice in a row.
+    stuck = 0
+    while stuck < 2:
         todo = [k for k in want if k not in r["tf"]]
         if not todo: break
+        before = len(r["tf"])
         acs = "let t0 = v(nt)\n" + "".join("alter Iinj%d dc = 0.1n\nop\nlet g = (v(nt) - op1.t0) * 1e10\necho \"TF %d $&g\"\nalter Iinj%d dc = 0\n" % (k, k, k) for k in todo)
-        out = ngspice(d, "tf.cir", head + body.replace(ns, ns2) + acs + ".endc\n.end\n", timeout=1500)      # starts from the solved operating point
+        out = ngspice(d, "tf.cir", head + body.replace(ns, ns2) + acs + ".endc\n.end\n", timeout=6000)      # starts from the solved operating point
         op2 = [float(x) for x in [l for l in out.splitlines() if l.startswith("OP")][0].split()[1:]]
         assert np.allclose(op2, op, rtol=1e-4), "gain-sign run solved a different operating point in %s" % d      # (the KLU solver did: wrong chop state)
         r["tf"].update({int(l.split()[1]): float(l.split()[2]) for l in out.splitlines() if l.startswith("TF") and len(l.split()) == 3})
+        stuck = stuck + 1 if len(r["tf"]) == before else 0
     assert len(r["tf"]) == len(want), "gain-sign run incomplete in %s" % d
     return r
 
@@ -239,6 +243,7 @@ def quantisation(mu, sigma_mu_sample, n=4000, seed=1):
 def main():
     corner = sys.argv[1] if len(sys.argv) > 1 else "tt"; vdd = float(sys.argv[2]) if len(sys.argv) > 2 else 1.8
     kind = sys.argv[3] if len(sys.argv) > 3 else None; tag = "_" + kind if kind else ""
+    if (corner, vdd) != ("tt", 1.8): tag += "_%s_%sV" % (corner, ("%.2f" % vdd).replace(".", "p"))
     with ThreadPoolExecutor(3 if kind else 6) as ex:
         fut = {(t, p): ex.submit(one, corner, vdd, t, p, kind) for t in TEMPS for p in "ab"}
     res = {k: v.result() for k, v in fut.items()}

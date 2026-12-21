@@ -526,6 +526,16 @@ Re-verification on the schematic:
   1.62 V: loop 1 PM 70.0-78.9 deg, DC gain 30.6-34.3 dB, crossover 268-468 kHz; loop 2 PM 58.5-63.6 deg, 34.8-42.9 dB, 458-497 kHz.
   1.98 V: loop 1 PM 69.3-77.4 deg, DC gain 30.9-34.4 dB, crossover 306-487 kHz; loop 2 PM 57.6-61.5 deg, 35.5-43.0 dB, 486-524 kHz.
   Worst point in every case is ff 125 C. Schematic only.
+  Extracted layout (2026-12-20, new script scripts/loopgain_layout.py, R+C netlist, same cuts and measurement, 5 corners x
+  1.62/1.8/1.98 V x -40/27/125 C, all 90 points solved, results/loopgain_layout.txt):
+  1.62 V: loop 1 PM 63.9-74.6 deg, DC gain 30.7-34.5 dB, crossover 232-404 kHz; loop 2 PM 53.1-62.5 deg, 35.4-43.1 dB, 340-412 kHz.
+  1.8 V:  loop 1 PM 63.5-73.1 deg, 30.8-34.5 dB, 256-412 kHz; loop 2 PM 52.7-60.9 deg, 35.7-43.1 dB, 364-419 kHz.
+  1.98 V: loop 1 PM 63.1-72.4 deg, 30.9-34.5 dB, 269-419 kHz; loop 2 PM 52.2-60.1 deg, 36.0-43.1 dB, 377-425 kHz.
+  Worst points: loop 1 ff 125 C, loop 2 fs 125 C. Against the schematic the layout loses about 5 deg of phase margin and
+  the crossover drops by 15-20 % (wiring capacitance on the loop nodes); DC gain is unchanged. Chop phase a only.
+  Four 125 C points first solved to a different operating point (the modulator nodes, held with bs = 0, were still moving
+  100 us after power-up); the script compares the solved currents with the power-up transient and repeats with a 600 us
+  settle when they differ. All four then agree.
 - Closed loop (sweep_sdm.py): a refit would give K1 6581 / K0 2987; the RTL constants 6578 / 2986 are kept (digital macro
   not re-hardened). Nominal error -0.35..+0.18 C (was -0.33..+0.21). Corners, untrimmed, 5 x 1.62/1.98 V: max 0.89 C
   (was 1.54); worst ss 1.62 V -40 C -0.89, sf 1.62 V -40 C -0.82. vint 0.31-0.95 V.
@@ -572,7 +582,22 @@ is gone; the largest untrimmed error is now 4.9 C against 8.45).
   worst corner).
 - Untrimmed sigma 2.1-2.5 C (was 2.0-2.6). Chop phases still differ by up to 41 C in single chips before averaging; the
   average is what the numbers above use.
-- Still not included: trim step quantisation (+-0.25 C), a tt corner in this set. Noise is covered in its own section below.
+- Still not included: trim step quantisation (+-0.25 C). Noise is covered in its own section below.
+
+Mismatch at the typical corner, new layout (2026-12-21; `run_layout_checks.py mc 32 kind=rcx P=4`, tt_mm 1.8 V, 32 seeds
+x 3 temperatures x 2 chop phases = 192 runs, all solved, 5 h 40 min; results/layout_mc.txt and .json, which replace the
+16-seed C-only run on the old layout).
+
+    corner     mean error -40/25/125      sigma             worst   after 25 C trim: mean -40/125, sigma -40/125, worst
+    tt 1.8     -0.58 -0.23 -0.82     2.33 2.28 2.17     4.61    -0.34 / -0.59,  0.40 / 0.46,  1.68
+
+- After a one-point trim: worst chip 1.68 C, median 0.72, 90 % under 1.16. Mean - 3 sigma: -1.55 C at -40 C, -1.97 C at
+  125 C; mean + 3 sigma +0.86 / +0.79. The typical corner sits inside the four corners above (worst there 1.75,
+  -2.03 at ff 1.98 V 125 C), so the "about +-2 C (3 sigma, worst corner)" statement stands.
+- Trim needed at 25 C: -3.8..+4.6 C over the 32 chips; the trim range is -16..+15.5 C.
+- vint 0.31-0.94 V, S ripple at most 29 mV. Chop phases differ by up to 41 C in single chips before averaging.
+- run_sdm.py now saves only the signals it reads (.save): a run on the R+C netlist needed about 6 GB with every node
+  kept and 0.2 GB now, so runs no longer push the machine into swap. run_layout_checks.py has P= for runs at once.
 
 GitHub workflows have not run on this layout.
 
@@ -626,4 +651,27 @@ noise sources (they are not among the eight largest contributors at any temperat
   nothing (26.7 mK at 25 C, equal to the chopper-stopped figure). The script uses the sparse solver throughout, takes
   the sign of each device's gain from a 0.1 nA DC push, and checks that this run sits at the same operating point as
   the noise run. A direct DC check confirmed that the OTA load devices change sign between phases.
-- Still schematic-level assumptions: tt 1.8 V only, loop amplifiers/comparator not included, quasi-static chopping.
+- Still assumptions: loop amplifiers/comparator not included, quasi-static chopping.
+
+Corners and supply (2026-12-20, schematic, `run_noise.py corner vdd`, 5 corners x 1.62/1.8/1.98 V; table in
+results/noise_corners.txt, numbers in results/noise_<corner>_<vdd>V.json). Total noise of one conversion, mK rms, at 1.8 V:
+
+| corner | -40 C | 25 C | 125 C | n-well resistance factor in the corner |
+|---|---|---|---|---|
+| fs | 19.9 | 14.8 | 9.5 | 1.9 |
+| ss | 23.5 | 17.3 | 10.9 | 1.3 |
+| tt | 26.3 | 19.5 | 12.0 | 1.0 |
+| ff | 29.1 | 21.6 | 13.2 | 0.8 |
+| sf | 39.3 | 29.5 | 17.8 | 0.42 |
+
+- Supply: no effect. 1.62 V and 1.98 V differ from 1.8 V by less than 0.5 % in every corner.
+- Process: a factor of two between fs and sf. The whole change is in the 1/f noise of Q1 and Q2 (Q1 stays at 56-63 % of
+  the power); chopped residue (3.1 mK at 25 C) and quantisation (5.0 mK) do not move. The PDK's PNP model scales its
+  current gain with the n-well sheet resistance factor (bf ~ factor^0.95), which the fet corner files set as in the table:
+  lower gain, more base current, more 1/f noise. So the corner spread is as trustworthy as the PNP 1/f model itself.
+- Worst case is sf at -40 C, 39 mK rms: still under half of the 0.1 C display digit.
+- Extracted layout (R+C) at tt, 1.62 and 1.98 V (results/noise_rcx_tt_1p62V.json, noise_rcx_tt_1p98V.json): total
+  26.2 / 19.4 / 12.0 mK and 26.1 / 19.4 / 12.0 mK at -40 / 25 / 125 C, the same as at 1.8 V and as the schematic to
+  within 1 %. Other corners were not run on the layout.
+- Script changes on the way: results are named by corner and supply; the gain-sign step is repeated until every device
+  is done (ngspice ends that deck without a message after about 15 pushes at -40 C; the rest run fine in a new deck).

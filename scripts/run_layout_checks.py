@@ -1,5 +1,6 @@
 """Corners, mismatch and start-up on the extracted analog block (with the supply filter).
-python3 -I run_layout_checks.py corners|mc N|mcc N|startup [M=512] [kind=rcx]      (kind: rcx = R+C, fcx = C only)
+python3 -I run_layout_checks.py corners|mc N|mcc N|startup [M=512] [kind=rcx] [P=10]     (kind: rcx = R+C, fcx = C only; P = runs at once,
+each R+C run needs 3-6 GB)
 mcc N: mismatch (N seeds, the same seeds in every corner) at four process/supply corners.
 Reading = K1*mu - K0 with the nominal schematic fit (results/sdm_fit.json), mean of both chop phases, no trim."""
 import json, sys
@@ -12,6 +13,7 @@ ROOT = Path(__file__).resolve().parent.parent
 mode = sys.argv[1]
 M = int(next((a[2:] for a in sys.argv if a.startswith("M=")), 512))
 KIND = next((a[5:] for a in sys.argv if a.startswith("kind=")), "rcx")
+NPROC = int(next((a[2:] for a in sys.argv if a.startswith("P=")), 10))
 fit = json.load(open(ROOT / "results" / "sdm_fit.json"))
 rd = lambda mu: (fit["K1"] * mu - fit["K0"]) / 10
 TS = rs.TS
@@ -38,7 +40,7 @@ def one(j):
 
 
 if __name__ == "__main__":
-    res = Pool(10).map(one, jobs)
+    res = Pool(NPROC).map(one, jobs)
     json.dump([dict(job=j, **{k: (v if not isinstance(v, np.generic) else float(v)) for k, v in r.items()}) for j, r in zip(jobs, res)],
               open(ROOT / "results" / f"layout_{mode}.json", "w"), default=float)
     for j, r in zip(jobs, res):

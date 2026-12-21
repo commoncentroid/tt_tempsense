@@ -68,6 +68,7 @@ Bdig vddd vssd I = (v(vddd) - v(vssd)) / {vdd} * ({S['qclk'] / a} * v(pc) + ({S[
     sup_meas = (f"let vsup = v(vddx) - v(vssx)\nmeas tran vsmax max vsup from={T0} to={T0 + M * TS}\nmeas tran vsmin min vsup from={T0} to={T0 + M * TS}\n"
                 f"meas tran vsavg avg vsup from={T0} to={T0 + M * TS}\nmeas tran vgmax max v(vssx) from={T0} to={T0 + M * TS}\n"
                 f"echo \"SUP $&vsmax $&vsmin $&vsavg $&vgmax\"") if (PEX and SUPPLY) else ""
+    save_extra = "".join(f" v({n})" for n, _ in PROBE) + (" v(vddx) v(vssx) v(bsr)" if (PEX and SUPPLY) else "")
     prb_meas = "\n".join(f"meas tran prb{i} find v({n}) at={t}\necho \"PRB {i} $&prb{i}\"" for i, (n, t) in enumerate(PROBE))
     return f"""* front end + sigma-delta modulator, {corner} {vdd} V {temp} C phase {ph}
 .lib "{LIB}" {corner}
@@ -90,6 +91,8 @@ B2 bsr 0 V = v(h2) > {vdd / 2} ? {vdd} : 0
 Rbs bsr bs 1k
 Cbs bs 0 0.2p
 .option method=gear reltol=1e-4
+* keep only what is read below: with every node of an extracted netlist kept, one run needs about 6 GB
+.save v(bs) v({pre}vint) v({pre}s) v({pre}d) v(comp) v({pre}vcm) i(Vmp) i(Vmc){save_extra}
 .control
 tran 100n {tend} 0 20n uic
 meas tran ipavg avg i(Vmp) from={T0} to={T0 + M * TS}
