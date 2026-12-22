@@ -8,7 +8,7 @@ from matplotlib.patches import Circle, Polygon
 ROOT = Path(__file__).resolve().parent.parent
 VDD, VSS = 15.0, 1.0
 NET, SIG = "#6a35c9", "#b45309"
-fig, ax = plt.subplots(figsize=(26, 10.5))
+fig, ax = plt.subplots(figsize=(28.3, 10.5))
 FS = 8.5
 
 
@@ -80,38 +80,43 @@ def psrc(x, name, size, rlab, side=-1, y=13.0):
     return (x, y - 0.6)
 
 
-def ota_p(xo, xd, gate_out_side, tag, tail):
-    """PMOS-input 5-T OTA. Output device at xo (gate on gate_out_side), diode side at xd."""
-    go = mos(xo, 10, "p", gate_out_side, f"Mp2{tag}", "40/1")
-    gd = mos(xd, 10, "p", -gate_out_side, f"Mp1{tag}", "40/1")
+def vtail(x, name, size, side=-1, y=13.0):
+    """Amplifier tail: PMOS straight from VDD (no source resistor), gate = VBT. Returns the drain point."""
+    wire((x, y + 0.6), (x, VDD))
+    g = mos(x, y, "p", side, name, size)
+    net(g[0], g[1], "VBT", ha="right" if side < 0 else "left")
+    return (x, y - 0.6)
+
+
+def ota_p(xo, xd, gate_out_side, tag, tail, pair="40/1", load="32/2", ref="vcm"):
+    """PMOS-input 5-T OTA. Output device at xo (gate on gate_out_side), diode side at xd (gate net = ref)."""
+    go = mos(xo, 10, "p", gate_out_side, f"Mp2{tag}", pair)
+    gd = mos(xd, 10, "p", -gate_out_side, f"Mp1{tag}", pair)
     wire((xo, 9.4), (xo, 5.1)); wire((xd, 9.4), (xd, 5.1))
-    n2 = mos(xo, 4.5, "n", -gate_out_side, f"Mn2{tag}", "8/2")
-    n1 = mos(xd, 4.5, "n", gate_out_side, f"Mn1{tag}", "8/2")
+    n2 = mos(xo, 4.5, "n", -gate_out_side, f"Mn2{tag}", load)
+    n1 = mos(xd, 4.5, "n", gate_out_side, f"Mn1{tag}", load)
     wire(n2, n1)
     xm = (xo + xd) / 2
     wire((xm, 4.5), (xm, 6.5), (xd, 6.5)); dot(xm, 4.5); dot(xd, 6.5)
     wire((xo, 3.9), (xo, VSS)); wire((xd, 3.9), (xd, VSS))
     wire((xo, 10.6), (xo, 11.3), (xd, 11.3), (xd, 10.6))
-    d = psrc(xm, f"MT{tag} (x2)", "32/4 each", "36 k each")
+    d = vtail(xm, f"MT{tag}", f"8/2, m = {tail}")
     wire(d, (xm, 11.3)); dot(xm, 11.3)
-    net(gd[0], gd[1], "vcm", ha="left" if gate_out_side < 0 else "right")
+    net(gd[0], gd[1], ref, ha="left" if gate_out_side < 0 else "right")
     return go
 
 
 # ---------------- rails
-wire((0.8, VDD), (43.6, VDD), lw=2); text(0.5, VDD, "VDD\n1.8 V", ha="right", fontweight="bold")
-wire((0.8, VSS), (43.6, VSS), lw=2); text(0.5, VSS, "VSS", ha="right", fontweight="bold")
+wire((0.8, VDD), (47.3, VDD), lw=2); text(0.5, VDD, "VDD\n1.8 V", ha="right", fontweight="bold")
+wire((0.8, VSS), (47.3, VSS), lw=2); text(0.5, VSS, "VSS", ha="right", fontweight="bold")
 
-# ---------------- bias: VCM and NMOS bias rail
+# ---------------- bias: VCM (the amplifier tails take VBT from the front end)
 d = psrc(2.2, "Mcm", "4/4", "290 k")
 wire(d, (2.2, 6.6)); dot(2.2, 9.0); wire((2.2, 9.0), (2.9, 9.0)); net(2.9, 9.0, "vcm")
 ax.add_patch(Polygon([(1.85, 6.6), (2.55, 6.6), (2.2, 6.0)], fc="w", ec="k", lw=1.4, zorder=3))
 wire((1.85, 6.0), (2.55, 6.0), lw=2); wire((2.2, 6.0), (2.2, VSS))
 text(2.6, 7.4, "Q4\nPNP 3.4x3.4\ndiode-connected", ha="left", fontsize=FS - 1)
-d = psrc(5.6, "Mbp", "4/4", "290 k")
-wire(d, (5.6, 5.1)); g = mos(5.6, 4.5, "n", -1, "Mbn", "4/4")
-wire(g, (4.7, 6.0), (5.6, 6.0)); dot(5.6, 6.0); res(5.6, VSS, 3.9, "290 k")
-dot(5.6, 8.0); wire((5.6, 8.0), (6.2, 8.0)); net(6.2, 8.0, "vbn")
+text(5.3, 5.2, "VBT comes from the front end:\na PMOS diode 8/2 carrying one\nI_PTAT copy. Each 8/2 tail unit\ntherefore carries 1 x I_PTAT\nand needs only its own Vdsat\nbelow VDD.", fontsize=FS - 1, color=NET)
 text(3.9, 16.1, "Bias\nvcm = VBE of Q4 (0.55 ... 0.83 V)", fontsize=FS, fontweight="bold")
 
 # ---------------- I_CTAT sink: NMOS mirror with chop exchange
@@ -136,12 +141,12 @@ text(x1 + 0.6, 13.9, "I_CTAT in (ic_in)\nfrom front end", color="#1d6ae5", fontw
 text(10.4, 16.1, "I_CTAT sink\n1:1 mirror, devices exchanged by chop", fontsize=FS, fontweight="bold")
 
 # ---------------- dummy-node buffer
-go = ota_p(18.0, 15.0, 1, "b", 2)
+go = ota_p(18.0, 15.0, 1, "b", 16)
 xD, xC, xS = 21.0, 22.2, 23.4
 wire(go, (xD, 10)); dot(xD, 10)
 dot(18.0, 7.5); wire((18.0, 7.5), (19.8, 7.5), (19.8, 10)); dot(19.8, 10)
 wire((19.8, 7.5), (19.8, 3.4)); cap(19.8, VSS, 3.4, "Cd\nMIM 20x20\n0.8 pF", side=-1); dot(19.8, 7.5)
-text(16.5, 16.1, "Dummy-node buffer\nholds D at vcm", fontsize=FS, fontweight="bold")
+text(16.5, 16.1, "Dummy-node buffer\nholds D at vcm, tail 16 x I_PTAT", fontsize=FS, fontweight="bold")
 
 # ---------------- current steering
 wire((xD, 13), (xS, 13)); dot(xC, 13)
@@ -157,29 +162,25 @@ net(xD, 8.6, "D", ha="right"); net(xS, 8.6, "S")
 ax.add_patch(Polygon([(21.6, 2.55), (21.6, 1.85), (22.3, 2.2)], fc="w", ec="k", lw=1.3, zorder=3))
 ax.add_patch(Circle((22.4, 2.2), 0.09, fc="w", ec="k", lw=1.2, zorder=3))
 wire((21.0, 2.2), (21.6, 2.2)); wire((22.49, 2.2), (23.0, 2.2))
-text(20.9, 2.2, "bs", ha="right", color=SIG, fontweight="bold"); text(23.1, 2.2, "bsb (1/0.15, 0.42/0.15)", ha="left", fontsize=FS - 1, color=SIG)
+text(20.9, 2.2, "bs", ha="right", color=SIG, fontweight="bold"); text(23.1, 2.2, "bsb (2/0.15, 1/0.15)", ha="left", fontsize=FS - 1, color=SIG)
 text(22.2, 16.1, "Current steering\nswitches: lvt NMOS 1/0.5", fontsize=FS, fontweight="bold")
 
 # ---------------- integrator
-go = ota_p(27.4, 30.4, -1, "i", 2)
+go = ota_p(27.4, 30.4, -1, "i", 16)
 wire((xS, 10), go); dot(xS, 10); dot(25.6, 10)
 wire((25.6, 10), (25.6, 9.3)); cap(25.6, 7.5, 9.3, "Cint\nMIM 63x63\n8 pF", side=-1)
 wire((25.6, 7.5), (27.4, 7.5)); dot(27.4, 7.5); wire((27.4, 7.5), (28.1, 7.5)); net(28.1, 7.5, "vint")
-text(28.9, 16.1, "Integrator\n5-T OTA, 13 uA tail", fontsize=FS, fontweight="bold")
+text(28.9, 16.1, "Integrator\n5-T OTA, tail 16 x I_PTAT (12 uA)", fontsize=FS, fontweight="bold")
 
-# ---------------- comparator
-x1, x2 = 33.6, 36.6
-g1 = mos(x1, 7.0, "n", -1, "Mc1", "8/1"); g2 = mos(x2, 7.0, "n", 1, "Mc2", "8/1")
-net(g1[0], g1[1], "vcm", ha="right"); net(g2[0], g2[1], "vint")
-xm = (x1 + x2) / 2
-wire((x1, 6.4), (x1, 5.8), (x2, 5.8), (x2, 6.4)); dot(xm, 5.8); wire((xm, 5.8), (xm, 5.1))
-g = mos(xm, 4.5, "n", -1, "MTc", "32/4"); net(g[0], g[1], "vbn", ha="right"); res(xm, VSS, 3.9, "36 k")
-g3 = mos(x1, 12.5, "p", 1, "Mc3", "4/1"); g4 = mos(x2, 12.5, "p", -1, "Mc4", "4/1")
-wire(g3, g4); dot(xm, 12.5); wire((xm, 12.5), (xm, 10.8), (x1, 10.8)); dot(x1, 10.8)
-wire((x1, 13.1), (x1, VDD)); wire((x2, 13.1), (x2, VDD))
-wire((x1, 11.9), (x1, 7.6)); wire((x2, 11.9), (x2, 7.6)); dot(x2, 9.5)
-net(x1, 9.5, "o1", ha="right"); text(x2 + 0.6, 9.75, "o2", color=NET, fontweight="bold")
-text(35.1, 16.1, "Comparator\n6 uA tail, continuous", fontsize=FS, fontweight="bold")
+# ---------------- comparator: PMOS-input OTA (inputs sit at vcm = 0.55-0.83 V), then a common-source stage
+go = ota_p(37.9, 34.9, 1, "c", 4, pair="20/1", load="16/2", ref="vint")
+net(go[0], go[1], "vcm")
+dot(37.9, 7.5); wire((37.9, 7.5), (39.6, 7.5), (39.6, 4.5)); text(38.8, 7.8, "o1", color=NET, fontweight="bold")
+g5 = mos(40.9, 4.5, "n", -1, "Mc5", "16/2"); wire((39.6, 4.5), g5)
+wire((40.9, 3.9), (40.9, VSS))
+d = vtail(40.9, "Mc6", "8/2, m = 2")
+wire(d, (40.9, 5.1)); dot(40.9, 9.5); text(41.3, 9.85, "o2", color=NET, fontweight="bold")
+text(37.5, 16.1, "Comparator, continuous\nOTA tail 4 x I_PTAT, second stage 2 x I_PTAT", fontsize=FS, fontweight="bold")
 
 
 def inv(x, xin, pn, ps, nn_, ns):
@@ -188,20 +189,20 @@ def inv(x, xin, pn, ps, nn_, ns):
     wire((x, 12.1), (x, VDD)); wire((x, 6.9), (x, VSS)); wire((x, 10.9), (x, 8.1)); dot(x, 9.5)
 
 
-inv(39.6, x2, "Mi1p", "1/0.5", "Mi1n", "0.5/0.5")
-inv(42.0, 39.6, "Mi2p", "2/0.15", "Mi2n", "1/0.15")
-text(40.3, 9.75, "o3", color=NET, fontweight="bold")
-wire((42.0, 9.5), (43.2, 9.5)); ax.annotate("", (44.0, 9.5), (43.1, 9.5), arrowprops=dict(arrowstyle="-|>", color="k", lw=1.6))
-text(43.5, 10.2, "comp", color=SIG, fontweight="bold"); text(43.6, 8.7, "to digital\n(returns bs)", fontsize=FS - 1)
-text(40.8, 16.1, "Output inverters\ncomp = 1 when vint < vcm", fontsize=FS, fontweight="bold")
+inv(43.5, 40.9, "Mi1p", "2/0.5", "Mi1n", "1/0.5")
+inv(45.7, 43.5, "Mi2p", "2/0.15", "Mi2n", "1/0.15")
+text(44.2, 9.85, "o3", color=NET, fontweight="bold")
+wire((45.7, 9.5), (46.9, 9.5)); ax.annotate("", (47.7, 9.5), (46.8, 9.5), arrowprops=dict(arrowstyle="-|>", color="k", lw=1.6))
+text(47.2, 10.2, "comp", color=SIG, fontweight="bold"); text(47.3, 8.7, "to digital\n(returns bs)", fontsize=FS - 1)
+text(44.7, 16.1, "Output inverters\ncomp = 1 when vint < vcm", fontsize=FS, fontweight="bold")
 
-for xsep in (7.2, 13.4, 20.4, 24.4, 32.0, 38.0):
+for xsep in (7.2, 13.4, 20.4, 24.4, 32.4, 42.4):
     ax.plot([xsep, xsep], [VSS + 0.3, 16.6], c="#bbbbbb", lw=0.8, ls=(0, (4, 4)), zorder=1)
 
 text(0.8, 17.6, "Sigma-delta modulator, transistor level (sim/tsense_sdm.lib)", ha="left", fontsize=14, fontweight="bold")
 text(0.8, 0.1,
-     "Sizes are W/L in um. PMOS, switches and analog NMOS are lvt devices; the inverters use standard-Vt devices. Current sources mirror the front end's VG rail: 4/4 with 290 k = 1 x I_PTAT, 32/4 with 36 k = 8 x I_PTAT.\n"
+     "Sizes are W/L in um. PMOS, switches and analog NMOS are lvt devices; the inverters use standard-Vt devices. Mcm mirrors the front end's VG rail (4/4 with 290 k = 1 x I_PTAT); amplifier tails are 8/2 units on the VBT rail, 1 x I_PTAT each, no source resistor.\n"
      "bs = 0: I_PTAT flows into S (vint falls) and the I_CTAT sink idles on D.   bs = 1: the sink pulls I_CTAT out of S (vint rises) and I_PTAT idles on D.   Ones-density of bs = I_PTAT / (I_PTAT + I_CTAT).",
      ha="left", fontsize=FS)
-ax.set_xlim(-0.6, 44.6); ax.set_ylim(-0.7, 18.1); ax.set_aspect("equal"); ax.axis("off")
+ax.set_xlim(-0.6, 48.4); ax.set_ylim(-0.7, 18.1); ax.set_aspect("equal"); ax.axis("off")
 fig.savefig(ROOT / "results" / "sch_sdm.png", dpi=110, bbox_inches="tight", facecolor="w")

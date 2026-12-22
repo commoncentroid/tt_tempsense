@@ -1,7 +1,7 @@
 """Loop gain of the PTAT loop (1) and the VBE-to-current loop (2) on the extracted layout: same cuts, same measurement and
-same operating-point method as scripts/loopgain.py (schematic), chopper in phase a.
+same operating-point method as scripts/loopgain.py (schematic), chopper in phase a (or b with ph=b).
 The operating point comes from a 100 us power-up transient (600 us if the solve then does not return to that point).
-Usage: python3 -I loopgain_layout.py [corner=tt] [vdd=1.8] [kind=rcx] [T]        (kind: rcx = R+C, fcx = C only)
+Usage: python3 -I loopgain_layout.py [corner=tt] [vdd=1.8] [kind=rcx] [T] [ph=b]     (kind: rcx = R+C, fcx = C only; ph=b: chop pin high)
 
 The extracted netlist is flat, so each loop is opened by moving device terminals to a new node:
   loop 1: the gates of the two Mdrv1 fingers (vn1.t* -> vn1i), loop 2: the OTA2 input switches' terminals on f (f.t* -> fi).
@@ -36,12 +36,12 @@ def broken(text, loop):
     return "\n".join(out) + "\n", moved
 
 
-def run(corner, vdd, temp, kind="rcx", tset="100u"):
-    d = ROOT / "sim" / "dbg" / ("lgl_%s_%g_%d_%s" % (corner, vdd, temp, kind))
+def run(corner, vdd, temp, kind="rcx", tset="100u", ph="a"):
+    d = ROOT / "sim" / "dbg" / ("lgl_%s_%g_%d_%s_%s" % (corner, vdd, temp, kind, ph))
     text, _ = run_noise.flat_netlist(kind)
     order = re.search(r"^\.subckt tsense_analog (.*)$", text, re.M).group(1).split()
-    inst = "X1 %s tsense_analog\nVchop chop 0 0\nVbs bs 0 0\nRcomp comp 0 1e9\n" % " ".join(
-        dict(vdd="vdd", vss="0", chop="chop", bs="bs", comp="comp", ipx="ip", icx="ic")[x] for x in order)
+    inst = "X1 %s tsense_analog\nVchop chop 0 %g\nVbs bs 0 0\nRcomp comp 0 1e9\n" % (" ".join(
+        dict(vdd="vdd", vss="0", chop="chop", bs="bs", comp="comp", ipx="ip", icx="ic")[x] for x in order), vdd if ph == "b" else 0)
     head = lambda f: f"""* loop gain on the extracted layout, {corner} {vdd} V {temp} C
 .lib "{LIB}" {corner}
 {gen_fe.params()}
@@ -99,12 +99,13 @@ echo "RES $&ugf $&phu $&g0"
 
 
 if __name__ == "__main__":
+    PH = "b" if "ph=b" in sys.argv else "a"; sys.argv = [a for a in sys.argv if not a.startswith("ph=")]
     corner = sys.argv[1] if len(sys.argv) > 1 else "tt"; vdd = float(sys.argv[2]) if len(sys.argv) > 2 else 1.8
     kind = sys.argv[3] if len(sys.argv) > 3 else "rcx"
     for t in ([int(sys.argv[4])] if len(sys.argv) > 4 else (-40, 27, 125)):
-        res = run(corner, vdd, t, kind)
+        res = run(corner, vdd, t, kind, ph=PH)
         if any(r is None or not r[3] for _, r in res):     # modulator nodes not yet at rest after 100 us: the operating-point solve
-            res = run(corner, vdd, t, kind, "600u")        # can then land on another solution; settle longer and solve again
+            res = run(corner, vdd, t, kind, "600u", PH)       # can then land on another solution; settle longer and solve again
         for loop, r in res:
             if r is None: print(f"VDD={vdd} loop{loop} {corner} T={t:4d}: measurement failed", flush=True)
             else: print(f"VDD={vdd} loop{loop} {corner} T={t:4d}: DC gain {r[0]:5.1f} dB, crossover {r[1]/1e3:8.1f} kHz, phase margin {r[2]:6.1f} deg"

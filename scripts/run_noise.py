@@ -155,13 +155,15 @@ write noise.raw all
     # ngspice ends this deck without a message after some number of pushes (about 15 at -40 C; the remaining ones run fine
     # in a fresh deck): ask again for what is missing until an attempt adds nothing twice in a row.
     stuck = 0
-    while stuck < 2:
+    while stuck < 4:
         todo = [k for k in want if k not in r["tf"]]
         if not todo: break
         before = len(r["tf"])
         acs = "let t0 = v(nt)\n" + "".join("alter Iinj%d dc = 0.1n\nop\nlet g = (v(nt) - op1.t0) * 1e10\necho \"TF %d $&g\"\nalter Iinj%d dc = 0\n" % (k, k, k) for k in todo)
         out = ngspice(d, "tf.cir", head + body.replace(ns, ns2) + acs + ".endc\n.end\n", timeout=6000)      # starts from the solved operating point
-        op2 = [float(x) for x in [l for l in out.splitlines() if l.startswith("OP")][0].split()[1:]]
+        opl = [l for l in out.splitlines() if l.startswith("OP")]
+        if not opl: stuck += 1; continue                     # ended before the first solve: try again
+        op2 = [float(x) for x in opl[0].split()[1:]]
         assert np.allclose(op2, op, rtol=1e-4), "gain-sign run solved a different operating point in %s" % d      # (the KLU solver did: wrong chop state)
         r["tf"].update({int(l.split()[1]): float(l.split()[2]) for l in out.splitlines() if l.startswith("TF") and len(l.split()) == 3})
         stuck = stuck + 1 if len(r["tf"]) == before else 0

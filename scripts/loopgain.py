@@ -1,5 +1,5 @@
 """Loop gain of the PTAT loop (1) and VBE-to-current loop (2): crossover, phase margin, DC gain.
-Usage: python3 -I loopgain.py [corner] [KEY=VAL ...]   (KEY = any gen_fe.SIZES parameter)"""
+Usage: python3 -I loopgain.py [corner] [KEY=VAL ...]   (KEY = any gen_fe.SIZES parameter, VDD, T, or PH=b for chopper phase b)"""
 import subprocess
 import sys
 from pathlib import Path
@@ -10,8 +10,8 @@ import gen_fe
 ROOT = Path(__file__).resolve().parent.parent
 corner = sys.argv[1] if len(sys.argv) > 1 and "=" not in sys.argv[1] else "tt"
 over = dict(a.split("=") for a in sys.argv[1:] if "=" in a)
-vdd = float(over.pop("VDD", 1.8))
-D = ROOT / "sim" / "dbg" / f"lg_{corner}_{vdd}"
+vdd = float(over.pop("VDD", 1.8)); PH = over.pop("PH", "a")
+D = ROOT / "sim" / "dbg" / f"lg_{corner}_{vdd}_{PH}"
 D.mkdir(parents=True, exist_ok=True)
 (D / ".spiceinit").write_text((ROOT / "sim" / ".spiceinit").read_text())
 temps = [int(over.pop("T"))] if "T" in over else (-40, 27, 125)
@@ -28,7 +28,7 @@ def head(t, lib):
 .include {lib}
 .temp {t}
 Vdd vdd 0 {VDD_SRC}
-X1 vdd 0 ip ic vg vg2 vbt 0 vdd tsense_fe
+X1 vdd 0 ip ic vg vg2 vbt {'vdd 0' if PH == 'b' else '0 vdd'} tsense_fe
 Vip ip 0 {vdd/2}
 Vic ic 0 {vdd/2}
 """

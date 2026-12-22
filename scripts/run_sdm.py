@@ -31,6 +31,8 @@ SUPPLY = None          # supply-noise test (extracted netlist only): dict(rsh, r
 #   rsh: resistance shared by both blocks in each rail (grid + power switch), ra/rd: each block's own stripes,
 #   cdec: decoupling across the analog block, cdig: capacitance of the digital block,
 #   digital charge drawn per clock edge (qclk), extra per modulator sample (qs) and extra when bs = 1 (qbs)
+SPARSE = False         # True: sparse solver instead of KLU (KLU aborts the transient when BSRIPPLE is used)
+BSRIPPLE = 0.0         # volts added to the supply while the feedback bit is 1 (pad-driver / test-output coupling check)
 PRE = "x1.m_"          # prefix of the modulator nodes inside the extracted netlist (tile netlist: deeper)
 PEX = None             # path of an extracted tsense_analog netlist: simulate the layout instead of the schematic
 
@@ -70,13 +72,15 @@ Bdig vddd vssd I = (v(vddd) - v(vssd)) / {vdd} * ({S['qclk'] / a} * v(pc) + ({S[
                 f"echo \"SUP $&vsmax $&vsmin $&vsavg $&vgmax\"") if (PEX and SUPPLY) else ""
     save_extra = "".join(f" v({n})" for n, _ in PROBE) + (" v(vddx) v(vssx) v(bsr)" if (PEX and SUPPLY) else "")
     prb_meas = "\n".join(f"meas tran prb{i} find v({n}) at={t}\necho \"PRB {i} $&prb{i}\"" for i, (n, t) in enumerate(PROBE))
+    sup = (f"Vdd vdd 0 pwl(0 0 {RAMP} {vdd})" if not BSRIPPLE else
+           f"Vdd vdd0 0 pwl(0 0 {RAMP} {vdd})\nRrip bsr rip 1k\nCrip rip 0 5p\nErip vdd vdd0 rip 0 {BSRIPPLE / vdd}")    # 5 ns edges
     return f"""* front end + sigma-delta modulator, {corner} {vdd} V {temp} C phase {ph}
 .lib "{LIB}" {corner}
 {gen_fe.params(**{k: v for k, v in OVER.items() if k in gen_fe.SIZES})}
 {gen_sd.params(**{k: v for k, v in OVER.items() if k in gen_sd.SIZES})}
 {f".options seed={seed}" if seed is not None else ""}
 .temp {temp}
-Vdd vdd 0 pwl(0 0 {RAMP} {vdd})
+{sup}
 {dut}
 * ideal flip-flop: comp is sampled ~210 ns (two clk periods: the RTL synchroniser) before each sample edge
 .model swm sw vt=0.5 ron=100 roff=1e12
@@ -91,6 +95,7 @@ B2 bsr 0 V = v(h2) > {vdd / 2} ? {vdd} : 0
 Rbs bsr bs 1k
 Cbs bs 0 0.2p
 .option method=gear reltol=1e-4
+{'.option sparse' if SPARSE else ''}
 * keep only what is read below: with every node of an extracted netlist kept, one run needs about 6 GB
 .save v(bs) v({pre}vint) v({pre}s) v({pre}d) v(comp) v({pre}vcm) i(Vmp) i(Vmc){save_extra}
 .control

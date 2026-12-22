@@ -31,10 +31,11 @@ The digital block samples the modulator at clk/8 (1.25 MHz) and accumulates 2^16
 
 - Untrimmed: about ±7 °C (3 sigma) at nominal process and 1.8 V, dominated by device mismatch. At the slow process corners with a
   1.62 V supply the spread shifts about 1 °C low when cold: roughly −8.5 to +6.5 °C.
-- After a single-point trim at room temperature: about ±2 °C (3 sigma) over −40 to 125 °C at the worst process corner. In 128
-  simulated chips (32 at each of four corners, extracted layout) the largest error after trim was 1.75 °C, the median 0.8 °C,
-  and nine in ten stayed under 1.25 °C. At nominal process and 1.8 V it is under 1 °C.
-- Noise: simulated (schematic and extracted layout agree) at about 20 m°C rms per reading at room temperature (26 m°C at −40 °C, 12 m°C at 125 °C), set mainly by 1/f noise of the bipolar transistors as the PDK models it; if that model is pessimistic the floor is about 6 m°C. Either way the 0.1 °C display digit is steady.
+- After a single-point trim at room temperature: about ±2 °C (3 sigma) over −40 to 125 °C at the worst process corner. In 160
+  simulated chips (32 at typical process and 1.8 V and 32 at each of four corners, extracted layout) the largest error after
+  trim was 1.75 °C, the median 0.7–0.8 °C, and nine in ten stayed under 1.25 °C. Without mismatch the typical-process error
+  is −0.35 to +0.18 °C.
+- Noise: simulated (schematic and extracted layout agree) at about 20 m°C rms per reading at room temperature (26 m°C at −40 °C, 12 m°C at 125 °C), set mainly by 1/f noise of the bipolar transistors as the PDK models it; if that model is pessimistic the floor is about 6 m°C. Either way the 0.1 °C display digit is steady. Over process corners the room-temperature figure runs from 15 to 29 m°C (worst case 39 m°C at −40 °C); the supply voltage makes no difference, and the modulator adds less than 1 m°C.
 
 ## How to test
 
@@ -55,7 +56,7 @@ Two pins are there for debugging the analog part. They are off (held at 0) unles
 - `uio[1]` is the modulator bitstream `bs`. It changes at most once per sample (every 8 clocks, 1.25 Mbit/s at 10 MHz), on a clock edge. The fraction of ones over a conversion (65536 samples) is the value the chip converts to temperature, so a logic analyser or the demo board's microcontroller can capture it and do its own filtering and calibration.
 - `uio[2]` is the comparator output as it comes from the analog block, not synchronised to the clock. It normally looks like `bs` slightly earlier, with edges at arbitrary times. If `bs` is stuck, this shows whether the comparator is stuck too.
 
-Comparing the reading with `uio[3]` low and high shows directly whether the test outputs disturb the sensor.
+Comparing the reading with `uio[3]` low and high shows directly whether the test outputs disturb the sensor. In simulation, supply ripple that follows the bitstream shifts the reading by about 0.01 °C per millivolt; how many millivolts the pad actually causes is not known before silicon.
 
 ## External hardware
 

@@ -1,6 +1,25 @@
 # Design notes — bandgap temperature sensor (target: Tiny Tapeout TTSKY27a, sky130A)
 
+## Current status (2026-12-21) - read this first
+This file is a chronological log. The sections below record how the design got here; where an older section disagrees
+with this summary, this summary and the later sections are right.
+
+| Item | Current value | Where |
+|---|---|---|
+| Tile | 2x2 Tiny Tapeout tile, 334.88 x 225.76 um; analog block 232 x 210 um, digital macro 84 x 206 um; DRC 0, whole-tile LVS match | results/layout_tile.png, scripts/layout/ |
+| Circuit | PTAT/CTAT current generator with chopped OTAs and DEM, first-order current-steering sigma-delta, tails on the VBT rail, two-stage comparator, supply filter 400 ohm / 51 pF | scripts/gen_fe.py, gen_sd.py; results/sch_sdm.png |
+| Conversion | 10 MHz clock, 1.25 MHz samples, 2^16 samples = 52.4 ms; T = 657.8 mu - 298.6; chop 152.6 Hz | src/tsense_digital.v |
+| Nominal error | -0.35..+0.18 C, -40..125 C (closed loop, no trim) | "Headroom audit and fix" |
+| Corners | schematic front end, 27 cases, after trim: worst 0.80 C; extracted layout, 5 corners x 1.62/1.98 V, untrimmed: 0.64 C | results/pvt_corners.npz, layout_corners.txt |
+| Mismatch, extracted layout | 160 chips (32 seeds x tt 1.8 V and four corners): after one-point trim worst 1.75 C, median 0.7-0.8 C, about +-2 C at 3 sigma in the worst corner | results/layout_mc.txt, layout_mcc.txt |
+| Loop stability | schematic >= 69.3 / 57.6 deg, extracted layout >= 62.4 / 52.1 deg (PTAT loop / VBE-to-current loop), 5 corners x 1.62-1.98 V x -40..125 C, both chopper phases | results/loopgain_*.txt |
+| Noise of one reading | 19 mK rms at 25 C typical (26 at -40 C, 12 at 125 C); 15-29 mK over process corners at 25 C, 39 mK worst (sf, -40 C); no supply dependence; layout = schematic within 1 %; the modulator adds 0.4 mK | results/noise*.json, noise_corners.txt |
+| Supply current | analog 42 uA at 25 C (33-55 uA over temperature); logic estimate 0.26 mW at 10 MHz | |
+| Output coupling | -0.010 C per mV of supply ripple that follows the bitstream (sensitivity only; keep uio[3] low for accuracy readings) | results/pad_coupling.txt |
+| Not done | nothing measured: no silicon, firmware not run on the board | |
+
 ## Architecture
+(Status column as of the first schematic pass; see the table above for today's state.)
 | Block | File | Status |
 |---|---|---|
 | PTAT core (1:8 PNP, chopped OTA1, DEM mirror, current-sensing start-up) | sim/tsense_fe.lib (from scripts/gen_fe.py) | transistor level; corners + Monte Carlo done |
@@ -10,7 +29,9 @@
 | Decimator, °C conversion, BCD, 7-seg sequencer, chop clock | src/tsense_digital.v | RTL + testbench pass; ~833 sky130_fd_sc_hd cells, 8100 µm² |
 | Top-level analog layout (2x2 tile) | — | not started |
 
-Figures: results/arch_system.png, results/arch_frontend.png, results/pvt_summary.png.
+Figures: results/arch_system.png, results/arch_frontend.png, results/pvt_summary.png, results/sch_sdm.png (modulator,
+redrawn 2026-12-21 for the VBT tails and two-stage comparator), results/layout_tile.png (redrawn 2026-12-21 from the
+current layout by scripts/layout/render_tile.py).
 
 ## Front-end sizes (scripts/gen_fe.py SIZES)
 - R1 = 4, R2 = 48 units of xhigh_po_2p85, 24.5 µm long.
@@ -26,16 +47,20 @@ Figures: results/arch_system.png, results/arch_frontend.png, results/pvt_summary
 - Live chopping (scripts/chop_dynamic.py; chop toggling every 409.6 µs, 1 ns edges, nominal + 5 mismatch seeds,
   −40/27/125 °C): time-averaged reading differs from the static two-phase average by ≤ 0.010 °C.
 - Loop stability (scripts/loopgain.py, 5 corners × 1.62/1.8/1.98 V × −40/27/125 °C, all 45 points per loop solved):
-  PTAT loop phase margin ≥ 64.8°, VBE-to-current loop ≥ 55.6° (results/loopgain_switched.txt).
-- Corners (9 corners × 3 supplies, chopped, one-point trim at 25 °C): median worst error 0.59 °C, max 1.83 °C
-  (sf, 1.62 V, −40 °C; identical with ideal switches, so it is an amplifier headroom limit, not the switches).
+  PTAT loop phase margin ≥ 69.3°, VBE-to-current loop ≥ 57.6° (results/loopgain_corners.txt for 1.8 V, regenerated
+  2026-12-21 for the current design, and results/loopgain_supply.txt for 1.62/1.98 V; the pre-redesign file
+  loopgain_switched.txt, 64.8° / 55.6°, was removed). Layout figures are in "Headroom audit and fix" below.
+- Corners (9 corners × 3 supplies, chopped, one-point trim at 25 °C): max 0.80 °C (ss, 1.62 V) on the current design.
+  Before the headroom redesign: median worst error 0.59 °C, max 1.83 °C (sf, 1.62 V, −40 °C; an amplifier headroom limit).
   Two 1.62 V slow-corner runs settle slowly at −40/−25 °C (>0.1 % drift between 80 and 100 µs).
 - Monte Carlo (200 chips, tt_mm, 1.8 V), worst error per chip over −40…125 °C after trim:
   | | spread at 25 °C before trim | median | 90th pct | max |
   |---|---|---|---|---|
-  | chopped | σ 2.2 °C | 0.72 °C | 1.20 °C | 2.26 °C |
-  | not chopped | σ 10.9 °C | 2.7 °C | 6.6 °C | 22.3 °C |
-  Chopping is required. Trim used: −5…+6 °C (available ±16 °C in 0.5 °C steps).
+  | chopped | σ 2.4 °C | 0.78 °C | 1.31 °C | 1.88 °C |
+  | not chopped | σ 10.2 °C | 2.5 °C | 5.8 °C | 21.0 °C |
+  Chopping is required. Trim used: −6.5…+5 °C (available ±16 °C in 0.5 °C steps). Rerun 2026-12-21 on the current
+  schematic (run_pvt.py mc 200, 200/200 clean; spread taken at the 20 °C grid point; results/pvt_mc*.npz and
+  results/pvt_summary.png regenerated). Before the headroom redesign: σ 2.2 / 10.9, median 0.72 / 2.7, max 2.26 / 22.3.
   (Mismatch draws differ from the ideal-switch run, so compare statistics, not individual chips.)
 
 ## Simulation notes
@@ -533,6 +558,9 @@ Re-verification on the schematic:
   1.98 V: loop 1 PM 63.1-72.4 deg, 30.9-34.5 dB, 269-419 kHz; loop 2 PM 52.2-60.1 deg, 36.0-43.1 dB, 377-425 kHz.
   Worst points: loop 1 ff 125 C, loop 2 fs 125 C. Against the schematic the layout loses about 5 deg of phase margin and
   the crossover drops by 15-20 % (wiring capacitance on the loop nodes); DC gain is unchanged. Chop phase a only.
+  Chop phase b (2026-12-21, `ph=b` on both scripts, all 90 points each): schematic identical to phase a (loop 1 PM
+  69.3-78.9 deg, loop 2 57.6-63.6 deg, results/loopgain_phase_b.txt); layout loop 1 PM 62.4-74.5 deg, loop 2 52.1-62.4 deg
+  (results/loopgain_layout_phase_b.txt), within 0.7 deg of phase a at the worst points.
   Four 125 C points first solved to a different operating point (the modulator nodes, held with bs = 0, were still moving
   100 us after power-up); the script compares the solved currents with the power-up transient and repeats with a 600 us
   settle when they differ. All four then agree.
@@ -651,7 +679,7 @@ noise sources (they are not among the eight largest contributors at any temperat
   nothing (26.7 mK at 25 C, equal to the chopper-stopped figure). The script uses the sparse solver throughout, takes
   the sign of each device's gain from a 0.1 nA DC push, and checks that this run sits at the same operating point as
   the noise run. A direct DC check confirmed that the OTA load devices change sign between phases.
-- Still assumptions: loop amplifiers/comparator not included, quasi-static chopping.
+- Still assumptions: quasi-static chopping; integrator and comparator amplifier noise by hand estimate only (below).
 
 Corners and supply (2026-12-20, schematic, `run_noise.py corner vdd`, 5 corners x 1.62/1.8/1.98 V; table in
 results/noise_corners.txt, numbers in results/noise_<corner>_<vdd>V.json). Total noise of one conversion, mK rms, at 1.8 V:
@@ -672,6 +700,60 @@ results/noise_corners.txt, numbers in results/noise_<corner>_<vdd>V.json). Total
 - Worst case is sf at -40 C, 39 mK rms: still under half of the 0.1 C display digit.
 - Extracted layout (R+C) at tt, 1.62 and 1.98 V (results/noise_rcx_tt_1p62V.json, noise_rcx_tt_1p98V.json): total
   26.2 / 19.4 / 12.0 mK and 26.1 / 19.4 / 12.0 mK at -40 / 25 / 125 C, the same as at 1.8 V and as the schematic to
-  within 1 %. Other corners were not run on the layout.
+  within 1 %.
+- Extracted layout at the other corners, 1.8 V (2026-12-21, results/noise_rcx_<corner>_1p80V.json), total mK at
+  -40 / 25 / 125 C: ss 23.3 / 17.3 / 10.9, ff 28.9 / 21.5 / 13.2, sf 39.1 / 29.3 / 17.8, fs 19.8 / 14.7 / 9.4.
+  Each is within 1 % of the schematic value in the table above.
+- Modulator (2026-12-21, new script scripts/run_noise_sdm.py, schematic, tt 1.8 V, results/noise_sdm.json). The
+  earlier figures stop at the front end's output currents. Here the front end and the modulator are solved together in
+  both bitstream states with the summing node held at VCM; each device's gain to the current in S is taken with its sign
+  in both states and both chop phases (reading = Ip0 / (Ip0 + Ic1)). Device noise of one conversion, mK rms:
+
+  | T (C) | front end + modulator | front-end devices alone | modulator devices alone |
+  |---|---|---|---|
+  | -40 | 25.82 | 25.82 | 0.33 |
+  | 25 | 18.79 | 18.78 | 0.42 |
+  | 125 | 10.94 | 10.93 | 0.51 |
+
+  The front-end part reproduces run_noise.py (25.84 / 18.81 / 10.95), which checks the method. The modulator's part is
+  the I_CTAT sink mirror (Mna, Mnb): its 1/f noise is removed by the DEM (through 0.03 mK), what is left is chopped
+  residue. VCM reference, switches and dummy buffer are below 0.02 mK. Added in quadrature it changes nothing.
+  Not simulated, hand estimates only: (a) integrator and comparator amplifier noise reaches the reading through charge
+  on the parasitic capacitance of S, which is bounded over a conversion like quantisation error, and through the
+  charge moved when the steering switches toggle between S and D, f_toggle x C x (vS - vD): with 100 fF, 0.6 MHz and
+  5 uV rms of low-frequency amplifier noise (both assumed) that is 0.3 pA on 0.8 uA, about 0.1 mK; (b) switch kT/C
+  noise, 18 aC per toggle against 0.6 pC per sample, averages to below 0.1 mK over 65536 samples.
 - Script changes on the way: results are named by corner and supply; the gain-sign step is repeated until every device
   is done (ngspice ends that deck without a message after about 15 pushes at -40 C; the rest run fine in a new deck).
+
+## Coupling from output switching: sensitivity to bitstream-correlated supply ripple (2026-12-21)
+scripts/run_padbounce.py, results/pad_coupling.txt. The pad drivers and their supplies are outside the tile and their
+current paths are not known, so this is a sensitivity, not a prediction. The supply at the tile pins is stepped by dV
+(5 ns edges) for as long as the feedback bit is 1: the worst kind of disturbance, and what the test outputs could cause
+when uio[3] is high and the bitstream drives a pad. R+C netlist, tt 1.8 V, 25 C, M = 512, both chop phases.
+
+    dV while bs = 1     reading (mean of phases)    shift
+        0 mV                 25.335
+    +5 / -5 mV          25.277 / 25.430         -0.058 / +0.095 C
+    +20 / -20 mV        25.122 / 25.512         -0.212 / +0.178 C
+    +50 / -50 mV        24.800 / 25.798         -0.534 / +0.463 C
+
+- About -0.010 C per mV, linear from 20 to 50 mV in both directions (the 5 mV points are at the resolution of a
+  512-sample run, a few hundredths of a degree). 10 mV of bitstream-correlated ripple is a 0.1 C shift.
+- The built-in filter (400 ohm, 51 pF, corner near 8 MHz) does not help against this: the disturbance is at the bitstream
+  rate. A constant shift is removed by the one-point trim; the part that changes with temperature (the ones-density
+  goes from 0.39 to 0.64) is not.
+- With uio[3] low the bitstream does not reach a pad, and the bit-dependent current of the digital block itself was
+  covered in "Supply filter built into the analog block" (-0.005 C at the realistic estimate). So: take accuracy
+  readings with uio[3] low (the firmware default), and compare low against high on silicon to see the real size.
+- Only 25 C and tt. The ripple amplitude on the real chip is unknown.
+- Solver: KLU aborted the transient as soon as the supply depended on the bitstream; these runs use sparse
+  (run_sdm.SPARSE). The 0 mV sparse reading (25.335) agrees with the KLU reading of the same netlist (25.30) to 0.04 C.
+
+## Stale results regenerated (2026-12-21)
+- results/pvt_mc.npz, pvt_mc_nochop.npz, pvt_summary.png: 200-chip schematic Monte Carlo rerun on the current design.
+- results/loopgain_corners.txt: 1.8 V, current design. results/loopgain_switched.txt (pre-redesign) removed.
+- results/sch_sdm.png: scripts/draw_sdm_schematic.py updated to the current modulator (VBT tails, PMOS-input
+  comparator with a second stage, 32/2 loads, inverter sizes).
+- results/layout_tile.png: new scripts/layout/render_tile.py draws the tile from the .mag files (analog block,
+  digital macro and its standard cells).
